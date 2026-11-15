@@ -8,6 +8,7 @@
 
 - **[完整研究全貌 HTML](research/index.html)**：17 个章节、52 组研究记录，覆盖原始目标、猜想、结果、混淆因素与撤回理由。下载后直接在浏览器离线打开；正文、样式、搜索和目录都在单文件中，不依赖作者电脑、本地链接或外部资源。
 - **[原始证据索引](research/evidence_index.json)**：最新五轮 R271 日志的实际聚合记录、完成状态和归档范围。
+- **[上下文恢复的精简路由设计](docs/CONTEXT_ROUTING.md)**：说明如何只加载当前项目和少量关键线程，避免把全部历史当作默认背景。
 - **[原始轨迹与结果](research/workbench/experiments/eigenskill_real_skills/outputs)**、**[执行代码](research/workbench/experiments/eigenskill_real_skills/sources)**：实际输入、输出、编辑、测试与评分记录，包括失败样本。
 
 GitHub 的 HTML 文件页默认显示源码。阅读时使用文件页下载按钮下载 `index.html`，然后在浏览器打开。这个文件可以直接发给不在本机的合作者；访问此私有仓库本身仍需仓库权限。
