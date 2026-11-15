@@ -1,0 +1,1 @@
+Repair transpose(matrix). Input is a nonempty rectangular list of nonempty row lists. Return a fresh list of column lists, without mutating input or aliasing its rows. Require transpose(transpose(matrix))==matrix, including nonsquare matrices and duplicates.

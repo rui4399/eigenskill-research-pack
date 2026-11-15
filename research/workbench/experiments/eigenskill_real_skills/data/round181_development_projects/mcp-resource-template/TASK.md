@@ -1,0 +1,1 @@
+Repair declaration(name,uri_template,description). Return exactly a resource-template declaration dict with keys name,uriTemplate,description and their unchanged input string values. A template uses uriTemplate, not uri. Do not interpolate placeholders such as {id}.

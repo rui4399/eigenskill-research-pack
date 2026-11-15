@@ -1,0 +1,424 @@
+{
+  "tasks": 78,
+  "candidate_families": 50,
+  "independent_review": false,
+  "bootstrap_replicates": 10000,
+  "seed": 251,
+  "estimand": "Task-weighted paired difference; sample candidate families with replacement, retaining all member tasks",
+  "comparisons": "All nine conditions versus format-control, all non-none conditions versus none, and four Skills versus their matched structure controls; exploratory, no confirmatory p values",
+  "limitations": [
+    "Author grouping only; confidence intervals conditional on this grouping",
+    "No Relevant/Irrelevant/Conflicting subgroup claims before independent review",
+    "Public development; not independent replication; analysis specified after generation began"
+  ],
+  "model": "Qwen3.5-0.8B",
+  "raw_sha256": "bf74c59f71fbb015ac76bfa457f380de5fec7df7912a3ef4b1eaf6ff82e0be17",
+  "family_sha256": "76cb94cfc3058eadd1c2c2e5d35e355b463db11c5655b47e13ea8d494bb4fb45",
+  "grader_replay_sha256": "a847a4fc2f4a680eb426a3cc49c88a344be7a1cd4a1155dc5f901dc96efa7ee9",
+  "analysis_script_sha256": "1d36ef379d64735a03594461505881dac928f4cb104e36b9ee85868332526111",
+  "absolute": {
+    "none": {
+      "successes": 4,
+      "tasks": 78,
+      "accuracy_percent": 5.128205128205129
+    },
+    "format-control": {
+      "successes": 7,
+      "tasks": 78,
+      "accuracy_percent": 8.974358974358974
+    },
+    "systematic-debugging": {
+      "successes": 9,
+      "tasks": 78,
+      "accuracy_percent": 11.538461538461538
+    },
+    "verification-before-completion": {
+      "successes": 6,
+      "tasks": 78,
+      "accuracy_percent": 7.6923076923076925
+    },
+    "property-based-testing": {
+      "successes": 3,
+      "tasks": 78,
+      "accuracy_percent": 3.8461538461538463
+    },
+    "mcp-builder": {
+      "successes": 9,
+      "tasks": 78,
+      "accuracy_percent": 11.538461538461538
+    },
+    "structure-control:systematic-debugging": {
+      "successes": 5,
+      "tasks": 78,
+      "accuracy_percent": 6.410256410256411
+    },
+    "structure-control:verification-before-completion": {
+      "successes": 4,
+      "tasks": 78,
+      "accuracy_percent": 5.128205128205129
+    },
+    "structure-control:property-based-testing": {
+      "successes": 4,
+      "tasks": 78,
+      "accuracy_percent": 5.128205128205129
+    },
+    "structure-control:mcp-builder": {
+      "successes": 5,
+      "tasks": 78,
+      "accuracy_percent": 6.410256410256411
+    }
+  },
+  "effects": {
+    "none": {
+      "delta_pp": -3.8461538461538463,
+      "repaired": 0,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -8.641975308641975,
+        0.0
+      ]
+    },
+    "systematic-debugging": {
+      "delta_pp": 2.564102564102564,
+      "repaired": 5,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -4.878048780487805,
+        9.090909090909092
+      ]
+    },
+    "verification-before-completion": {
+      "delta_pp": -1.282051282051282,
+      "repaired": 4,
+      "regressed": 5,
+      "candidate_family_bootstrap_95_pp": [
+        -9.333333333333334,
+        5.88235294117647
+      ]
+    },
+    "property-based-testing": {
+      "delta_pp": -5.128205128205128,
+      "repaired": 1,
+      "regressed": 5,
+      "candidate_family_bootstrap_95_pp": [
+        -11.363636363636363,
+        0.0
+      ]
+    },
+    "mcp-builder": {
+      "delta_pp": 2.564102564102564,
+      "repaired": 5,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -5.263157894736842,
+        10.44819507115584
+      ]
+    },
+    "structure-control:systematic-debugging": {
+      "delta_pp": -2.564102564102564,
+      "repaired": 1,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -7.894736842105263,
+        2.4691358024691357
+      ]
+    },
+    "structure-control:verification-before-completion": {
+      "delta_pp": -3.8461538461538463,
+      "repaired": 0,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -8.641975308641975,
+        0.0
+      ]
+    },
+    "structure-control:property-based-testing": {
+      "delta_pp": -3.8461538461538463,
+      "repaired": 0,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -8.641975308641975,
+        0.0
+      ]
+    },
+    "structure-control:mcp-builder": {
+      "delta_pp": -2.564102564102564,
+      "repaired": 1,
+      "regressed": 3,
+      "candidate_family_bootstrap_95_pp": [
+        -7.894736842105263,
+        2.4691358024691357
+      ]
+    }
+  },
+  "versus_none": {
+    "format-control": {
+      "delta_pp": 3.8461538461538463,
+      "repaired": 3,
+      "regressed": 0,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        8.641975308641975
+      ]
+    },
+    "systematic-debugging": {
+      "delta_pp": 6.41025641025641,
+      "repaired": 6,
+      "regressed": 1,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        12.345679012345679
+      ]
+    },
+    "verification-before-completion": {
+      "delta_pp": 2.564102564102564,
+      "repaired": 4,
+      "regressed": 2,
+      "candidate_family_bootstrap_95_pp": [
+        -3.798685491723466,
+        8.433734939759036
+      ]
+    },
+    "property-based-testing": {
+      "delta_pp": -1.282051282051282,
+      "repaired": 1,
+      "regressed": 2,
+      "candidate_family_bootstrap_95_pp": [
+        -5.797101449275362,
+        2.8169014084507045
+      ]
+    },
+    "mcp-builder": {
+      "delta_pp": 6.41025641025641,
+      "repaired": 6,
+      "regressed": 1,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        13.924050632911392
+      ]
+    },
+    "structure-control:systematic-debugging": {
+      "delta_pp": 1.282051282051282,
+      "repaired": 1,
+      "regressed": 0,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        4.285714285714286
+      ]
+    },
+    "structure-control:verification-before-completion": {
+      "delta_pp": 0.0,
+      "repaired": 0,
+      "regressed": 0,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "structure-control:property-based-testing": {
+      "delta_pp": 0.0,
+      "repaired": 0,
+      "regressed": 0,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "structure-control:mcp-builder": {
+      "delta_pp": 1.282051282051282,
+      "repaired": 1,
+      "regressed": 0,
+      "candidate_family_bootstrap_95_pp": [
+        0.0,
+        4.285714285714286
+      ]
+    }
+  },
+  "matched_structure": {
+    "systematic-debugging": {
+      "delta_pp": 5.128205128205128,
+      "repaired": 5,
+      "regressed": 1,
+      "candidate_family_bootstrap_95_pp": [
+        -1.2345679012345678,
+        10.588235294117647
+      ]
+    },
+    "verification-before-completion": {
+      "delta_pp": 2.564102564102564,
+      "repaired": 4,
+      "regressed": 2,
+      "candidate_family_bootstrap_95_pp": [
+        -3.798685491723466,
+        8.433734939759036
+      ]
+    },
+    "property-based-testing": {
+      "delta_pp": -1.282051282051282,
+      "repaired": 1,
+      "regressed": 2,
+      "candidate_family_bootstrap_95_pp": [
+        -5.797101449275362,
+        2.8169014084507045
+      ]
+    },
+    "mcp-builder": {
+      "delta_pp": 5.128205128205128,
+      "repaired": 5,
+      "regressed": 1,
+      "candidate_family_bootstrap_95_pp": [
+        -1.3333333333333335,
+        12.32876712328767
+      ]
+    }
+  },
+  "execution_diagnostics": {
+    "none": {
+      "tasks": 78,
+      "submission_rejected": 1,
+      "execution_failed": 73,
+      "execution_passed": 4,
+      "execution_timeouts": 0,
+      "output_budget_reached": 1,
+      "input_tokens_total": 23948,
+      "generated_tokens_total": 5019,
+      "generated_tokens_mean": 64.34615384615384,
+      "generated_tokens_median": 36.0,
+      "generated_tokens_p95": 180.6999999999995,
+      "generated_tokens_per_public_pass": 1254.75
+    },
+    "format-control": {
+      "tasks": 78,
+      "submission_rejected": 8,
+      "execution_failed": 63,
+      "execution_passed": 7,
+      "execution_timeouts": 0,
+      "output_budget_reached": 6,
+      "input_tokens_total": 25586,
+      "generated_tokens_total": 11731,
+      "generated_tokens_mean": 150.39743589743588,
+      "generated_tokens_median": 47.0,
+      "generated_tokens_p95": 768.0,
+      "generated_tokens_per_public_pass": 1675.857142857143
+    },
+    "systematic-debugging": {
+      "tasks": 78,
+      "submission_rejected": 16,
+      "execution_failed": 53,
+      "execution_passed": 9,
+      "execution_timeouts": 0,
+      "output_budget_reached": 9,
+      "input_tokens_total": 206234,
+      "generated_tokens_total": 15351,
+      "generated_tokens_mean": 196.80769230769232,
+      "generated_tokens_median": 121.0,
+      "generated_tokens_p95": 768.0,
+      "generated_tokens_per_public_pass": 1705.6666666666667
+    },
+    "verification-before-completion": {
+      "tasks": 78,
+      "submission_rejected": 11,
+      "execution_failed": 61,
+      "execution_passed": 6,
+      "execution_timeouts": 0,
+      "output_budget_reached": 4,
+      "input_tokens_total": 93992,
+      "generated_tokens_total": 9610,
+      "generated_tokens_mean": 123.2051282051282,
+      "generated_tokens_median": 41.0,
+      "generated_tokens_p95": 512.9999999999975,
+      "generated_tokens_per_public_pass": 1601.6666666666667
+    },
+    "property-based-testing": {
+      "tasks": 78,
+      "submission_rejected": 14,
+      "execution_failed": 61,
+      "execution_passed": 3,
+      "execution_timeouts": 0,
+      "output_budget_reached": 4,
+      "input_tokens_total": 136580,
+      "generated_tokens_total": 11007,
+      "generated_tokens_mean": 141.1153846153846,
+      "generated_tokens_median": 46.5,
+      "generated_tokens_p95": 655.7999999999988,
+      "generated_tokens_per_public_pass": 3669.0
+    },
+    "mcp-builder": {
+      "tasks": 78,
+      "submission_rejected": 10,
+      "execution_failed": 59,
+      "execution_passed": 9,
+      "execution_timeouts": 0,
+      "output_budget_reached": 5,
+      "input_tokens_total": 179558,
+      "generated_tokens_total": 11921,
+      "generated_tokens_mean": 152.83333333333334,
+      "generated_tokens_median": 73.0,
+      "generated_tokens_p95": 768.0,
+      "generated_tokens_per_public_pass": 1324.5555555555557
+    },
+    "structure-control:systematic-debugging": {
+      "tasks": 78,
+      "submission_rejected": 6,
+      "execution_failed": 67,
+      "execution_passed": 5,
+      "execution_timeouts": 0,
+      "output_budget_reached": 3,
+      "input_tokens_total": 133460,
+      "generated_tokens_total": 7155,
+      "generated_tokens_mean": 91.73076923076923,
+      "generated_tokens_median": 39.0,
+      "generated_tokens_p95": 237.29999999999964,
+      "generated_tokens_per_public_pass": 1431.0
+    },
+    "structure-control:verification-before-completion": {
+      "tasks": 78,
+      "submission_rejected": 8,
+      "execution_failed": 66,
+      "execution_passed": 4,
+      "execution_timeouts": 0,
+      "output_budget_reached": 3,
+      "input_tokens_total": 70592,
+      "generated_tokens_total": 7836,
+      "generated_tokens_mean": 100.46153846153847,
+      "generated_tokens_median": 39.5,
+      "generated_tokens_p95": 281.39999999999986,
+      "generated_tokens_per_public_pass": 1959.0
+    },
+    "structure-control:property-based-testing": {
+      "tasks": 78,
+      "submission_rejected": 4,
+      "execution_failed": 70,
+      "execution_passed": 4,
+      "execution_timeouts": 0,
+      "output_budget_reached": 2,
+      "input_tokens_total": 68954,
+      "generated_tokens_total": 7067,
+      "generated_tokens_mean": 90.6025641025641,
+      "generated_tokens_median": 39.5,
+      "generated_tokens_p95": 235.34999999999974,
+      "generated_tokens_per_public_pass": 1766.75
+    },
+    "structure-control:mcp-builder": {
+      "tasks": 78,
+      "submission_rejected": 2,
+      "execution_failed": 71,
+      "execution_passed": 5,
+      "execution_timeouts": 0,
+      "output_budget_reached": 0,
+      "input_tokens_total": 111464,
+      "generated_tokens_total": 5833,
+      "generated_tokens_mean": 74.78205128205128,
+      "generated_tokens_median": 38.5,
+      "generated_tokens_p95": 236.84999999999968,
+      "generated_tokens_per_public_pass": 1166.6
+    }
+  },
+  "diagnostic_notes": [
+    "All tasks retained regardless of budget or parsing outcome.",
+    "Budget reached is a length flag, not by itself proof of a missing EOS or invalid program.",
+    "Timeouts are a subset of execution failures, not an additional outcome category.",
+    "Generated tokens per public pass is total generation divided by passes; null when zero passes.",
+    "Token counts measure usage, not latency, FLOPs, or financial cost."
+  ]
+}

@@ -1,0 +1,1 @@
+Repair result(message,failed). message is str, failed is bool. Return exactly an MCP-style dict with content=[{"type":"text","text":message}] and isError=failed. Domain failure is represented in the envelope, not by raising or omitting content.

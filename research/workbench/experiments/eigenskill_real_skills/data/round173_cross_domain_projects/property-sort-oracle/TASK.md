@@ -1,0 +1,1 @@
+Implement valid_sort(original, result), a property oracle for a sorting implementation. Accept exactly results that are nondecreasing and preserve all original elements with multiplicities. Inputs contain integers. Do not mutate inputs.

@@ -1,0 +1,1 @@
+Implement can_complete(revision, evidence). Return True only when evidence has the same revision, exit_code equal to 0, and a nonempty artifact_sha256. Missing fields mean incomplete. A successful older run is insufficient.

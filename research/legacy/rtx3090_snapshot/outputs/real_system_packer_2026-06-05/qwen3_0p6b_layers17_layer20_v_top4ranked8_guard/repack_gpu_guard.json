@@ -1,0 +1,78 @@
+{
+  "command": [
+    "python3",
+    "train_python/repack_qkv_precision_guard.py",
+    "--model",
+    "Qwen/Qwen3-0.6B",
+    "--base-summary",
+    "outputs/real_system_packer_2026-06-05/qwen3_0p6b_layers017_qkv8_guard/pack_summary.json",
+    "--row-overrides",
+    "model.layers.20.self_attn.v_proj:640:768=8;model.layers.20.self_attn.v_proj:256:384=8;model.layers.20.self_attn.v_proj:768:896=8;model.layers.20.self_attn.v_proj:128:256=8",
+    "--out-dir",
+    "outputs/real_system_packer_2026-06-05/qwen3_0p6b_layers17_layer20_v_top4ranked8_guard",
+    "--local-files-only",
+    "--verify"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "max_memory_used_mib": 2203,
+  "memory_total_mib": 8151,
+  "max_memory_used_ratio": 0.27027358606305973,
+  "max_utilization_gpu_pct": 6,
+  "start_state": {
+    "utilization_gpu_pct": 5,
+    "memory_used_mib": 2185,
+    "memory_total_mib": 8151,
+    "memory_used_ratio": 0.2680652680652681
+  },
+  "end_state": {
+    "utilization_gpu_pct": 5,
+    "memory_used_mib": 2194,
+    "memory_total_mib": 8151,
+    "memory_used_ratio": 0.2691694270641639
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2185,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.2680652680652681,
+      "t_seconds": 1780700393.0144038
+    },
+    {
+      "utilization_gpu_pct": 6,
+      "memory_used_mib": 2203,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.27027358606305973,
+      "t_seconds": 1780700395.0942674
+    },
+    {
+      "utilization_gpu_pct": 4,
+      "memory_used_mib": 2203,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.27027358606305973,
+      "t_seconds": 1780700397.1804454
+    },
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2202,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.2701509017298491,
+      "t_seconds": 1780700399.2622306
+    },
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2201,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.27002821739663846,
+      "t_seconds": 1780700401.3554544
+    },
+    {
+      "utilization_gpu_pct": 6,
+      "memory_used_mib": 2198,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.2696601643970065,
+      "t_seconds": 1780700403.457851
+    }
+  ]
+}

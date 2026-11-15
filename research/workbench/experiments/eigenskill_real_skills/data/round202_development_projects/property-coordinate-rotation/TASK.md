@@ -1,0 +1,1 @@
+Repair rotate(point,k). point is an integer (x,y) tuple. Return the point after k counterclockwise quarter turns around the origin, for any integer k including negative values. A single turn maps (x,y) to (-y,x). Four turns are the identity. Return a tuple.

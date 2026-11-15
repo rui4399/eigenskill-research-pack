@@ -1,0 +1,1 @@
+Repair compare(a,b). Versions are nonempty strings of nonnegative decimal integer segments separated by dots. Leading zeros are allowed. Compare segments numerically, padding missing trailing segments with zero. Return -1,0,1. No prerelease syntax is used.

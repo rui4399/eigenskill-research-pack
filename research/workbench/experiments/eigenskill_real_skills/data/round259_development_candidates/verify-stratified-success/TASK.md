@@ -1,0 +1,1 @@
+Repair accepted(groups,p,q). groups is a list of (successes,trials) integer pairs with 0<=successes<=trials. p,q are integers with q>0 and 0<=p<=q. Return True iff groups is nonempty and EVERY group has trials>0 and success rate >=p/q. A high pooled rate cannot compensate for one failing stratum. Use exact arithmetic for arbitrarily large counts; preserve groups. Return a bool.

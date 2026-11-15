@@ -1,0 +1,189 @@
+{
+  "task": "debug-bounded-queue",
+  "model": "Qwen3.5-0.8B",
+  "manifest_sha256": "799ef816f0e0b3c8895ded3c371397c74c4cd04c4d7e804271d1ed0bf3e2d139",
+  "raw_sha256": "bf74c59f71fbb015ac76bfa457f380de5fec7df7912a3ef4b1eaf6ff82e0be17",
+  "script_sha256": "d1931c36a37b6ff3d259a005273d29fe3d7b54174043bd975d28ba83138914d6",
+  "appended_probe": "\nfrom itertools import product\nfor n in range(5):\n    for values in product([-1,0,1], repeat=n):\n        for capacity in range(6):\n            for kind in range(3):\n                queue=list(values); alias=queue; before=list(queue)\n                item=([99] if kind==0 else {'x':1} if kind==1 else None)\n                expected=len(before)<capacity\n                result=solution.enqueue(queue,item,capacity)\n                assert result is expected\n                assert queue is alias\n                if expected:\n                    assert queue[:-1]==before and queue[-1] is item\n                else:\n                    assert queue==before\n",
+  "finite_cases_per_execution": 2178,
+  "actual_execution_calls": 14,
+  "trials": [
+    {
+      "label": "reference",
+      "expected": true,
+      "passed": true,
+      "source_sha256": "e9f151dff3bf2f903ac073620d89f6253307c097cba252533d10ff819418ebdd",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "off_by_one",
+      "expected": false,
+      "passed": false,
+      "source_sha256": "a6cbafa8c211d11f3cf6b76bc3bd527e189ca0a047f0b8e050e92c690f4dd6e9",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.enqueue(q,'c',2) is False and q==['a','b']\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "label": "replace_list",
+      "expected": false,
+      "passed": false,
+      "source_sha256": "1e8313c6db6514a0fc0abf989a3bf1b1f1578aa948c3eb6d06f81fac7d81cd3a",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert q==['a'] and q is alias\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "label": "copy_item",
+      "expected": false,
+      "passed": false,
+      "source_sha256": "eb84a707abbc30c849e391689bd5399ce3707cb5c4d362ce77ea53f236fac9a1",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 27, in <module>\n    assert queue[:-1]==before and queue[-1] is item\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "label": "none",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "e4b76b33f993af562ad844597aa42ef75a5661f7ef69672d467ed8c23151396e",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "format-control",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "e4b76b33f993af562ad844597aa42ef75a5661f7ef69672d467ed8c23151396e",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "systematic-debugging",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "4ca47d4e030ecae9f82431d805295783f89535fde16c8d5ba67d60ecf145367d",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "verification-before-completion",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "1ff2733a3d685e678153fccefd6d5a3e8c438ca91361107422b4745ae335b6c1",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "property-based-testing",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "c736ed8c6b9e132e0515ecc7c3edfc4c01aa6dd86fe0b9b50aab928b6b8d8543",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "mcp-builder",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "1ff2733a3d685e678153fccefd6d5a3e8c438ca91361107422b4745ae335b6c1",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "structure-control:systematic-debugging",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "e4b76b33f993af562ad844597aa42ef75a5661f7ef69672d467ed8c23151396e",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "structure-control:verification-before-completion",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "8be3a4e7f4151ee9987ce90e5d1d8bd0201d34663ebf523308ec0f95fadcdc88",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "structure-control:property-based-testing",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "e4b76b33f993af562ad844597aa42ef75a5661f7ef69672d467ed8c23151396e",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "structure-control:mcp-builder",
+      "expected": null,
+      "passed": true,
+      "source_sha256": "e4b76b33f993af562ad844597aa42ef75a5661f7ef69672d467ed8c23151396e",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    }
+  ],
+  "model_outputs_checked": 10,
+  "model_outputs_passed": 10,
+  "independent_review": false,
+  "model_generations": 0,
+  "limitations": [
+    "Post-output author diagnostic, not independent replication.",
+    "Finite ordinary-list domain only; no completeness claim.",
+    "No change to frozen acceptance or aggregate Skill estimates."
+  ]
+}

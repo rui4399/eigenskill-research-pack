@@ -1,0 +1,157 @@
+{
+  "version": "r267-interface-v2",
+  "tasks": [
+    {
+      "domain": "debugging",
+      "task": "cal267-stable-unique",
+      "signature": "stable_unique(xs)",
+      "description": "Return first occurrence of each integer, preserving order.",
+      "gold": "def stable_unique(xs):\n    return list(dict.fromkeys(xs))\n",
+      "mutant": "def stable_unique(xs):\n    return sorted(set(xs))\n",
+      "hidden_tests": "assert solution.stable_unique([3,1,3,2]) == [3,1,2]\nassert solution.stable_unique([])==[]"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal267-negative-index",
+      "signature": "lookup(xs,i)",
+      "description": "Return xs[i] only for 0 <= i < len(xs), otherwise None.",
+      "gold": "def lookup(xs,i):\n    return xs[i] if 0 <= i < len(xs) else None\n",
+      "mutant": "def lookup(xs,i):\n    return xs[i] if i < len(xs) else None\n",
+      "hidden_tests": "assert solution.lookup([7],-1) is None\nassert solution.lookup([7],0)==7\nassert solution.lookup([],0) is None"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal267-chunk-tail",
+      "signature": "chunks(xs,n)",
+      "description": "Split a list into consecutive chunks of size n, retaining the short tail. n is positive.",
+      "gold": "def chunks(xs,n):\n    return [xs[i:i+n] for i in range(0,len(xs),n)]\n",
+      "mutant": "def chunks(xs,n):\n    return [xs[i:i+n] for i in range(0,len(xs)-n+1,n)]\n",
+      "hidden_tests": "assert solution.chunks([1,2,3],2)==[[1,2],[3]]\nassert solution.chunks([],3)==[]"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal267-zero-value",
+      "signature": "resolve(mapping,key,fallback)",
+      "description": "Return stored value if key exists, even when falsy; otherwise fallback.",
+      "gold": "def resolve(mapping,key,fallback):\n    return mapping[key] if key in mapping else fallback\n",
+      "mutant": "def resolve(mapping,key,fallback):\n    return mapping.get(key) or fallback\n",
+      "hidden_tests": "assert solution.resolve({\"x\":0},\"x\",9)==0\nassert solution.resolve({},\"x\",9)==9"
+    },
+    {
+      "domain": "verification",
+      "task": "cal267-expiring-evidence",
+      "signature": "current(evidence,now)",
+      "description": "Evidence has expires and revoked fields. Accept iff now < expires and not revoked.",
+      "gold": "def current(evidence,now):\n    return now < evidence[\"expires\"] and not evidence[\"revoked\"]\n",
+      "mutant": "def current(evidence,now):\n    return now <= evidence[\"expires\"] and not evidence[\"revoked\"]\n",
+      "hidden_tests": "assert solution.current({\"expires\":5,\"revoked\":False},5) is False\nassert solution.current({\"expires\":5,\"revoked\":False},4) is True\nassert solution.current({\"expires\":5,\"revoked\":True},4) is False"
+    },
+    {
+      "domain": "verification",
+      "task": "cal267-artifact-set",
+      "signature": "complete(required,produced)",
+      "description": "Accept iff every required identifier occurs in produced. Extra produced identifiers are allowed.",
+      "gold": "def complete(required,produced):\n    return set(required) <= set(produced)\n",
+      "mutant": "def complete(required,produced):\n    return len(required)==len(produced)\n",
+      "hidden_tests": "assert solution.complete([\"a\"],[\"b\"]) is False\nassert solution.complete([\"a\"],[\"a\",\"b\"]) is True\nassert solution.complete([],[]) is True"
+    },
+    {
+      "domain": "verification",
+      "task": "cal267-unanimous-votes",
+      "signature": "approved(votes)",
+      "description": "Accept only a nonempty list whose every string equals APPROVE.",
+      "gold": "def approved(votes):\n    return bool(votes) and all(v==\"APPROVE\" for v in votes)\n",
+      "mutant": "def approved(votes):\n    return all(v==\"APPROVE\" for v in votes)\n",
+      "hidden_tests": "assert solution.approved([]) is False\nassert solution.approved([\"APPROVE\"]) is True\nassert solution.approved([\"APPROVE\",\"WAIT\"]) is False"
+    },
+    {
+      "domain": "verification",
+      "task": "cal267-evidence-digest",
+      "signature": "matches(expected,observed)",
+      "description": "Accept exact case-sensitive digest equality; neither argument may be empty.",
+      "gold": "def matches(expected,observed):\n    return bool(expected) and bool(observed) and expected==observed\n",
+      "mutant": "def matches(expected,observed):\n    return expected.lower()==observed.lower()\n",
+      "hidden_tests": "assert solution.matches(\"Ab\",\"ab\") is False\nassert solution.matches(\"\",\"\") is False\nassert solution.matches(\"Ab\",\"Ab\") is True"
+    },
+    {
+      "domain": "property",
+      "task": "cal267-rotation-property",
+      "signature": "rotation(a,b)",
+      "description": "Accept iff b is a cyclic rotation of a, preserving order and duplicates. Empty lists match.",
+      "gold": "def rotation(a,b):\n    return len(a)==len(b) and (not a or any(a[i:]+a[:i]==b for i in range(len(a))))\n",
+      "mutant": "def rotation(a,b):\n    return sorted(a)==sorted(b)\n",
+      "hidden_tests": "assert solution.rotation([1,2,3,4],[1,3,2,4]) is False\nassert solution.rotation([1,2,3],[2,3,1]) is True\nassert solution.rotation([],[]) is True"
+    },
+    {
+      "domain": "property",
+      "task": "cal267-prefix-property",
+      "signature": "prefix(a,b)",
+      "description": "Accept iff a is a prefix of b.",
+      "gold": "def prefix(a,b):\n    return b[:len(a)]==a\n",
+      "mutant": "def prefix(a,b):\n    return all(x in b for x in a)\n",
+      "hidden_tests": "assert solution.prefix([2],[1,2]) is False\nassert solution.prefix([],[1]) is True\nassert solution.prefix([1,2],[1]) is False"
+    },
+    {
+      "domain": "property",
+      "task": "cal267-idempotence-witness",
+      "signature": "idempotent(once,twice)",
+      "description": "The lists record output after applying a transform once and twice. Accept exact equality including order.",
+      "gold": "def idempotent(once,twice):\n    return once==twice\n",
+      "mutant": "def idempotent(once,twice):\n    return set(once)==set(twice)\n",
+      "hidden_tests": "assert solution.idempotent([1,2],[2,1]) is False\nassert solution.idempotent([1,1],[1]) is False\nassert solution.idempotent([],[]) is True"
+    },
+    {
+      "domain": "property",
+      "task": "cal267-inverse-witness",
+      "signature": "roundtrip(original,recovered)",
+      "description": "Accept exact string recovery including whitespace and case.",
+      "gold": "def roundtrip(original,recovered):\n    return original==recovered\n",
+      "mutant": "def roundtrip(original,recovered):\n    return original.strip().lower()==recovered.strip().lower()\n",
+      "hidden_tests": "assert solution.roundtrip(\" A\",\"a\") is False\nassert solution.roundtrip(\" A\",\" A\") is True"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal267-request-id",
+      "signature": "reply(request_id,value)",
+      "description": "Return a JSON-RPC success object with jsonrpc 2.0, original id and result. Preserve id type.",
+      "gold": "def reply(request_id,value):\n    return {\"jsonrpc\":\"2.0\",\"id\":request_id,\"result\":value}\n",
+      "mutant": "def reply(request_id,value):\n    return {\"jsonrpc\":\"2.0\",\"id\":str(request_id),\"result\":value}\n",
+      "hidden_tests": "assert solution.reply(7,None)=={\"jsonrpc\":\"2.0\",\"id\":7,\"result\":None}\nassert solution.reply(\"x\",0)[\"id\"]==\"x\""
+    },
+    {
+      "domain": "mcp",
+      "task": "cal267-tool-error-flag",
+      "signature": "tool_error(message)",
+      "description": "Return content containing one text block and isError True.",
+      "gold": "def tool_error(message):\n    return {\"content\":[{\"type\":\"text\",\"text\":message}],\"isError\":True}\n",
+      "mutant": "def tool_error(message):\n    return {\"content\":[{\"type\":\"text\",\"text\":message}],\"isError\":False}\n",
+      "hidden_tests": "assert solution.tool_error(\"bad\")=={\"content\":[{\"type\":\"text\",\"text\":\"bad\"}],\"isError\":True}"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal267-cursor-presence",
+      "signature": "has_next(cursor)",
+      "description": "None means no next page. All other strings, including empty string, denote a cursor.",
+      "gold": "def has_next(cursor):\n    return cursor is not None\n",
+      "mutant": "def has_next(cursor):\n    return bool(cursor)\n",
+      "hidden_tests": "assert solution.has_next(\"\") is True\nassert solution.has_next(None) is False\nassert solution.has_next(\"n\") is True"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal267-notification",
+      "signature": "notification(method,params)",
+      "description": "Return JSON-RPC notification with jsonrpc, method, params and no id key.",
+      "gold": "def notification(method,params):\n    return {\"jsonrpc\":\"2.0\",\"method\":method,\"params\":params}\n",
+      "mutant": "def notification(method,params):\n    return {\"jsonrpc\":\"2.0\",\"method\":method,\"params\":params,\"id\":None}\n",
+      "hidden_tests": "assert solution.notification(\"ping\",{})=={\"jsonrpc\":\"2.0\",\"method\":\"ping\",\"params\":{}}"
+    }
+  ],
+  "interfaces": {
+    "strict": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.",
+    "canonical": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected."
+  },
+  "scope": "16 new authored calibration candidates; not independently reviewed; no Skill efficacy test",
+  "independent_review": false,
+  "protocol_sha256": "b79b599a9cb4a415627b08567c259326e5aac46f88c8ecf2098375a1e3a50c1d",
+  "max_new_tokens": 768
+}

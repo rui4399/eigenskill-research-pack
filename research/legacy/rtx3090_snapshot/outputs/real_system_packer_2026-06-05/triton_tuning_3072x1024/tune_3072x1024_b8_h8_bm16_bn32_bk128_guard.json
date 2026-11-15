@@ -1,0 +1,74 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "train_python/triton_mixed_gemm.py",
+    "--rows",
+    "3072",
+    "--cols",
+    "1024",
+    "--batch",
+    "8",
+    "--high-every",
+    "8",
+    "--iters",
+    "60",
+    "--warmup",
+    "15",
+    "--block-m",
+    "16",
+    "--block-n",
+    "32",
+    "--block-k",
+    "128",
+    "--out",
+    "outputs/real_system_packer_2026-06-05/triton_tuning_3072x1024/tune_3072x1024_b8_h8_bm16_bn32_bk128.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "max_memory_used_mib": 2437,
+  "memory_total_mib": 8151,
+  "max_memory_used_ratio": 0.29898172003435164,
+  "max_utilization_gpu_pct": 6,
+  "start_state": {
+    "utilization_gpu_pct": 5,
+    "memory_used_mib": 2193,
+    "memory_total_mib": 8151,
+    "memory_used_ratio": 0.26904674273095325
+  },
+  "end_state": {
+    "utilization_gpu_pct": 5,
+    "memory_used_mib": 2186,
+    "memory_total_mib": 8151,
+    "memory_used_ratio": 0.2681879523984787
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2193,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.26904674273095325,
+      "t_seconds": 1780685224.5804055
+    },
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2188,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.26843332106490003,
+      "t_seconds": 1780685225.661547
+    },
+    {
+      "utilization_gpu_pct": 6,
+      "memory_used_mib": 2393,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.29358360937308303,
+      "t_seconds": 1780685226.720196
+    },
+    {
+      "utilization_gpu_pct": 5,
+      "memory_used_mib": 2437,
+      "memory_total_mib": 8151,
+      "memory_used_ratio": 0.29898172003435164,
+      "t_seconds": 1780685227.7823658
+    }
+  ]
+}

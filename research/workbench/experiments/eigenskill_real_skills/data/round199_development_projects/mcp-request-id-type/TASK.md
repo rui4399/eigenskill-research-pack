@@ -1,0 +1,1 @@
+Repair valid_request(value). Accept dicts with jsonrpc="2.0" and method a nonempty string. params, if present, must be a list or dict. id may be absent (notification); if present it must be None, a string, or exact type int (not bool, float, list, or dict). Extra keys are allowed. Do not mutate input.

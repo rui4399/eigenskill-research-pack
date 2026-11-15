@@ -1,0 +1,680 @@
+{
+  "passed": true,
+  "tasks": 22,
+  "executions": 66,
+  "gold_pass": 22,
+  "buggy_rejected": 22,
+  "mutant_rejected": 22,
+  "source_hashes": {
+    "round179_project_repair.py": "6aea9e65f6e88f37c9325606d5299a11998fafd8022529dd1fce2923084921e7",
+    "round172_isolated_python.py": "fbf5373274bbedf547815f7d7cbed5bf3f7cec31d5634d36af780487822c1647",
+    "round171_real_projects.py": "a8fdf8ba0c382cf4f529d805b16b8aa8eee449ec92a598a363f5b2c3ff842227",
+    "round173_cross_domain_projects.py": "be4907e0204cdefa9986665c4e1035abc3985648d3e895d37deee77658b6033e",
+    "round181_scenario_expansion.py": "40e201955bb24b9059872e4eb3493438c587fddaef9af4871fe3b1c51b38cb3f",
+    "round186_scenario_expansion.py": "4e65ce8599f6d8e8032a89713212b6fbf8e31b6615bfdbe2024f7c887d94977c"
+  },
+  "manifest_sha256": "714dd058109f627d7f0b1375ea31bd30d84f2f9fb34a05b3c4aad781d027414c",
+  "traces": [
+    {
+      "task": "tenant-cache",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "tenant-cache",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert fetch('beta', 'invoice') == 'beta:invoice'\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "tenant-cache",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 18, in <module>\n    assert len(calls) == 3, 'cache reuse is required'\nAssertionError: cache reuse is required\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "retry-budget",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "retry-budget",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "retry-budget",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "page-offset",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "page-offset",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.page(items, 1, 4) == [0,1,2,3]\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "page-offset",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.page(items, 2, 4) == [4,5,6,7]\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "money-rounding",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "money-rounding",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "money-rounding",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-artifact-revision",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-artifact-revision",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.can_complete('r2', {'revision':'r1','exit_code':0,'artifact_sha256':'abc'}) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-artifact-revision",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.can_complete('r2', {'revision':'r2','exit_code':1,'artifact_sha256':'abc'}) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-suite-coverage",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-suite-coverage",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 6, in <module>\n    assert solution.verified(['unit'], []) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-suite-coverage",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert solution.verified(['unit'], [{'name':'unit','exit_code':0},{'name':'unit','exit_code':1}]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-sort-oracle",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-sort-oracle",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_sort([3,1,1], [1,3]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-sort-oracle",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_sort([3,1,1], [1,3]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-partition-oracle",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-partition-oracle",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_partition([1,3,3], [1,3], [3], 3) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-partition-oracle",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_partition([1,3,3], [1,3], [3], 3) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-pagination-envelope",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-pagination-envelope",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert result['isError'] is False\nKeyError: 'isError'\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-pagination-envelope",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 12, in <module>\n    assert json.loads(block['text']) == {'items':items,'next_cursor':cursor}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-argument-validation",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-argument-validation",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert solution.valid_args(args) is False, args\n  File \"/work/solution.py\", line 2, in valid_args\n    return bool(args.get(\"query\"))\nAttributeError: 'NoneType' object has no attribute 'get'\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-argument-validation",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert solution.valid_args(args) is False, args\nAssertionError: {'query': 'a', 'limit': True}\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-cancelled-work",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-cancelled-work",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.active_jobs([('a','queued'),('a','cancelled')])==[]\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-cancelled-work",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.active_jobs([('a','queued'),('a','cancelled')])==[]\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.can_acquire(9,'a',10,'a') is True\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.can_acquire(9,'a',10,'a') is True\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.sufficient(r) is False,r\nAssertionError: {'exit_code': 0}\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.sufficient(r) is False,r\nAssertionError: {'exit_code': 0}\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.covered('prod',['unit'],[{'environment':'dev','check':'unit','passed':True}]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 6, in <module>\n    assert solution.covered('prod',[],[]) is True\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_dedup([3,1,3,2],[1,2,3]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 6, in <module>\n    assert solution.valid_dedup([3,1,3,2],[3,1,2]) is True\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_chunks([1,2,3],[[1],[2,3]],2) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_chunks([1,2,3],[[1],[2,3]],2) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.result(text,failed)=={'content':[{'type':'text','text':text}],'isError':failed}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.result(text,failed)=={'content':[{'type':'text','text':text}],'isError':failed}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.declaration(n,u,d)=={'name':n,'uriTemplate':u,'description':d}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.declaration(n,u,d)=={'name':n,'uriTemplate':u,'description':d}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-bounded-queue",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-bounded-queue",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.enqueue(q,'c',2) is False and q==['a','b']\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-bounded-queue",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.enqueue(q,'c',2) is False and q==['a','b']\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.approved('a','v2',[('a','v2','approve'),('b','v2','approve')]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 12, in <module>\n    assert solution.approved('a','v2',v) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.conserved([1,1,2],[1],[2,2]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.conserved([1,1,2],[1],[2,2]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert got=={'structuredContent':p,'content':[{'type':'text','text':json.dumps(p,ensure_ascii=False,sort_keys=True)}]}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert got=={'structuredContent':p,'content':[{'type':'text','text':json.dumps(p,ensure_ascii=False,sort_keys=True)}]}\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ],
+  "scope": "Authored fixture controls only; no model regrading or score changes; does not prove exhaustive grader correctness."
+}

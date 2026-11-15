@@ -1,0 +1,1 @@
+fn(text) accepts a string and returns a list of (character,count) tuples for consecutive runs in original order. Count is a positive integer. Empty string returns []. Separate runs of the same character must stay separate. Case and whitespace are significant. Write tests of fn.

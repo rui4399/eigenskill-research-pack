@@ -1,0 +1,140 @@
+{
+  "scope": "Author public development boundary audit, not independent review or inference",
+  "protected_sha256": {
+    "data/round250_development_acceptance_v2.json": "799ef816f0e0b3c8895ded3c371397c74c4cd04c4d7e804271d1ed0bf3e2d139",
+    "sources/round253_development_candidates.py": "cf106ccb71c54545e36ac67fd1e3839355ff9454ade7790618f6c18e2eeed2dc"
+  },
+  "appended_probes": {
+    "debug-simultaneous-diffusion": "\nvalues=[10**80,-7,3,0,11,-10**80,9]\nsaved=list(values)\nexpected=[-7,10**80+3,-7+0,3+11,-10**80,20,-10**80]\nresult=solution.diffuse(values)\nassert result==expected and result is not values and values==saved\n",
+    "verify-rounded-display-evidence": "\n# For real x in [r-1,r+1), every x<=limit iff r+1<=limit.\n# When limit=r, x=r+1/2 is a counterexample; equality at the\n# excluded upper endpoint still certifies the entire interval.\nfor reading in [-10**80,10**80]:\n    assert solution.certified(reading,reading) is False\n    assert solution.certified(reading,reading+1) is True\n    assert solution.certified(reading,reading+2) is True\n    assert solution.certified(reading,reading-1) is False\n",
+    "property-discrete-convolution": "\n# Explicit longer, asymmetric coefficient example, beyond length-2 tests.\na=[1,2,3]; b=[4,5,6]; expected=[4,13,28,27,18]\nfor c in [expected,[4,13,27,28,18],expected+[0],expected[:-1]]:\n    saved=(list(a),list(b),list(c))\n    assert solution.valid_convolution(a,b,c) is (c==expected)\n    assert (a,b,c)==saved\nbig=10**80\nassert solution.valid_convolution([big,-big],[2,3],[2*big,big,-3*big]) is True\n",
+    "mcp-local-argument-presence": "\nfor key in ['', '\\u03bb', 'missing']:\n    args={key:0,'other':7}; saved=dict(args)\n    assert solution.resolve(args,key,99,False)==(True,0)\n    assert args==saved\n    args={key:None}; saved=dict(args)\n    assert solution.resolve(args,key,99,False)==(False,None)\n    assert args==saved\nassert solution.resolve({'other':1},'',False,False)==(True,False)\n"
+  },
+  "traces": [
+    {
+      "task": "debug-simultaneous-diffusion",
+      "variant": "gold",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-simultaneous-diffusion",
+      "variant": "buggy",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 12, in <module>\n    assert result==expected and result is not values and values==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-simultaneous-diffusion",
+      "variant": "mutant",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 12, in <module>\n    assert result==expected and result is not values and values==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-rounded-display-evidence",
+      "variant": "gold",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-rounded-display-evidence",
+      "variant": "buggy",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.certified(r,limit) is expected\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-rounded-display-evidence",
+      "variant": "mutant",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.certified(r,limit) is expected\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-discrete-convolution",
+      "variant": "gold",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-discrete-convolution",
+      "variant": "buggy",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert solution.valid_convolution(a,b,c) is (c==expected)\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-discrete-convolution",
+      "variant": "mutant",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert solution.valid_convolution(a,b,c) is (c==expected)\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-argument-presence",
+      "variant": "gold",
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-argument-presence",
+      "variant": "buggy",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert result==expected\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-argument-presence",
+      "variant": "mutant",
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert result==expected\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ],
+  "executions": 12,
+  "reference_passes": 4,
+  "negative_rejections": 8,
+  "model_generations": 0,
+  "independent_review": false
+}

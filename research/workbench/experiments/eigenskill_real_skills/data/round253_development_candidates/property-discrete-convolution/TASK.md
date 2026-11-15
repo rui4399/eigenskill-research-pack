@@ -1,0 +1,1 @@
+Repair valid_convolution(a,b,c). a,b,c are lists of integers. Return True iff c is the exact discrete convolution of a and b: c[k]=sum(a[i]*b[j] for all valid i,j with i+j=k), and len(c)=len(a)+len(b)-1. If EITHER input is empty, the only valid c is []. Preserve all three inputs. Total-sum equality alone is insufficient.

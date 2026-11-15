@@ -1,0 +1,128 @@
+{
+  "new_scenes": 4,
+  "model_generations": 0,
+  "independent_review": 0,
+  "development_authored": 46,
+  "traces": [
+    {
+      "task": "debug-weighted-batch-mean",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.combined_mean(b)==w\n  File \"/work/solution.py\", line 2, in combined_mean\n    return sum(m for n,m in batches)/len(batches) if batches else None\nTypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-weighted-batch-mean",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-weighted-batch-mean",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.combined_mean(b)==w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-evidence-sequence",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.complete(\"r\",last,e) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-evidence-sequence",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-evidence-sequence",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.complete(\"r\",last,e) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-interval-union",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert y==w and xs==before\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-interval-union",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-interval-union",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert y==w and xs==before\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-text-content-projection",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.text_blocks(r)==w and repr(r)==before\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-text-content-projection",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-text-content-projection",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.text_blocks(r)==w and repr(r)==before\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ]
+}

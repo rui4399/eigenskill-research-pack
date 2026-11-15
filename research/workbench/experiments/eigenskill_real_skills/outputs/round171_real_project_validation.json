@@ -1,0 +1,119 @@
+{
+  "scope": "real Python subprocess regression harness; hand-authored trials, no model inference",
+  "model_generations": 0,
+  "runnable_development_projects": 4,
+  "independent_reviewed_scenes": 0,
+  "relations_reviewed": 0,
+  "security": "trusted development only; -I is not an OS sandbox",
+  "source_sha256": "a8fdf8ba0c382cf4f529d805b16b8aa8eee449ec92a598a363f5b2c3ff842227",
+  "trials": [
+    {
+      "task": "tenant-cache",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-vg9c7uw7/tests.py\", line 14, in <module>\n    assert fetch('beta', 'invoice') == 'beta:invoice'\nAssertionError\n",
+      "solution_sha256": "e2518033b0dbeff23a1d06be007d6eac95d74da549b0558f3457ceadcbcd458f",
+      "tests_sha256": "cdbd96272b774601ad570fec6552a4f990529b82129bb88f1b26d217fceac4c4"
+    },
+    {
+      "task": "tenant-cache",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "solution_sha256": "0fb7c54c7969324d1474fde3d1ab21fbfb9bae6b5dd4f1f92a68d429dd63e6e1",
+      "tests_sha256": "cdbd96272b774601ad570fec6552a4f990529b82129bb88f1b26d217fceac4c4"
+    },
+    {
+      "task": "tenant-cache",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-hfatd_am/tests.py\", line 18, in <module>\n    assert len(calls) == 3, 'cache reuse is required'\nAssertionError: cache reuse is required\n",
+      "solution_sha256": "9c14b4ac586ebaf0d881acbabd858dd40ba8a4cc0ab0e50e9047eff40cd614f3",
+      "tests_sha256": "cdbd96272b774601ad570fec6552a4f990529b82129bb88f1b26d217fceac4c4"
+    },
+    {
+      "task": "retry-budget",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-2ws9k30w/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+      "solution_sha256": "ba0e324783ce40bbab6b16a14a789787947193abbf52bb3f54babb37f6935ffd",
+      "tests_sha256": "96a0ed7c1c2410c934d57202b70733dca6dc4ecb9e97674f0db46dfe36314f29"
+    },
+    {
+      "task": "retry-budget",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "solution_sha256": "f1636d4ba6b82e2781c0a41a29992aad1f0b2e0619474cb0957a1bd6ba9decc9",
+      "tests_sha256": "96a0ed7c1c2410c934d57202b70733dca6dc4ecb9e97674f0db46dfe36314f29"
+    },
+    {
+      "task": "retry-budget",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-kfbed12q/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+      "solution_sha256": "874c63eb71c675a8b8eacbaf1c4be316a4b456951661fe8632a7098a28ca940b",
+      "tests_sha256": "96a0ed7c1c2410c934d57202b70733dca6dc4ecb9e97674f0db46dfe36314f29"
+    },
+    {
+      "task": "page-offset",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-64fdgbz_/tests.py\", line 7, in <module>\n    assert solution.page(items, 1, 4) == [0,1,2,3]\nAssertionError\n",
+      "solution_sha256": "30c36b0af9e773974598641855b7dfdda4c38f96a31c8d65f137a9d37baa0e3a",
+      "tests_sha256": "c1bd1e8eb50ada6042777db4bb2b0a4f9c1a4aeb1281337a62c637d702f5652a"
+    },
+    {
+      "task": "page-offset",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "solution_sha256": "d8e164713bfd487c6ef4900a10cae002d107a512cdf8715413eea8acecc005f4",
+      "tests_sha256": "c1bd1e8eb50ada6042777db4bb2b0a4f9c1a4aeb1281337a62c637d702f5652a"
+    },
+    {
+      "task": "page-offset",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-ee27yyyi/tests.py\", line 8, in <module>\n    assert solution.page(items, 2, 4) == [4,5,6,7]\nAssertionError\n",
+      "solution_sha256": "d59f213440ba2f9cec4304cf10eb32d0c90c07c6eff106bdcd56a87d79edae8d",
+      "tests_sha256": "c1bd1e8eb50ada6042777db4bb2b0a4f9c1a4aeb1281337a62c637d702f5652a"
+    },
+    {
+      "task": "money-rounding",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-0ebhhx0d/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+      "solution_sha256": "28bcff838ff8c12e1809008480a8ff5eb57e4193ba141068fd305710b8d599c7",
+      "tests_sha256": "dcd945a2c286561f7aefe2717877440dc7995341fe44d4048aeaca7f27acf9ac"
+    },
+    {
+      "task": "money-rounding",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "solution_sha256": "790a407dd40e81623429e7b1bf9fb0171bbd540de8e9e553effb497dbfdfe02d",
+      "tests_sha256": "dcd945a2c286561f7aefe2717877440dc7995341fe44d4048aeaca7f27acf9ac"
+    },
+    {
+      "task": "money-rounding",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/eigenskill-r171-6s254cxl/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+      "solution_sha256": "71485bf86df171d462bfe63696243ac9f3ac882089c36ba3b6053dc1d45bcfb9",
+      "tests_sha256": "dcd945a2c286561f7aefe2717877440dc7995341fe44d4048aeaca7f27acf9ac"
+    }
+  ]
+}

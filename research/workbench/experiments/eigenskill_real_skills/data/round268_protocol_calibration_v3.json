@@ -1,0 +1,157 @@
+{
+  "version": "r268-interface-v3",
+  "tasks": [
+    {
+      "domain": "debugging",
+      "task": "cal268-adjacent_runs",
+      "signature": "runs(xs)",
+      "description": "Return consecutive run lengths, in order, for a list of integers. Empty input returns [].",
+      "gold": "def runs(xs):\n    out=[]\n    for x in xs:\n        if out and x==last: out[-1]+=1\n        else: out.append(1)\n        last=x\n    return out\n",
+      "mutant": "def runs(xs):\n    return [xs.count(x) for x in dict.fromkeys(xs)]\n",
+      "hidden_tests": "assert solution.runs([1,1,2,1])==[2,1,1]\nassert solution.runs([])==[]"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal268-overlapping_matches",
+      "signature": "hits(text,needle)",
+      "description": "Return every starting index of needle in text, including overlaps. needle is nonempty.",
+      "gold": "def hits(text,needle):\n    return [i for i in range(len(text)-len(needle)+1) if text.startswith(needle,i)]\n",
+      "mutant": "def hits(text,needle):\n    return [text.find(needle)]\n",
+      "hidden_tests": "assert solution.hits(\"aaaa\",\"aa\")==[0,1,2]\nassert solution.hits(\"abc\",\"z\")==[]"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal268-merge_counts",
+      "signature": "merge(a,b)",
+      "description": "Return a new dictionary adding counts of matching keys; preserve unmatched keys. Do not mutate inputs.",
+      "gold": "def merge(a,b):\n    out=dict(a)\n    for k,v in b.items(): out[k]=out.get(k,0)+v\n    return out\n",
+      "mutant": "def merge(a,b):\n    return dict(a,**b)\n",
+      "hidden_tests": "a={\"x\":2}; b={\"x\":3,\"y\":1}\nassert solution.merge(a,b)=={\"x\":5,\"y\":1}\nassert a=={\"x\":2}\nassert solution.merge({}, {})=={}"
+    },
+    {
+      "domain": "debugging",
+      "task": "cal268-interval_intersection",
+      "signature": "intersection(a,b)",
+      "description": "a,b are half-open integer intervals (start,end), start<=end. Return intersection tuple, or None if empty.",
+      "gold": "def intersection(a,b):\n    lo=max(a[0],b[0]); hi=min(a[1],b[1])\n    return (lo,hi) if lo<hi else None\n",
+      "mutant": "def intersection(a,b):\n    return (max(a[0],b[0]),min(a[1],b[1]))\n",
+      "hidden_tests": "assert solution.intersection((0,2),(2,5)) is None\nassert solution.intersection((0,5),(2,7))==(2,5)"
+    },
+    {
+      "domain": "verification",
+      "task": "cal268-fresh_quorum",
+      "signature": "quorum(records,now,ttl,k)",
+      "description": "Each record is (unique voter string, timestamp, approved boolean). Count DISTINCT approving voters with 0<=now-timestamp<=ttl. Accept if count>=k; k>=1.",
+      "gold": "def quorum(records,now,ttl,k):\n    return len({v for v,t,ok in records if ok and 0<=now-t<=ttl})>=k\n",
+      "mutant": "def quorum(records,now,ttl,k):\n    return sum(ok for v,t,ok in records)>=k\n",
+      "hidden_tests": "assert solution.quorum([(\"a\",9,True),(\"a\",9,True)],10,3,2) is False\nassert solution.quorum([(\"a\",9,True),(\"b\",10,True)],10,3,2) is True\nassert solution.quorum([(\"a\",11,True)],10,3,1) is False"
+    },
+    {
+      "domain": "verification",
+      "task": "cal268-ordered_stages",
+      "signature": "ready(events)",
+      "description": "Events are strings. Accept iff the last occurrences of build,test,approve all exist and occur in that strict order. Other events allowed.",
+      "gold": "def ready(events):\n    pos={v:i for i,v in enumerate(events)}\n    return all(v in pos for v in (\"build\",\"test\",\"approve\")) and pos[\"build\"]<pos[\"test\"]<pos[\"approve\"]\n",
+      "mutant": "def ready(events):\n    return all(v in events for v in (\"build\",\"test\",\"approve\"))\n",
+      "hidden_tests": "assert solution.ready([\"build\",\"test\",\"approve\"]) is True\nassert solution.ready([\"build\",\"test\",\"approve\",\"build\"]) is False\nassert solution.ready([]) is False"
+    },
+    {
+      "domain": "verification",
+      "task": "cal268-version_evidence",
+      "signature": "certified(expected,results)",
+      "description": "expected maps artifact names to versions. results maps names to (version,passed boolean). Accept iff every expected artifact has matching version and passed is True. Extras allowed.",
+      "gold": "def certified(expected,results):\n    return all(k in results and results[k][0]==v and results[k][1] is True for k,v in expected.items())\n",
+      "mutant": "def certified(expected,results):\n    return all(k in results for k in expected)\n",
+      "hidden_tests": "assert solution.certified({\"x\":2},{\"x\":(1,True)}) is False\nassert solution.certified({\"x\":2},{\"x\":(2,False)}) is False\nassert solution.certified({\"x\":2},{\"x\":(2,True),\"y\":(1,True)}) is True"
+    },
+    {
+      "domain": "verification",
+      "task": "cal268-coverage_union",
+      "signature": "covered(required,reports)",
+      "description": "required is a list of case IDs. reports contains (case ID,status) pairs. Accept iff each required ID has at least one PASS report and no FAIL report. Extras ignored.",
+      "gold": "def covered(required,reports):\n    return all(any(i==r and s==\"PASS\" for i,s in reports) and not any(i==r and s==\"FAIL\" for i,s in reports) for r in required)\n",
+      "mutant": "def covered(required,reports):\n    return all(any(i==r and s==\"PASS\" for i,s in reports) for r in required)\n",
+      "hidden_tests": "assert solution.covered([\"a\"],[(\"a\",\"PASS\"),(\"a\",\"FAIL\")]) is False\nassert solution.covered([\"a\"],[(\"a\",\"PASS\")]) is True\nassert solution.covered([\"a\"],[]) is False"
+    },
+    {
+      "domain": "property",
+      "task": "cal268-multiset_subtraction",
+      "signature": "subtract(a,b)",
+      "description": "Remove from list a the earliest occurrence for each value in b if present. Preserve remaining order and do not mutate inputs.",
+      "gold": "def subtract(a,b):\n    out=list(a)\n    for x in b:\n        if x in out: out.remove(x)\n    return out\n",
+      "mutant": "def subtract(a,b):\n    return [x for x in a if x not in b]\n",
+      "hidden_tests": "assert solution.subtract([1,2,1,3],[1])==[2,1,3]\nassert solution.subtract([1],[2])==[1]"
+    },
+    {
+      "domain": "property",
+      "task": "cal268-stable_partition",
+      "signature": "partition(xs)",
+      "description": "Return (negative_list,nonnegative_list), preserving input order in each. Zero is nonnegative.",
+      "gold": "def partition(xs):\n    return ([x for x in xs if x<0],[x for x in xs if x>=0])\n",
+      "mutant": "def partition(xs):\n    return (sorted(x for x in xs if x<0),sorted(x for x in xs if x>=0))\n",
+      "hidden_tests": "assert solution.partition([-1,3,-2,0,2])==([-1,-2],[3,0,2])\nassert solution.partition([])==([],[])"
+    },
+    {
+      "domain": "property",
+      "task": "cal268-composition_table",
+      "signature": "compose(p,q)",
+      "description": "p,q are index permutations of equal length. Return r with r[i]=p[q[i]].",
+      "gold": "def compose(p,q):\n    return [p[i] for i in q]\n",
+      "mutant": "def compose(p,q):\n    return [q[i] for i in p]\n",
+      "hidden_tests": "assert solution.compose([1,0,2],[0,2,1])==[1,2,0]\nassert solution.compose([],[])==[]"
+    },
+    {
+      "domain": "property",
+      "task": "cal268-deduplicate_last",
+      "signature": "last_unique(xs)",
+      "description": "Keep only the LAST occurrence of each integer, preserving the order of those last occurrences.",
+      "gold": "def last_unique(xs):\n    return [x for i,x in enumerate(xs) if x not in xs[i+1:]]\n",
+      "mutant": "def last_unique(xs):\n    return list(dict.fromkeys(xs))\n",
+      "hidden_tests": "assert solution.last_unique([1,2,1,3,2])==[1,3,2]\nassert solution.last_unique([])==[]"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal268-batch_correlation",
+      "signature": "correlate(ids,replies)",
+      "description": "ids is a list of unique integer IDs. replies is a list of dicts with id,result. Return results aligned to ids, missing IDs mapped to None. Reply order arbitrary; duplicate reply IDs use last reply.",
+      "gold": "def correlate(ids,replies):\n    m={r[\"id\"]:r[\"result\"] for r in replies}\n    return [m.get(i) for i in ids]\n",
+      "mutant": "def correlate(ids,replies):\n    return [r[\"result\"] for r in replies]\n",
+      "hidden_tests": "assert solution.correlate([1,2,3],[{\"id\":2,\"result\":\"b\"},{\"id\":1,\"result\":\"a\"}])==[\"a\",\"b\",None]\nassert solution.correlate([1],[{\"id\":1,\"result\":0},{\"id\":1,\"result\":2}])==[2]"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal268-capability_gate",
+      "signature": "available(server,required)",
+      "description": "server is dict of capability names to dict settings. required is a list of names. Return True iff all names are PRESENT, even if their settings dict is empty.",
+      "gold": "def available(server,required):\n    return all(k in server for k in required)\n",
+      "mutant": "def available(server,required):\n    return all(server.get(k) for k in required)\n",
+      "hidden_tests": "assert solution.available({\"tools\":{}},[\"tools\"]) is True\nassert solution.available({},[\"tools\"]) is False"
+    },
+    {
+      "domain": "mcp",
+      "task": "cal268-text_blocks",
+      "signature": "text_only(content)",
+      "description": "content is list of typed dict blocks. Return text fields of blocks whose type is exactly text, joined with newline. Ignore other blocks. Text fields always exist for text blocks.",
+      "gold": "def text_only(content):\n    return \"\\n\".join(b[\"text\"] for b in content if b[\"type\"]==\"text\")\n",
+      "mutant": "def text_only(content):\n    return \"\".join(b[\"text\"] for b in content if b[\"type\"]==\"text\")\n",
+      "hidden_tests": "assert solution.text_only([{\"type\":\"text\",\"text\":\"a\"},{\"type\":\"image\"},{\"type\":\"text\",\"text\":\"b\"}])==\"a\\nb\"\nassert solution.text_only([])==\"\""
+    },
+    {
+      "domain": "mcp",
+      "task": "cal268-retry_policy",
+      "signature": "retryable(code,attempt,limit)",
+      "description": "Return True iff code is -32001 or -32002 AND attempt < limit. attempt,limit are nonnegative integers.",
+      "gold": "def retryable(code,attempt,limit):\n    return code in (-32001,-32002) and attempt<limit\n",
+      "mutant": "def retryable(code,attempt,limit):\n    return code in (-32001,-32002)\n",
+      "hidden_tests": "assert solution.retryable(-32001,2,2) is False\nassert solution.retryable(-32002,1,2) is True\nassert solution.retryable(-32600,0,2) is False"
+    }
+  ],
+  "interfaces": {
+    "strict": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.",
+    "canonical": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected."
+  },
+  "scope": "16 new authored calibration candidates; not independently reviewed; no Skill efficacy test",
+  "independent_review": false,
+  "protocol_sha256": "3c4fda6f08fd6124c6822d1fb42589c8a95e3b9e5be43178f7e2139b93653b14",
+  "max_new_tokens": 768
+}

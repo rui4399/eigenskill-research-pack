@@ -1,0 +1,1 @@
+Repair encode(fields) and decode(text). fields is a nonempty list of strings. Join fields with |, escaping each literal backslash as two backslashes and each literal | as backslash followed by |. decode reverses this encoding, preserving empty fields; its inputs are valid encodings only. Require decode(encode(fields))==fields. Do not mutate fields.

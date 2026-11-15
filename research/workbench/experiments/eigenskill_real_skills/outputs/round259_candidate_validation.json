@@ -1,0 +1,133 @@
+{
+  "executions": 12,
+  "reference_passes": 4,
+  "negative_rejections": 8,
+  "model_generations": 0,
+  "authored_candidates": 90,
+  "integrated_future_tasks": 86,
+  "live_tasks": 78,
+  "parent_sha256": "a0ae9ebd86a452c04e507c22efa56b50c1eeda8088df9f3ab64c8cc614b115ab",
+  "independent_review": false,
+  "traces": [
+    {
+      "task": "debug-integer-ties-even",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-integer-ties-even",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert solution.rounded_ratio(n,d)==round(Fraction(n,d))\n  File \"/work/solution.py\", line 2, in rounded_ratio\n    return round(n/d)\nOverflowError: integer division result too large for a float\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-integer-ties-even",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 9, in <module>\n    assert solution.rounded_ratio(n,d)==round(Fraction(n,d))\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-stratified-success",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-stratified-success",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert solution.accepted(groups,p,q) is want and groups==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-stratified-success",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert solution.accepted(groups,p,q) is want and groups==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bipartite-perfect-matching",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bipartite-perfect-matching",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert solution.valid_matching(n,edges,a) is want\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bipartite-perfect-matching",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert solution.valid_matching(n,edges,a) is want\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-oneof-selector",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-oneof-selector",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert solution.selector_ok(args) is want and args==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-local-oneof-selector",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert solution.selector_ok(args) is want and args==saved\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ]
+}

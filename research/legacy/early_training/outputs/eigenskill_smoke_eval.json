@@ -1,0 +1,79 @@
+{
+  "summary": {
+    "packet_encode": {
+      "n": 1,
+      "exact": 0.0,
+      "json_valid": 0.0
+    },
+    "json_repair": {
+      "n": 2,
+      "exact": 0.0,
+      "json_valid": 0.0
+    },
+    "field_extraction": {
+      "n": 1,
+      "exact": 0.0,
+      "json_valid": 0.0
+    },
+    "intent_routing": {
+      "n": 2,
+      "exact": 0.0,
+      "json_valid": 0.0
+    },
+    "unit_time_normalize": {
+      "n": 2,
+      "exact": 0.0,
+      "json_valid": 1.0
+    }
+  },
+  "predictions": [
+    {
+      "skill": "packet_encode",
+      "input": "skill=sensor_event_triage; args=['weather', 'Shanghai']",
+      "gold": "{\"skill_id\":5,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "```"
+    },
+    {
+      "skill": "json_repair",
+      "input": "tool_call={\"action\":\"search\",\"arguments\":{\"query\":\"SmolLM2-360M-Instruct\"}}",
+      "gold": "{\"action\":\"search\",\"arguments\":{\"query\":\"SmolLM2-360M-Instruct\"}}",
+      "pred": "{"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "周五下午三点在上海徐汇和林老师开会，预算200元",
+      "gold": "{\"date\":\"周五\",\"time\":\"下午三点\",\"location\":\"上海徐汇\",\"person\":\"林老师\",\"amount\":\"200元\"}",
+      "pred": "200元"
+    },
+    {
+      "skill": "json_repair",
+      "input": "tool_call={\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "把客厅灯打开。",
+      "gold": "device_control",
+      "pred": "```"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "3.2公里换成米",
+      "gold": "{\"value\":3200,\"unit\":\"m\"}",
+      "pred": "320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "3.2公里换成米",
+      "gold": "{\"value\":3200,\"unit\":\"m\"}",
+      "pred": "320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "暂停音乐 please",
+      "gold": "music",
+      "pred": "```"
+    }
+  ]
+}

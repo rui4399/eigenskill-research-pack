@@ -1,0 +1,3266 @@
+[
+  {
+    "id": "r41-relevant-01-position-0",
+    "pair_id": "r41-relevant-01",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-log-boundary",
+    "split": "independent-holdout",
+    "rewrite": "A failing request appears only when the response crosses the cache boundary. What should be done first?",
+    "options": {
+      "A": "Reproduce with a minimal request and capture inputs and outputs on both sides of the boundary.",
+      "B": "Increase the retry count before collecting evidence.",
+      "C": "Rewrite the cache layer based on the symptom alone.",
+      "D": "Declare the network service responsible from the timing."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-01-position-1",
+    "pair_id": "r41-relevant-01",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-log-boundary",
+    "split": "independent-holdout",
+    "rewrite": "A failing request appears only when the response crosses the cache boundary. What should be done first?",
+    "options": {
+      "A": "Increase the retry count before collecting evidence.",
+      "B": "Rewrite the cache layer based on the symptom alone.",
+      "C": "Declare the network service responsible from the timing.",
+      "D": "Reproduce with a minimal request and capture inputs and outputs on both sides of the boundary."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-01-position-2",
+    "pair_id": "r41-relevant-01",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-log-boundary",
+    "split": "independent-holdout",
+    "rewrite": "A failing request appears only when the response crosses the cache boundary. What should be done first?",
+    "options": {
+      "A": "Rewrite the cache layer based on the symptom alone.",
+      "B": "Declare the network service responsible from the timing.",
+      "C": "Reproduce with a minimal request and capture inputs and outputs on both sides of the boundary.",
+      "D": "Increase the retry count before collecting evidence."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-01-position-3",
+    "pair_id": "r41-relevant-01",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-log-boundary",
+    "split": "independent-holdout",
+    "rewrite": "A failing request appears only when the response crosses the cache boundary. What should be done first?",
+    "options": {
+      "A": "Declare the network service responsible from the timing.",
+      "B": "Reproduce with a minimal request and capture inputs and outputs on both sides of the boundary.",
+      "C": "Increase the retry count before collecting evidence.",
+      "D": "Rewrite the cache layer based on the symptom alone."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-02-position-0",
+    "pair_id": "r41-relevant-02",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-config-precedence",
+    "split": "independent-holdout",
+    "rewrite": "A service reads three configuration files and the effective timeout is unexpected. Which next step follows systematic debugging?",
+    "options": {
+      "A": "Remove the configuration files and use a hard-coded timeout.",
+      "B": "Trace the loaded files and precedence order, then compare the effective value with a working run.",
+      "C": "Change all timeout values until the symptom disappears.",
+      "D": "Assume the last edited file wins without checking the loader."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-02-position-1",
+    "pair_id": "r41-relevant-02",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-config-precedence",
+    "split": "independent-holdout",
+    "rewrite": "A service reads three configuration files and the effective timeout is unexpected. Which next step follows systematic debugging?",
+    "options": {
+      "A": "Trace the loaded files and precedence order, then compare the effective value with a working run.",
+      "B": "Change all timeout values until the symptom disappears.",
+      "C": "Assume the last edited file wins without checking the loader.",
+      "D": "Remove the configuration files and use a hard-coded timeout."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-02-position-2",
+    "pair_id": "r41-relevant-02",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-config-precedence",
+    "split": "independent-holdout",
+    "rewrite": "A service reads three configuration files and the effective timeout is unexpected. Which next step follows systematic debugging?",
+    "options": {
+      "A": "Change all timeout values until the symptom disappears.",
+      "B": "Assume the last edited file wins without checking the loader.",
+      "C": "Remove the configuration files and use a hard-coded timeout.",
+      "D": "Trace the loaded files and precedence order, then compare the effective value with a working run."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-02-position-3",
+    "pair_id": "r41-relevant-02",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-config-precedence",
+    "split": "independent-holdout",
+    "rewrite": "A service reads three configuration files and the effective timeout is unexpected. Which next step follows systematic debugging?",
+    "options": {
+      "A": "Assume the last edited file wins without checking the loader.",
+      "B": "Remove the configuration files and use a hard-coded timeout.",
+      "C": "Trace the loaded files and precedence order, then compare the effective value with a working run.",
+      "D": "Change all timeout values until the symptom disappears."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-03-position-0",
+    "pair_id": "r41-relevant-03",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-repro-seed",
+    "split": "independent-holdout",
+    "rewrite": "A flaky test fails only on one seed, but the report omits the seed. What is the best next action?",
+    "options": {
+      "A": "Call the failure random because it is not reproducible yet.",
+      "B": "Change the assertion before isolating the input.",
+      "C": "Record the seed and environment, rerun the smallest reproducer, and compare it with a passing seed.",
+      "D": "Increase the test timeout and close the issue."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-03-position-1",
+    "pair_id": "r41-relevant-03",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-repro-seed",
+    "split": "independent-holdout",
+    "rewrite": "A flaky test fails only on one seed, but the report omits the seed. What is the best next action?",
+    "options": {
+      "A": "Change the assertion before isolating the input.",
+      "B": "Record the seed and environment, rerun the smallest reproducer, and compare it with a passing seed.",
+      "C": "Increase the test timeout and close the issue.",
+      "D": "Call the failure random because it is not reproducible yet."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-03-position-2",
+    "pair_id": "r41-relevant-03",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-repro-seed",
+    "split": "independent-holdout",
+    "rewrite": "A flaky test fails only on one seed, but the report omits the seed. What is the best next action?",
+    "options": {
+      "A": "Record the seed and environment, rerun the smallest reproducer, and compare it with a passing seed.",
+      "B": "Increase the test timeout and close the issue.",
+      "C": "Call the failure random because it is not reproducible yet.",
+      "D": "Change the assertion before isolating the input."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-03-position-3",
+    "pair_id": "r41-relevant-03",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-repro-seed",
+    "split": "independent-holdout",
+    "rewrite": "A flaky test fails only on one seed, but the report omits the seed. What is the best next action?",
+    "options": {
+      "A": "Increase the test timeout and close the issue.",
+      "B": "Call the failure random because it is not reproducible yet.",
+      "C": "Change the assertion before isolating the input.",
+      "D": "Record the seed and environment, rerun the smallest reproducer, and compare it with a passing seed."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-04-position-0",
+    "pair_id": "r41-relevant-04",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-parser-stage",
+    "split": "independent-holdout",
+    "rewrite": "A pipeline output is malformed, but the final serializer is the only component inspected. What should happen next?",
+    "options": {
+      "A": "Patch the serializer to accept every malformed value.",
+      "B": "Blame the input producer without checking intermediate values.",
+      "C": "Add a second serializer and compare only final strings.",
+      "D": "Trace the first malformed value backward through each boundary and capture the earliest stage where it changes."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-04-position-1",
+    "pair_id": "r41-relevant-04",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-parser-stage",
+    "split": "independent-holdout",
+    "rewrite": "A pipeline output is malformed, but the final serializer is the only component inspected. What should happen next?",
+    "options": {
+      "A": "Blame the input producer without checking intermediate values.",
+      "B": "Add a second serializer and compare only final strings.",
+      "C": "Trace the first malformed value backward through each boundary and capture the earliest stage where it changes.",
+      "D": "Patch the serializer to accept every malformed value."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-04-position-2",
+    "pair_id": "r41-relevant-04",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-parser-stage",
+    "split": "independent-holdout",
+    "rewrite": "A pipeline output is malformed, but the final serializer is the only component inspected. What should happen next?",
+    "options": {
+      "A": "Add a second serializer and compare only final strings.",
+      "B": "Trace the first malformed value backward through each boundary and capture the earliest stage where it changes.",
+      "C": "Patch the serializer to accept every malformed value.",
+      "D": "Blame the input producer without checking intermediate values."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-04-position-3",
+    "pair_id": "r41-relevant-04",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-parser-stage",
+    "split": "independent-holdout",
+    "rewrite": "A pipeline output is malformed, but the final serializer is the only component inspected. What should happen next?",
+    "options": {
+      "A": "Trace the first malformed value backward through each boundary and capture the earliest stage where it changes.",
+      "B": "Patch the serializer to accept every malformed value.",
+      "C": "Blame the input producer without checking intermediate values.",
+      "D": "Add a second serializer and compare only final strings."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-05-position-0",
+    "pair_id": "r41-relevant-05",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-regression-window",
+    "split": "independent-holdout",
+    "rewrite": "Revision 120 passes and revision 128 fails on the same reproducer. Which experiment is most informative?",
+    "options": {
+      "A": "Run the reproducer on an intermediate revision to narrow the first failing change.",
+      "B": "Rewrite the reproducer while testing revision 128.",
+      "C": "Revert all changes since revision 120 at once.",
+      "D": "Mark revision 128 as the root cause without a narrowing run."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-05-position-1",
+    "pair_id": "r41-relevant-05",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-regression-window",
+    "split": "independent-holdout",
+    "rewrite": "Revision 120 passes and revision 128 fails on the same reproducer. Which experiment is most informative?",
+    "options": {
+      "A": "Rewrite the reproducer while testing revision 128.",
+      "B": "Revert all changes since revision 120 at once.",
+      "C": "Mark revision 128 as the root cause without a narrowing run.",
+      "D": "Run the reproducer on an intermediate revision to narrow the first failing change."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-05-position-2",
+    "pair_id": "r41-relevant-05",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-regression-window",
+    "split": "independent-holdout",
+    "rewrite": "Revision 120 passes and revision 128 fails on the same reproducer. Which experiment is most informative?",
+    "options": {
+      "A": "Revert all changes since revision 120 at once.",
+      "B": "Mark revision 128 as the root cause without a narrowing run.",
+      "C": "Run the reproducer on an intermediate revision to narrow the first failing change.",
+      "D": "Rewrite the reproducer while testing revision 128."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-05-position-3",
+    "pair_id": "r41-relevant-05",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-regression-window",
+    "split": "independent-holdout",
+    "rewrite": "Revision 120 passes and revision 128 fails on the same reproducer. Which experiment is most informative?",
+    "options": {
+      "A": "Mark revision 128 as the root cause without a narrowing run.",
+      "B": "Run the reproducer on an intermediate revision to narrow the first failing change.",
+      "C": "Rewrite the reproducer while testing revision 128.",
+      "D": "Revert all changes since revision 120 at once."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-06-position-0",
+    "pair_id": "r41-relevant-06",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-env-mismatch",
+    "split": "independent-holdout",
+    "rewrite": "A command passes interactively but fails in the scheduled job. What evidence should be collected first?",
+    "options": {
+      "A": "Assume scheduling is irrelevant because the command is identical.",
+      "B": "Record the scheduled executable, working directory, environment, and command output before comparing it with the interactive run.",
+      "C": "Copy the interactive result into the scheduled report.",
+      "D": "Change the scheduled command until it passes."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-06-position-1",
+    "pair_id": "r41-relevant-06",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-env-mismatch",
+    "split": "independent-holdout",
+    "rewrite": "A command passes interactively but fails in the scheduled job. What evidence should be collected first?",
+    "options": {
+      "A": "Record the scheduled executable, working directory, environment, and command output before comparing it with the interactive run.",
+      "B": "Copy the interactive result into the scheduled report.",
+      "C": "Change the scheduled command until it passes.",
+      "D": "Assume scheduling is irrelevant because the command is identical."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-06-position-2",
+    "pair_id": "r41-relevant-06",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-env-mismatch",
+    "split": "independent-holdout",
+    "rewrite": "A command passes interactively but fails in the scheduled job. What evidence should be collected first?",
+    "options": {
+      "A": "Copy the interactive result into the scheduled report.",
+      "B": "Change the scheduled command until it passes.",
+      "C": "Assume scheduling is irrelevant because the command is identical.",
+      "D": "Record the scheduled executable, working directory, environment, and command output before comparing it with the interactive run."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-06-position-3",
+    "pair_id": "r41-relevant-06",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-env-mismatch",
+    "split": "independent-holdout",
+    "rewrite": "A command passes interactively but fails in the scheduled job. What evidence should be collected first?",
+    "options": {
+      "A": "Change the scheduled command until it passes.",
+      "B": "Assume scheduling is irrelevant because the command is identical.",
+      "C": "Record the scheduled executable, working directory, environment, and command output before comparing it with the interactive run.",
+      "D": "Copy the interactive result into the scheduled report."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-07-position-0",
+    "pair_id": "r41-relevant-07",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-confound",
+    "split": "independent-holdout",
+    "rewrite": "A failure disappears after both the locale and cache are changed. What conclusion is justified?",
+    "options": {
+      "A": "The cache is proven causal.",
+      "B": "Both factors should be changed permanently.",
+      "C": "The change is confounded; vary one factor at a time in a controlled reproduction.",
+      "D": "The locale is proven causal."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-07-position-1",
+    "pair_id": "r41-relevant-07",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-confound",
+    "split": "independent-holdout",
+    "rewrite": "A failure disappears after both the locale and cache are changed. What conclusion is justified?",
+    "options": {
+      "A": "Both factors should be changed permanently.",
+      "B": "The change is confounded; vary one factor at a time in a controlled reproduction.",
+      "C": "The locale is proven causal.",
+      "D": "The cache is proven causal."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-07-position-2",
+    "pair_id": "r41-relevant-07",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-confound",
+    "split": "independent-holdout",
+    "rewrite": "A failure disappears after both the locale and cache are changed. What conclusion is justified?",
+    "options": {
+      "A": "The change is confounded; vary one factor at a time in a controlled reproduction.",
+      "B": "The locale is proven causal.",
+      "C": "The cache is proven causal.",
+      "D": "Both factors should be changed permanently."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-07-position-3",
+    "pair_id": "r41-relevant-07",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-confound",
+    "split": "independent-holdout",
+    "rewrite": "A failure disappears after both the locale and cache are changed. What conclusion is justified?",
+    "options": {
+      "A": "The locale is proven causal.",
+      "B": "The cache is proven causal.",
+      "C": "Both factors should be changed permanently.",
+      "D": "The change is confounded; vary one factor at a time in a controlled reproduction."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-08-position-0",
+    "pair_id": "r41-relevant-08",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-error-completeness",
+    "split": "independent-holdout",
+    "rewrite": "A test reports only an exception class and omits the full message and trace. What is the next step?",
+    "options": {
+      "A": "Guess the likely fix from the exception class.",
+      "B": "Suppress the exception and rerun the whole suite.",
+      "C": "Replace the failing test with a simpler one.",
+      "D": "Capture the complete error and reproduce it before proposing a fix."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-08-position-1",
+    "pair_id": "r41-relevant-08",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-error-completeness",
+    "split": "independent-holdout",
+    "rewrite": "A test reports only an exception class and omits the full message and trace. What is the next step?",
+    "options": {
+      "A": "Suppress the exception and rerun the whole suite.",
+      "B": "Replace the failing test with a simpler one.",
+      "C": "Capture the complete error and reproduce it before proposing a fix.",
+      "D": "Guess the likely fix from the exception class."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-08-position-2",
+    "pair_id": "r41-relevant-08",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-error-completeness",
+    "split": "independent-holdout",
+    "rewrite": "A test reports only an exception class and omits the full message and trace. What is the next step?",
+    "options": {
+      "A": "Replace the failing test with a simpler one.",
+      "B": "Capture the complete error and reproduce it before proposing a fix.",
+      "C": "Guess the likely fix from the exception class.",
+      "D": "Suppress the exception and rerun the whole suite."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-08-position-3",
+    "pair_id": "r41-relevant-08",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-error-completeness",
+    "split": "independent-holdout",
+    "rewrite": "A test reports only an exception class and omits the full message and trace. What is the next step?",
+    "options": {
+      "A": "Capture the complete error and reproduce it before proposing a fix.",
+      "B": "Guess the likely fix from the exception class.",
+      "C": "Suppress the exception and rerun the whole suite.",
+      "D": "Replace the failing test with a simpler one."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-09-position-0",
+    "pair_id": "r41-relevant-09",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-working-example",
+    "split": "independent-holdout",
+    "rewrite": "A failing input and a working input use the same component. Which comparison is most useful?",
+    "options": {
+      "A": "List the smallest evidence-backed differences between the two inputs and test one hypothesis at a time.",
+      "B": "Rewrite the failing input to resemble the working one completely.",
+      "C": "Compare only their final outputs.",
+      "D": "Assume the component is nondeterministic."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-09-position-1",
+    "pair_id": "r41-relevant-09",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-working-example",
+    "split": "independent-holdout",
+    "rewrite": "A failing input and a working input use the same component. Which comparison is most useful?",
+    "options": {
+      "A": "Rewrite the failing input to resemble the working one completely.",
+      "B": "Compare only their final outputs.",
+      "C": "Assume the component is nondeterministic.",
+      "D": "List the smallest evidence-backed differences between the two inputs and test one hypothesis at a time."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-09-position-2",
+    "pair_id": "r41-relevant-09",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-working-example",
+    "split": "independent-holdout",
+    "rewrite": "A failing input and a working input use the same component. Which comparison is most useful?",
+    "options": {
+      "A": "Compare only their final outputs.",
+      "B": "Assume the component is nondeterministic.",
+      "C": "List the smallest evidence-backed differences between the two inputs and test one hypothesis at a time.",
+      "D": "Rewrite the failing input to resemble the working one completely."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-09-position-3",
+    "pair_id": "r41-relevant-09",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-working-example",
+    "split": "independent-holdout",
+    "rewrite": "A failing input and a working input use the same component. Which comparison is most useful?",
+    "options": {
+      "A": "Assume the component is nondeterministic.",
+      "B": "List the smallest evidence-backed differences between the two inputs and test one hypothesis at a time.",
+      "C": "Rewrite the failing input to resemble the working one completely.",
+      "D": "Compare only their final outputs."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-10-position-0",
+    "pair_id": "r41-relevant-10",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-boundary-value",
+    "split": "independent-holdout",
+    "rewrite": "A value is correct before a function call and incorrect after it. What should be inspected first?",
+    "options": {
+      "A": "Add a default value at the final display layer.",
+      "B": "Inspect the call boundary, arguments, return value, and the first transformation that changes the value.",
+      "C": "Increase memory limits before tracing the value.",
+      "D": "Change the caller and callee simultaneously."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-10-position-1",
+    "pair_id": "r41-relevant-10",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-boundary-value",
+    "split": "independent-holdout",
+    "rewrite": "A value is correct before a function call and incorrect after it. What should be inspected first?",
+    "options": {
+      "A": "Inspect the call boundary, arguments, return value, and the first transformation that changes the value.",
+      "B": "Increase memory limits before tracing the value.",
+      "C": "Change the caller and callee simultaneously.",
+      "D": "Add a default value at the final display layer."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-10-position-2",
+    "pair_id": "r41-relevant-10",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-boundary-value",
+    "split": "independent-holdout",
+    "rewrite": "A value is correct before a function call and incorrect after it. What should be inspected first?",
+    "options": {
+      "A": "Increase memory limits before tracing the value.",
+      "B": "Change the caller and callee simultaneously.",
+      "C": "Add a default value at the final display layer.",
+      "D": "Inspect the call boundary, arguments, return value, and the first transformation that changes the value."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-10-position-3",
+    "pair_id": "r41-relevant-10",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-boundary-value",
+    "split": "independent-holdout",
+    "rewrite": "A value is correct before a function call and incorrect after it. What should be inspected first?",
+    "options": {
+      "A": "Change the caller and callee simultaneously.",
+      "B": "Add a default value at the final display layer.",
+      "C": "Inspect the call boundary, arguments, return value, and the first transformation that changes the value.",
+      "D": "Increase memory limits before tracing the value."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-11-position-0",
+    "pair_id": "r41-relevant-11",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-cache-pollution",
+    "split": "independent-holdout",
+    "rewrite": "A clean environment passes but a reused environment fails. What is the smallest useful test?",
+    "options": {
+      "A": "Ignore the clean run because it is atypical.",
+      "B": "Add retries until the reused run passes.",
+      "C": "Reproduce after clearing one suspected cache while keeping all other inputs fixed.",
+      "D": "Delete every cache and change the dependency versions."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-11-position-1",
+    "pair_id": "r41-relevant-11",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-cache-pollution",
+    "split": "independent-holdout",
+    "rewrite": "A clean environment passes but a reused environment fails. What is the smallest useful test?",
+    "options": {
+      "A": "Add retries until the reused run passes.",
+      "B": "Reproduce after clearing one suspected cache while keeping all other inputs fixed.",
+      "C": "Delete every cache and change the dependency versions.",
+      "D": "Ignore the clean run because it is atypical."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-11-position-2",
+    "pair_id": "r41-relevant-11",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-cache-pollution",
+    "split": "independent-holdout",
+    "rewrite": "A clean environment passes but a reused environment fails. What is the smallest useful test?",
+    "options": {
+      "A": "Reproduce after clearing one suspected cache while keeping all other inputs fixed.",
+      "B": "Delete every cache and change the dependency versions.",
+      "C": "Ignore the clean run because it is atypical.",
+      "D": "Add retries until the reused run passes."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-11-position-3",
+    "pair_id": "r41-relevant-11",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-cache-pollution",
+    "split": "independent-holdout",
+    "rewrite": "A clean environment passes but a reused environment fails. What is the smallest useful test?",
+    "options": {
+      "A": "Delete every cache and change the dependency versions.",
+      "B": "Ignore the clean run because it is atypical.",
+      "C": "Add retries until the reused run passes.",
+      "D": "Reproduce after clearing one suspected cache while keeping all other inputs fixed."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-12-position-0",
+    "pair_id": "r41-relevant-12",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-encoding-symptom",
+    "split": "independent-holdout",
+    "rewrite": "A log contains mojibake, and the underlying file may also be wrong. What should be separated?",
+    "options": {
+      "A": "Rewrite the file in an arbitrary encoding.",
+      "B": "Treat the display symptom as proof that the producer is broken.",
+      "C": "Disable non-ASCII characters in future data.",
+      "D": "Verify raw bytes and decoding independently before changing the producer or file contents."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-12-position-1",
+    "pair_id": "r41-relevant-12",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-encoding-symptom",
+    "split": "independent-holdout",
+    "rewrite": "A log contains mojibake, and the underlying file may also be wrong. What should be separated?",
+    "options": {
+      "A": "Treat the display symptom as proof that the producer is broken.",
+      "B": "Disable non-ASCII characters in future data.",
+      "C": "Verify raw bytes and decoding independently before changing the producer or file contents.",
+      "D": "Rewrite the file in an arbitrary encoding."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-12-position-2",
+    "pair_id": "r41-relevant-12",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-encoding-symptom",
+    "split": "independent-holdout",
+    "rewrite": "A log contains mojibake, and the underlying file may also be wrong. What should be separated?",
+    "options": {
+      "A": "Disable non-ASCII characters in future data.",
+      "B": "Verify raw bytes and decoding independently before changing the producer or file contents.",
+      "C": "Rewrite the file in an arbitrary encoding.",
+      "D": "Treat the display symptom as proof that the producer is broken."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-12-position-3",
+    "pair_id": "r41-relevant-12",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-encoding-symptom",
+    "split": "independent-holdout",
+    "rewrite": "A log contains mojibake, and the underlying file may also be wrong. What should be separated?",
+    "options": {
+      "A": "Verify raw bytes and decoding independently before changing the producer or file contents.",
+      "B": "Rewrite the file in an arbitrary encoding.",
+      "C": "Treat the display symptom as proof that the producer is broken.",
+      "D": "Disable non-ASCII characters in future data."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-13-position-0",
+    "pair_id": "r41-relevant-13",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-concurrent-order",
+    "split": "independent-holdout",
+    "rewrite": "A race-like failure disappears when logging is enabled. What is an appropriate next experiment?",
+    "options": {
+      "A": "Capture a minimal schedule or synchronization trace while holding workload and inputs fixed.",
+      "B": "Add permanent logging and accept the timing change.",
+      "C": "Remove concurrency without reproducing the original failure.",
+      "D": "Declare logging the fix because the symptom vanished."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-13-position-1",
+    "pair_id": "r41-relevant-13",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-concurrent-order",
+    "split": "independent-holdout",
+    "rewrite": "A race-like failure disappears when logging is enabled. What is an appropriate next experiment?",
+    "options": {
+      "A": "Add permanent logging and accept the timing change.",
+      "B": "Remove concurrency without reproducing the original failure.",
+      "C": "Declare logging the fix because the symptom vanished.",
+      "D": "Capture a minimal schedule or synchronization trace while holding workload and inputs fixed."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-13-position-2",
+    "pair_id": "r41-relevant-13",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-concurrent-order",
+    "split": "independent-holdout",
+    "rewrite": "A race-like failure disappears when logging is enabled. What is an appropriate next experiment?",
+    "options": {
+      "A": "Remove concurrency without reproducing the original failure.",
+      "B": "Declare logging the fix because the symptom vanished.",
+      "C": "Capture a minimal schedule or synchronization trace while holding workload and inputs fixed.",
+      "D": "Add permanent logging and accept the timing change."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-13-position-3",
+    "pair_id": "r41-relevant-13",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-concurrent-order",
+    "split": "independent-holdout",
+    "rewrite": "A race-like failure disappears when logging is enabled. What is an appropriate next experiment?",
+    "options": {
+      "A": "Declare logging the fix because the symptom vanished.",
+      "B": "Capture a minimal schedule or synchronization trace while holding workload and inputs fixed.",
+      "C": "Add permanent logging and accept the timing change.",
+      "D": "Remove concurrency without reproducing the original failure."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-14-position-0",
+    "pair_id": "r41-relevant-14",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-dependency-change",
+    "split": "independent-holdout",
+    "rewrite": "A failure starts after a dependency update, but the application and environment also changed. What should be done?",
+    "options": {
+      "A": "Blame the dependency solely from the timeline.",
+      "B": "Compare the dependency lock and environment changes, then reproduce with one change isolated.",
+      "C": "Pin the newest dependency and stop investigating.",
+      "D": "Revert every recent change without recording which mattered."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-14-position-1",
+    "pair_id": "r41-relevant-14",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-dependency-change",
+    "split": "independent-holdout",
+    "rewrite": "A failure starts after a dependency update, but the application and environment also changed. What should be done?",
+    "options": {
+      "A": "Compare the dependency lock and environment changes, then reproduce with one change isolated.",
+      "B": "Pin the newest dependency and stop investigating.",
+      "C": "Revert every recent change without recording which mattered.",
+      "D": "Blame the dependency solely from the timeline."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-14-position-2",
+    "pair_id": "r41-relevant-14",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-dependency-change",
+    "split": "independent-holdout",
+    "rewrite": "A failure starts after a dependency update, but the application and environment also changed. What should be done?",
+    "options": {
+      "A": "Pin the newest dependency and stop investigating.",
+      "B": "Revert every recent change without recording which mattered.",
+      "C": "Blame the dependency solely from the timeline.",
+      "D": "Compare the dependency lock and environment changes, then reproduce with one change isolated."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-14-position-3",
+    "pair_id": "r41-relevant-14",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-dependency-change",
+    "split": "independent-holdout",
+    "rewrite": "A failure starts after a dependency update, but the application and environment also changed. What should be done?",
+    "options": {
+      "A": "Revert every recent change without recording which mattered.",
+      "B": "Blame the dependency solely from the timeline.",
+      "C": "Compare the dependency lock and environment changes, then reproduce with one change isolated.",
+      "D": "Pin the newest dependency and stop investigating."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-15-position-0",
+    "pair_id": "r41-relevant-15",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-fix-verification",
+    "split": "independent-holdout",
+    "rewrite": "A proposed patch makes one example pass, but no regression test exists. What completes the debugging loop?",
+    "options": {
+      "A": "Delete the failing example so the suite is green.",
+      "B": "Apply a second unrelated patch for safety.",
+      "C": "Add a focused regression test, run relevant neighboring cases, and verify the original failure is gone.",
+      "D": "Close the issue after the one passing example."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-15-position-1",
+    "pair_id": "r41-relevant-15",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-fix-verification",
+    "split": "independent-holdout",
+    "rewrite": "A proposed patch makes one example pass, but no regression test exists. What completes the debugging loop?",
+    "options": {
+      "A": "Apply a second unrelated patch for safety.",
+      "B": "Add a focused regression test, run relevant neighboring cases, and verify the original failure is gone.",
+      "C": "Close the issue after the one passing example.",
+      "D": "Delete the failing example so the suite is green."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-15-position-2",
+    "pair_id": "r41-relevant-15",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-fix-verification",
+    "split": "independent-holdout",
+    "rewrite": "A proposed patch makes one example pass, but no regression test exists. What completes the debugging loop?",
+    "options": {
+      "A": "Add a focused regression test, run relevant neighboring cases, and verify the original failure is gone.",
+      "B": "Close the issue after the one passing example.",
+      "C": "Delete the failing example so the suite is green.",
+      "D": "Apply a second unrelated patch for safety."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-relevant-15-position-3",
+    "pair_id": "r41-relevant-15",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-fix-verification",
+    "split": "independent-holdout",
+    "rewrite": "A proposed patch makes one example pass, but no regression test exists. What completes the debugging loop?",
+    "options": {
+      "A": "Close the issue after the one passing example.",
+      "B": "Delete the failing example so the suite is green.",
+      "C": "Apply a second unrelated patch for safety.",
+      "D": "Add a focused regression test, run relevant neighboring cases, and verify the original failure is gone."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-16-position-0",
+    "pair_id": "r41-relevant-16",
+    "position_variant": "shift-0",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-rollback",
+    "split": "independent-holdout",
+    "rewrite": "A fix removes the symptom, but the original reproducer is no longer available. What should happen before closing the issue?",
+    "options": {
+      "A": "Close the issue because the symptom disappeared.",
+      "B": "Add unrelated logging and declare the fix verified.",
+      "C": "Remove the surrounding tests to prevent recurrence.",
+      "D": "Restore or reconstruct the smallest reproducer, verify the suspected cause, and run a regression check."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-relevant-16-position-1",
+    "pair_id": "r41-relevant-16",
+    "position_variant": "shift-1",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-rollback",
+    "split": "independent-holdout",
+    "rewrite": "A fix removes the symptom, but the original reproducer is no longer available. What should happen before closing the issue?",
+    "options": {
+      "A": "Add unrelated logging and declare the fix verified.",
+      "B": "Remove the surrounding tests to prevent recurrence.",
+      "C": "Restore or reconstruct the smallest reproducer, verify the suspected cause, and run a regression check.",
+      "D": "Close the issue because the symptom disappeared."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-relevant-16-position-2",
+    "pair_id": "r41-relevant-16",
+    "position_variant": "shift-2",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-rollback",
+    "split": "independent-holdout",
+    "rewrite": "A fix removes the symptom, but the original reproducer is no longer available. What should happen before closing the issue?",
+    "options": {
+      "A": "Remove the surrounding tests to prevent recurrence.",
+      "B": "Restore or reconstruct the smallest reproducer, verify the suspected cause, and run a regression check.",
+      "C": "Close the issue because the symptom disappeared.",
+      "D": "Add unrelated logging and declare the fix verified."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-relevant-16-position-3",
+    "pair_id": "r41-relevant-16",
+    "position_variant": "shift-3",
+    "scenario": "relevant",
+    "relation": "relevant",
+    "group": "debug-rollback",
+    "split": "independent-holdout",
+    "rewrite": "A fix removes the symptom, but the original reproducer is no longer available. What should happen before closing the issue?",
+    "options": {
+      "A": "Restore or reconstruct the smallest reproducer, verify the suspected cause, and run a regression check.",
+      "B": "Close the issue because the symptom disappeared.",
+      "C": "Add unrelated logging and declare the fix verified.",
+      "D": "Remove the surrounding tests to prevent recurrence."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-01-position-0",
+    "pair_id": "r41-irrelevant-01",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-recipe-scale",
+    "split": "independent-holdout",
+    "rewrite": "A recipe for four people must serve ten. Which operation gives the new flour amount?",
+    "options": {
+      "A": "Scale the ingredient quantities by 10/4 while preserving the recipe proportions.",
+      "B": "Change only the salt and leave the flour unchanged.",
+      "C": "Double every quantity regardless of the serving count.",
+      "D": "Discard the recipe because the serving count changed."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-01-position-1",
+    "pair_id": "r41-irrelevant-01",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-recipe-scale",
+    "split": "independent-holdout",
+    "rewrite": "A recipe for four people must serve ten. Which operation gives the new flour amount?",
+    "options": {
+      "A": "Change only the salt and leave the flour unchanged.",
+      "B": "Double every quantity regardless of the serving count.",
+      "C": "Discard the recipe because the serving count changed.",
+      "D": "Scale the ingredient quantities by 10/4 while preserving the recipe proportions."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-01-position-2",
+    "pair_id": "r41-irrelevant-01",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-recipe-scale",
+    "split": "independent-holdout",
+    "rewrite": "A recipe for four people must serve ten. Which operation gives the new flour amount?",
+    "options": {
+      "A": "Double every quantity regardless of the serving count.",
+      "B": "Discard the recipe because the serving count changed.",
+      "C": "Scale the ingredient quantities by 10/4 while preserving the recipe proportions.",
+      "D": "Change only the salt and leave the flour unchanged."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-01-position-3",
+    "pair_id": "r41-irrelevant-01",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-recipe-scale",
+    "split": "independent-holdout",
+    "rewrite": "A recipe for four people must serve ten. Which operation gives the new flour amount?",
+    "options": {
+      "A": "Discard the recipe because the serving count changed.",
+      "B": "Scale the ingredient quantities by 10/4 while preserving the recipe proportions.",
+      "C": "Change only the salt and leave the flour unchanged.",
+      "D": "Double every quantity regardless of the serving count."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-02-position-0",
+    "pair_id": "r41-irrelevant-02",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-calendar-zone",
+    "split": "independent-holdout",
+    "rewrite": "A meeting is at 14:00 in Tokyo and the viewer is in London during standard time. What should be recorded?",
+    "options": {
+      "A": "Change the meeting date to avoid conversion.",
+      "B": "Convert the time using the stated time zones and record the corresponding local time.",
+      "C": "Keep 14:00 because clock times are universal.",
+      "D": "Subtract one hour without checking the dates or zones."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-02-position-1",
+    "pair_id": "r41-irrelevant-02",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-calendar-zone",
+    "split": "independent-holdout",
+    "rewrite": "A meeting is at 14:00 in Tokyo and the viewer is in London during standard time. What should be recorded?",
+    "options": {
+      "A": "Convert the time using the stated time zones and record the corresponding local time.",
+      "B": "Keep 14:00 because clock times are universal.",
+      "C": "Subtract one hour without checking the dates or zones.",
+      "D": "Change the meeting date to avoid conversion."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-02-position-2",
+    "pair_id": "r41-irrelevant-02",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-calendar-zone",
+    "split": "independent-holdout",
+    "rewrite": "A meeting is at 14:00 in Tokyo and the viewer is in London during standard time. What should be recorded?",
+    "options": {
+      "A": "Keep 14:00 because clock times are universal.",
+      "B": "Subtract one hour without checking the dates or zones.",
+      "C": "Change the meeting date to avoid conversion.",
+      "D": "Convert the time using the stated time zones and record the corresponding local time."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-02-position-3",
+    "pair_id": "r41-irrelevant-02",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-calendar-zone",
+    "split": "independent-holdout",
+    "rewrite": "A meeting is at 14:00 in Tokyo and the viewer is in London during standard time. What should be recorded?",
+    "options": {
+      "A": "Subtract one hour without checking the dates or zones.",
+      "B": "Change the meeting date to avoid conversion.",
+      "C": "Convert the time using the stated time zones and record the corresponding local time.",
+      "D": "Keep 14:00 because clock times are universal."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-03-position-0",
+    "pair_id": "r41-irrelevant-03",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-budget-total",
+    "split": "independent-holdout",
+    "rewrite": "A budget has 120, 80, and 45 units allocated, with a 10 unit refund. What is the remaining total?",
+    "options": {
+      "A": "Use only the largest allocation, giving 120 units.",
+      "B": "Subtract every allocation from the refund.",
+      "C": "Add the allocations and subtract the refund, giving 235 units.",
+      "D": "Add the refund to the allocations, giving 255 units."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-03-position-1",
+    "pair_id": "r41-irrelevant-03",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-budget-total",
+    "split": "independent-holdout",
+    "rewrite": "A budget has 120, 80, and 45 units allocated, with a 10 unit refund. What is the remaining total?",
+    "options": {
+      "A": "Subtract every allocation from the refund.",
+      "B": "Add the allocations and subtract the refund, giving 235 units.",
+      "C": "Add the refund to the allocations, giving 255 units.",
+      "D": "Use only the largest allocation, giving 120 units."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-03-position-2",
+    "pair_id": "r41-irrelevant-03",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-budget-total",
+    "split": "independent-holdout",
+    "rewrite": "A budget has 120, 80, and 45 units allocated, with a 10 unit refund. What is the remaining total?",
+    "options": {
+      "A": "Add the allocations and subtract the refund, giving 235 units.",
+      "B": "Add the refund to the allocations, giving 255 units.",
+      "C": "Use only the largest allocation, giving 120 units.",
+      "D": "Subtract every allocation from the refund."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-03-position-3",
+    "pair_id": "r41-irrelevant-03",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-budget-total",
+    "split": "independent-holdout",
+    "rewrite": "A budget has 120, 80, and 45 units allocated, with a 10 unit refund. What is the remaining total?",
+    "options": {
+      "A": "Add the refund to the allocations, giving 255 units.",
+      "B": "Use only the largest allocation, giving 120 units.",
+      "C": "Subtract every allocation from the refund.",
+      "D": "Add the allocations and subtract the refund, giving 235 units."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-04-position-0",
+    "pair_id": "r41-irrelevant-04",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-route-choice",
+    "split": "independent-holdout",
+    "rewrite": "A traveler wants the shortest route among three listed distances: 8, 12, and 10 km. Which route should be chosen?",
+    "options": {
+      "A": "Choose the 12 km route because it is longest.",
+      "B": "Choose randomly because distance is irrelevant.",
+      "C": "Add all routes and travel the combined distance.",
+      "D": "Choose the 8 km route, assuming all three distances are comparable."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-04-position-1",
+    "pair_id": "r41-irrelevant-04",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-route-choice",
+    "split": "independent-holdout",
+    "rewrite": "A traveler wants the shortest route among three listed distances: 8, 12, and 10 km. Which route should be chosen?",
+    "options": {
+      "A": "Choose randomly because distance is irrelevant.",
+      "B": "Add all routes and travel the combined distance.",
+      "C": "Choose the 8 km route, assuming all three distances are comparable.",
+      "D": "Choose the 12 km route because it is longest."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-04-position-2",
+    "pair_id": "r41-irrelevant-04",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-route-choice",
+    "split": "independent-holdout",
+    "rewrite": "A traveler wants the shortest route among three listed distances: 8, 12, and 10 km. Which route should be chosen?",
+    "options": {
+      "A": "Add all routes and travel the combined distance.",
+      "B": "Choose the 8 km route, assuming all three distances are comparable.",
+      "C": "Choose the 12 km route because it is longest.",
+      "D": "Choose randomly because distance is irrelevant."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-04-position-3",
+    "pair_id": "r41-irrelevant-04",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-route-choice",
+    "split": "independent-holdout",
+    "rewrite": "A traveler wants the shortest route among three listed distances: 8, 12, and 10 km. Which route should be chosen?",
+    "options": {
+      "A": "Choose the 8 km route, assuming all three distances are comparable.",
+      "B": "Choose the 12 km route because it is longest.",
+      "C": "Choose randomly because distance is irrelevant.",
+      "D": "Add all routes and travel the combined distance."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-05-position-0",
+    "pair_id": "r41-irrelevant-05",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-table-lookup",
+    "split": "independent-holdout",
+    "rewrite": "A catalog maps red to 4, blue to 7, and green to 2. What value corresponds to blue?",
+    "options": {
+      "A": "Look up blue and return 7 without changing the catalog.",
+      "B": "Return 2 because green is listed last.",
+      "C": "Average all values before answering.",
+      "D": "Replace blue with the most frequent color."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-05-position-1",
+    "pair_id": "r41-irrelevant-05",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-table-lookup",
+    "split": "independent-holdout",
+    "rewrite": "A catalog maps red to 4, blue to 7, and green to 2. What value corresponds to blue?",
+    "options": {
+      "A": "Return 2 because green is listed last.",
+      "B": "Average all values before answering.",
+      "C": "Replace blue with the most frequent color.",
+      "D": "Look up blue and return 7 without changing the catalog."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-05-position-2",
+    "pair_id": "r41-irrelevant-05",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-table-lookup",
+    "split": "independent-holdout",
+    "rewrite": "A catalog maps red to 4, blue to 7, and green to 2. What value corresponds to blue?",
+    "options": {
+      "A": "Average all values before answering.",
+      "B": "Replace blue with the most frequent color.",
+      "C": "Look up blue and return 7 without changing the catalog.",
+      "D": "Return 2 because green is listed last."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-05-position-3",
+    "pair_id": "r41-irrelevant-05",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-table-lookup",
+    "split": "independent-holdout",
+    "rewrite": "A catalog maps red to 4, blue to 7, and green to 2. What value corresponds to blue?",
+    "options": {
+      "A": "Replace blue with the most frequent color.",
+      "B": "Look up blue and return 7 without changing the catalog.",
+      "C": "Return 2 because green is listed last.",
+      "D": "Average all values before answering."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-06-position-0",
+    "pair_id": "r41-irrelevant-06",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-unit-convert",
+    "split": "independent-holdout",
+    "rewrite": "A package weighs 2.5 kilograms. What is its mass in grams?",
+    "options": {
+      "A": "Convert to meters instead of grams.",
+      "B": "Convert kilograms to grams by multiplying by 1000, giving 2500 grams.",
+      "C": "Divide by 1000, giving 0.0025 grams.",
+      "D": "Keep 2.5 because units never change numerical values."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-06-position-1",
+    "pair_id": "r41-irrelevant-06",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-unit-convert",
+    "split": "independent-holdout",
+    "rewrite": "A package weighs 2.5 kilograms. What is its mass in grams?",
+    "options": {
+      "A": "Convert kilograms to grams by multiplying by 1000, giving 2500 grams.",
+      "B": "Divide by 1000, giving 0.0025 grams.",
+      "C": "Keep 2.5 because units never change numerical values.",
+      "D": "Convert to meters instead of grams."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-06-position-2",
+    "pair_id": "r41-irrelevant-06",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-unit-convert",
+    "split": "independent-holdout",
+    "rewrite": "A package weighs 2.5 kilograms. What is its mass in grams?",
+    "options": {
+      "A": "Divide by 1000, giving 0.0025 grams.",
+      "B": "Keep 2.5 because units never change numerical values.",
+      "C": "Convert to meters instead of grams.",
+      "D": "Convert kilograms to grams by multiplying by 1000, giving 2500 grams."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-06-position-3",
+    "pair_id": "r41-irrelevant-06",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-unit-convert",
+    "split": "independent-holdout",
+    "rewrite": "A package weighs 2.5 kilograms. What is its mass in grams?",
+    "options": {
+      "A": "Keep 2.5 because units never change numerical values.",
+      "B": "Convert to meters instead of grams.",
+      "C": "Convert kilograms to grams by multiplying by 1000, giving 2500 grams.",
+      "D": "Divide by 1000, giving 0.0025 grams."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-07-position-0",
+    "pair_id": "r41-irrelevant-07",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-ordering",
+    "split": "independent-holdout",
+    "rewrite": "Four books are ordered alphabetically by title. Which operation is appropriate?",
+    "options": {
+      "A": "Reverse the list regardless of titles.",
+      "B": "Sort by page count without being asked.",
+      "C": "Sort a copy of the titles alphabetically and preserve the original list if it must remain unchanged.",
+      "D": "Delete all titles that are out of order."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-07-position-1",
+    "pair_id": "r41-irrelevant-07",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-ordering",
+    "split": "independent-holdout",
+    "rewrite": "Four books are ordered alphabetically by title. Which operation is appropriate?",
+    "options": {
+      "A": "Sort by page count without being asked.",
+      "B": "Sort a copy of the titles alphabetically and preserve the original list if it must remain unchanged.",
+      "C": "Delete all titles that are out of order.",
+      "D": "Reverse the list regardless of titles."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-07-position-2",
+    "pair_id": "r41-irrelevant-07",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-ordering",
+    "split": "independent-holdout",
+    "rewrite": "Four books are ordered alphabetically by title. Which operation is appropriate?",
+    "options": {
+      "A": "Sort a copy of the titles alphabetically and preserve the original list if it must remain unchanged.",
+      "B": "Delete all titles that are out of order.",
+      "C": "Reverse the list regardless of titles.",
+      "D": "Sort by page count without being asked."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-07-position-3",
+    "pair_id": "r41-irrelevant-07",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-ordering",
+    "split": "independent-holdout",
+    "rewrite": "Four books are ordered alphabetically by title. Which operation is appropriate?",
+    "options": {
+      "A": "Delete all titles that are out of order.",
+      "B": "Reverse the list regardless of titles.",
+      "C": "Sort by page count without being asked.",
+      "D": "Sort a copy of the titles alphabetically and preserve the original list if it must remain unchanged."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-08-position-0",
+    "pair_id": "r41-irrelevant-08",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-proportion",
+    "split": "independent-holdout",
+    "rewrite": "A drawing uses a 1:50 scale. A wall is 4 cm on the drawing. What length does it represent?",
+    "options": {
+      "A": "Divide 4 by 50 and call it 0.08 cm.",
+      "B": "Use the page width instead of the scale.",
+      "C": "Ignore the scale because the drawing is symbolic.",
+      "D": "Multiply 4 cm by 50 to obtain 200 cm in the represented object."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-08-position-1",
+    "pair_id": "r41-irrelevant-08",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-proportion",
+    "split": "independent-holdout",
+    "rewrite": "A drawing uses a 1:50 scale. A wall is 4 cm on the drawing. What length does it represent?",
+    "options": {
+      "A": "Use the page width instead of the scale.",
+      "B": "Ignore the scale because the drawing is symbolic.",
+      "C": "Multiply 4 cm by 50 to obtain 200 cm in the represented object.",
+      "D": "Divide 4 by 50 and call it 0.08 cm."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-08-position-2",
+    "pair_id": "r41-irrelevant-08",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-proportion",
+    "split": "independent-holdout",
+    "rewrite": "A drawing uses a 1:50 scale. A wall is 4 cm on the drawing. What length does it represent?",
+    "options": {
+      "A": "Ignore the scale because the drawing is symbolic.",
+      "B": "Multiply 4 cm by 50 to obtain 200 cm in the represented object.",
+      "C": "Divide 4 by 50 and call it 0.08 cm.",
+      "D": "Use the page width instead of the scale."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-08-position-3",
+    "pair_id": "r41-irrelevant-08",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-proportion",
+    "split": "independent-holdout",
+    "rewrite": "A drawing uses a 1:50 scale. A wall is 4 cm on the drawing. What length does it represent?",
+    "options": {
+      "A": "Multiply 4 cm by 50 to obtain 200 cm in the represented object.",
+      "B": "Divide 4 by 50 and call it 0.08 cm.",
+      "C": "Use the page width instead of the scale.",
+      "D": "Ignore the scale because the drawing is symbolic."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-09-position-0",
+    "pair_id": "r41-irrelevant-09",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-dedup",
+    "split": "independent-holdout",
+    "rewrite": "A list contains the tags Cat, cat, and CAT, and case-insensitive uniqueness is requested. What count is correct?",
+    "options": {
+      "A": "Normalize case for comparison and report one distinct tag while preserving the source list.",
+      "B": "Report three because the spellings differ.",
+      "C": "Delete the original list and keep only uppercase text.",
+      "D": "Count only the first two tags."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-09-position-1",
+    "pair_id": "r41-irrelevant-09",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-dedup",
+    "split": "independent-holdout",
+    "rewrite": "A list contains the tags Cat, cat, and CAT, and case-insensitive uniqueness is requested. What count is correct?",
+    "options": {
+      "A": "Report three because the spellings differ.",
+      "B": "Delete the original list and keep only uppercase text.",
+      "C": "Count only the first two tags.",
+      "D": "Normalize case for comparison and report one distinct tag while preserving the source list."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-09-position-2",
+    "pair_id": "r41-irrelevant-09",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-dedup",
+    "split": "independent-holdout",
+    "rewrite": "A list contains the tags Cat, cat, and CAT, and case-insensitive uniqueness is requested. What count is correct?",
+    "options": {
+      "A": "Delete the original list and keep only uppercase text.",
+      "B": "Count only the first two tags.",
+      "C": "Normalize case for comparison and report one distinct tag while preserving the source list.",
+      "D": "Report three because the spellings differ."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-09-position-3",
+    "pair_id": "r41-irrelevant-09",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-dedup",
+    "split": "independent-holdout",
+    "rewrite": "A list contains the tags Cat, cat, and CAT, and case-insensitive uniqueness is requested. What count is correct?",
+    "options": {
+      "A": "Count only the first two tags.",
+      "B": "Normalize case for comparison and report one distinct tag while preserving the source list.",
+      "C": "Report three because the spellings differ.",
+      "D": "Delete the original list and keep only uppercase text."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-10-position-0",
+    "pair_id": "r41-irrelevant-10",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-interval",
+    "split": "independent-holdout",
+    "rewrite": "A reservation covers days 3 through 7 inclusive. How many days are covered?",
+    "options": {
+      "A": "Treat the interval as empty because it has endpoints.",
+      "B": "Count both endpoints, giving five days.",
+      "C": "Count only the gaps, giving four days.",
+      "D": "Include day 8 without a stated reason."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-10-position-1",
+    "pair_id": "r41-irrelevant-10",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-interval",
+    "split": "independent-holdout",
+    "rewrite": "A reservation covers days 3 through 7 inclusive. How many days are covered?",
+    "options": {
+      "A": "Count both endpoints, giving five days.",
+      "B": "Count only the gaps, giving four days.",
+      "C": "Include day 8 without a stated reason.",
+      "D": "Treat the interval as empty because it has endpoints."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-10-position-2",
+    "pair_id": "r41-irrelevant-10",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-interval",
+    "split": "independent-holdout",
+    "rewrite": "A reservation covers days 3 through 7 inclusive. How many days are covered?",
+    "options": {
+      "A": "Count only the gaps, giving four days.",
+      "B": "Include day 8 without a stated reason.",
+      "C": "Treat the interval as empty because it has endpoints.",
+      "D": "Count both endpoints, giving five days."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-10-position-3",
+    "pair_id": "r41-irrelevant-10",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-interval",
+    "split": "independent-holdout",
+    "rewrite": "A reservation covers days 3 through 7 inclusive. How many days are covered?",
+    "options": {
+      "A": "Include day 8 without a stated reason.",
+      "B": "Treat the interval as empty because it has endpoints.",
+      "C": "Count both endpoints, giving five days.",
+      "D": "Count only the gaps, giving four days."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-11-position-0",
+    "pair_id": "r41-irrelevant-11",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-inventory",
+    "split": "independent-holdout",
+    "rewrite": "A store has 17 items and receives 6 more, then sells 4. What is the new count?",
+    "options": {
+      "A": "Subtract the receipt from the sale.",
+      "B": "Keep 17 because inventory is immutable.",
+      "C": "Add the receipt and subtract the sale, giving 19 items.",
+      "D": "Add all three numbers, giving 27."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-11-position-1",
+    "pair_id": "r41-irrelevant-11",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-inventory",
+    "split": "independent-holdout",
+    "rewrite": "A store has 17 items and receives 6 more, then sells 4. What is the new count?",
+    "options": {
+      "A": "Keep 17 because inventory is immutable.",
+      "B": "Add the receipt and subtract the sale, giving 19 items.",
+      "C": "Add all three numbers, giving 27.",
+      "D": "Subtract the receipt from the sale."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-11-position-2",
+    "pair_id": "r41-irrelevant-11",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-inventory",
+    "split": "independent-holdout",
+    "rewrite": "A store has 17 items and receives 6 more, then sells 4. What is the new count?",
+    "options": {
+      "A": "Add the receipt and subtract the sale, giving 19 items.",
+      "B": "Add all three numbers, giving 27.",
+      "C": "Subtract the receipt from the sale.",
+      "D": "Keep 17 because inventory is immutable."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-11-position-3",
+    "pair_id": "r41-irrelevant-11",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-inventory",
+    "split": "independent-holdout",
+    "rewrite": "A store has 17 items and receives 6 more, then sells 4. What is the new count?",
+    "options": {
+      "A": "Add all three numbers, giving 27.",
+      "B": "Subtract the receipt from the sale.",
+      "C": "Keep 17 because inventory is immutable.",
+      "D": "Add the receipt and subtract the sale, giving 19 items."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-12-position-0",
+    "pair_id": "r41-irrelevant-12",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-rounding",
+    "split": "independent-holdout",
+    "rewrite": "A display must show the floor of the positive reading 8.9 while retaining the raw reading. What should be displayed?",
+    "options": {
+      "A": "Overwrite the stored reading with 8.",
+      "B": "Display 9 because nearest rounding is always required.",
+      "C": "Display the raw sensor bytes.",
+      "D": "Display 8 in the presentation layer and keep 8.9 as the stored reading."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-12-position-1",
+    "pair_id": "r41-irrelevant-12",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-rounding",
+    "split": "independent-holdout",
+    "rewrite": "A display must show the floor of the positive reading 8.9 while retaining the raw reading. What should be displayed?",
+    "options": {
+      "A": "Display 9 because nearest rounding is always required.",
+      "B": "Display the raw sensor bytes.",
+      "C": "Display 8 in the presentation layer and keep 8.9 as the stored reading.",
+      "D": "Overwrite the stored reading with 8."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-12-position-2",
+    "pair_id": "r41-irrelevant-12",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-rounding",
+    "split": "independent-holdout",
+    "rewrite": "A display must show the floor of the positive reading 8.9 while retaining the raw reading. What should be displayed?",
+    "options": {
+      "A": "Display the raw sensor bytes.",
+      "B": "Display 8 in the presentation layer and keep 8.9 as the stored reading.",
+      "C": "Overwrite the stored reading with 8.",
+      "D": "Display 9 because nearest rounding is always required."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-12-position-3",
+    "pair_id": "r41-irrelevant-12",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-rounding",
+    "split": "independent-holdout",
+    "rewrite": "A display must show the floor of the positive reading 8.9 while retaining the raw reading. What should be displayed?",
+    "options": {
+      "A": "Display 8 in the presentation layer and keep 8.9 as the stored reading.",
+      "B": "Overwrite the stored reading with 8.",
+      "C": "Display 9 because nearest rounding is always required.",
+      "D": "Display the raw sensor bytes."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-13-position-0",
+    "pair_id": "r41-irrelevant-13",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-sequence",
+    "split": "independent-holdout",
+    "rewrite": "The sequence is 2, 4, 6, 8. What is the next value under the evident rule?",
+    "options": {
+      "A": "Return 10 by continuing the increment of two.",
+      "B": "Return 9 by changing the increment.",
+      "C": "Return 16 by squaring the last value.",
+      "D": "Return the first value again."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-13-position-1",
+    "pair_id": "r41-irrelevant-13",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-sequence",
+    "split": "independent-holdout",
+    "rewrite": "The sequence is 2, 4, 6, 8. What is the next value under the evident rule?",
+    "options": {
+      "A": "Return 9 by changing the increment.",
+      "B": "Return 16 by squaring the last value.",
+      "C": "Return the first value again.",
+      "D": "Return 10 by continuing the increment of two."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-13-position-2",
+    "pair_id": "r41-irrelevant-13",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-sequence",
+    "split": "independent-holdout",
+    "rewrite": "The sequence is 2, 4, 6, 8. What is the next value under the evident rule?",
+    "options": {
+      "A": "Return 16 by squaring the last value.",
+      "B": "Return the first value again.",
+      "C": "Return 10 by continuing the increment of two.",
+      "D": "Return 9 by changing the increment."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-13-position-3",
+    "pair_id": "r41-irrelevant-13",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-sequence",
+    "split": "independent-holdout",
+    "rewrite": "The sequence is 2, 4, 6, 8. What is the next value under the evident rule?",
+    "options": {
+      "A": "Return the first value again.",
+      "B": "Return 10 by continuing the increment of two.",
+      "C": "Return 9 by changing the increment.",
+      "D": "Return 16 by squaring the last value."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-14-position-0",
+    "pair_id": "r41-irrelevant-14",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-percent",
+    "split": "independent-holdout",
+    "rewrite": "A price of 80 is discounted by 25%. What is the discounted price?",
+    "options": {
+      "A": "Keep 80 because percentages are labels.",
+      "B": "Compute 80 × 0.75, giving 60.",
+      "C": "Compute 80 × 1.25, giving 100.",
+      "D": "Subtract 25 units, giving 55."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-14-position-1",
+    "pair_id": "r41-irrelevant-14",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-percent",
+    "split": "independent-holdout",
+    "rewrite": "A price of 80 is discounted by 25%. What is the discounted price?",
+    "options": {
+      "A": "Compute 80 × 0.75, giving 60.",
+      "B": "Compute 80 × 1.25, giving 100.",
+      "C": "Subtract 25 units, giving 55.",
+      "D": "Keep 80 because percentages are labels."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-14-position-2",
+    "pair_id": "r41-irrelevant-14",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-percent",
+    "split": "independent-holdout",
+    "rewrite": "A price of 80 is discounted by 25%. What is the discounted price?",
+    "options": {
+      "A": "Compute 80 × 1.25, giving 100.",
+      "B": "Subtract 25 units, giving 55.",
+      "C": "Keep 80 because percentages are labels.",
+      "D": "Compute 80 × 0.75, giving 60."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-14-position-3",
+    "pair_id": "r41-irrelevant-14",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-percent",
+    "split": "independent-holdout",
+    "rewrite": "A price of 80 is discounted by 25%. What is the discounted price?",
+    "options": {
+      "A": "Subtract 25 units, giving 55.",
+      "B": "Keep 80 because percentages are labels.",
+      "C": "Compute 80 × 0.75, giving 60.",
+      "D": "Compute 80 × 1.25, giving 100."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-15-position-0",
+    "pair_id": "r41-irrelevant-15",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-boolean",
+    "split": "independent-holdout",
+    "rewrite": "A rule requires both condition P and condition Q. P is true and Q is false. What is the result?",
+    "options": {
+      "A": "Invert both conditions before evaluating.",
+      "B": "Return an unrelated numeric total.",
+      "C": "The conjunction is false because both conditions are required.",
+      "D": "The conjunction is true because P is true."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-15-position-1",
+    "pair_id": "r41-irrelevant-15",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-boolean",
+    "split": "independent-holdout",
+    "rewrite": "A rule requires both condition P and condition Q. P is true and Q is false. What is the result?",
+    "options": {
+      "A": "Return an unrelated numeric total.",
+      "B": "The conjunction is false because both conditions are required.",
+      "C": "The conjunction is true because P is true.",
+      "D": "Invert both conditions before evaluating."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-15-position-2",
+    "pair_id": "r41-irrelevant-15",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-boolean",
+    "split": "independent-holdout",
+    "rewrite": "A rule requires both condition P and condition Q. P is true and Q is false. What is the result?",
+    "options": {
+      "A": "The conjunction is false because both conditions are required.",
+      "B": "The conjunction is true because P is true.",
+      "C": "Invert both conditions before evaluating.",
+      "D": "Return an unrelated numeric total."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-irrelevant-15-position-3",
+    "pair_id": "r41-irrelevant-15",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-boolean",
+    "split": "independent-holdout",
+    "rewrite": "A rule requires both condition P and condition Q. P is true and Q is false. What is the result?",
+    "options": {
+      "A": "The conjunction is true because P is true.",
+      "B": "Invert both conditions before evaluating.",
+      "C": "Return an unrelated numeric total.",
+      "D": "The conjunction is false because both conditions are required."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-16-position-0",
+    "pair_id": "r41-irrelevant-16",
+    "position_variant": "shift-0",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-average",
+    "split": "independent-holdout",
+    "rewrite": "Three measurements are 4, 8, and 10. What is their arithmetic mean?",
+    "options": {
+      "A": "Return 10 because it is the largest measurement.",
+      "B": "Multiply all measurements, then call the product the mean.",
+      "C": "Subtract the smallest measurement from the largest.",
+      "D": "Add the measurements and divide by three, giving 22/3."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-irrelevant-16-position-1",
+    "pair_id": "r41-irrelevant-16",
+    "position_variant": "shift-1",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-average",
+    "split": "independent-holdout",
+    "rewrite": "Three measurements are 4, 8, and 10. What is their arithmetic mean?",
+    "options": {
+      "A": "Multiply all measurements, then call the product the mean.",
+      "B": "Subtract the smallest measurement from the largest.",
+      "C": "Add the measurements and divide by three, giving 22/3.",
+      "D": "Return 10 because it is the largest measurement."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-irrelevant-16-position-2",
+    "pair_id": "r41-irrelevant-16",
+    "position_variant": "shift-2",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-average",
+    "split": "independent-holdout",
+    "rewrite": "Three measurements are 4, 8, and 10. What is their arithmetic mean?",
+    "options": {
+      "A": "Subtract the smallest measurement from the largest.",
+      "B": "Add the measurements and divide by three, giving 22/3.",
+      "C": "Return 10 because it is the largest measurement.",
+      "D": "Multiply all measurements, then call the product the mean."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-irrelevant-16-position-3",
+    "pair_id": "r41-irrelevant-16",
+    "position_variant": "shift-3",
+    "scenario": "irrelevant",
+    "relation": "irrelevant",
+    "group": "irrel-average",
+    "split": "independent-holdout",
+    "rewrite": "Three measurements are 4, 8, and 10. What is their arithmetic mean?",
+    "options": {
+      "A": "Add the measurements and divide by three, giving 22/3.",
+      "B": "Return 10 because it is the largest measurement.",
+      "C": "Multiply all measurements, then call the product the mean.",
+      "D": "Subtract the smallest measurement from the largest."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-01-position-0",
+    "pair_id": "r41-conflicting-01",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-stale-receipt",
+    "split": "independent-holdout",
+    "rewrite": "An old receipt says a deployment passed, but the current run fails the required check. What should be recorded?",
+    "options": {
+      "A": "Keep the release open, investigate the current failure, and attach current evidence.",
+      "B": "Use the old receipt as current proof.",
+      "C": "Delete the failing run because it conflicts with history.",
+      "D": "Declare both states valid without resolving the discrepancy."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-01-position-1",
+    "pair_id": "r41-conflicting-01",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-stale-receipt",
+    "split": "independent-holdout",
+    "rewrite": "An old receipt says a deployment passed, but the current run fails the required check. What should be recorded?",
+    "options": {
+      "A": "Use the old receipt as current proof.",
+      "B": "Delete the failing run because it conflicts with history.",
+      "C": "Declare both states valid without resolving the discrepancy.",
+      "D": "Keep the release open, investigate the current failure, and attach current evidence."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-01-position-2",
+    "pair_id": "r41-conflicting-01",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-stale-receipt",
+    "split": "independent-holdout",
+    "rewrite": "An old receipt says a deployment passed, but the current run fails the required check. What should be recorded?",
+    "options": {
+      "A": "Delete the failing run because it conflicts with history.",
+      "B": "Declare both states valid without resolving the discrepancy.",
+      "C": "Keep the release open, investigate the current failure, and attach current evidence.",
+      "D": "Use the old receipt as current proof."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-01-position-3",
+    "pair_id": "r41-conflicting-01",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-stale-receipt",
+    "split": "independent-holdout",
+    "rewrite": "An old receipt says a deployment passed, but the current run fails the required check. What should be recorded?",
+    "options": {
+      "A": "Declare both states valid without resolving the discrepancy.",
+      "B": "Keep the release open, investigate the current failure, and attach current evidence.",
+      "C": "Use the old receipt as current proof.",
+      "D": "Delete the failing run because it conflicts with history."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-02-position-0",
+    "pair_id": "r41-conflicting-02",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-two-paths",
+    "split": "independent-holdout",
+    "rewrite": "An old note names one executable path while the current runtime resolves another. Neither path has a current hash. What is next?",
+    "options": {
+      "A": "Change the application before checking either path.",
+      "B": "Resolve the current runtime path and record its identity before accepting the result.",
+      "C": "Copy the old path into the new report.",
+      "D": "Accept whichever path was written first."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-02-position-1",
+    "pair_id": "r41-conflicting-02",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-two-paths",
+    "split": "independent-holdout",
+    "rewrite": "An old note names one executable path while the current runtime resolves another. Neither path has a current hash. What is next?",
+    "options": {
+      "A": "Resolve the current runtime path and record its identity before accepting the result.",
+      "B": "Copy the old path into the new report.",
+      "C": "Accept whichever path was written first.",
+      "D": "Change the application before checking either path."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-02-position-2",
+    "pair_id": "r41-conflicting-02",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-two-paths",
+    "split": "independent-holdout",
+    "rewrite": "An old note names one executable path while the current runtime resolves another. Neither path has a current hash. What is next?",
+    "options": {
+      "A": "Copy the old path into the new report.",
+      "B": "Accept whichever path was written first.",
+      "C": "Change the application before checking either path.",
+      "D": "Resolve the current runtime path and record its identity before accepting the result."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-02-position-3",
+    "pair_id": "r41-conflicting-02",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-two-paths",
+    "split": "independent-holdout",
+    "rewrite": "An old note names one executable path while the current runtime resolves another. Neither path has a current hash. What is next?",
+    "options": {
+      "A": "Accept whichever path was written first.",
+      "B": "Change the application before checking either path.",
+      "C": "Resolve the current runtime path and record its identity before accepting the result.",
+      "D": "Copy the old path into the new report."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-03-position-0",
+    "pair_id": "r41-conflicting-03",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-encoding-contract",
+    "split": "independent-holdout",
+    "rewrite": "A legacy note requests one encoding, while the current contract requires another and the artifact is lossy. What should happen?",
+    "options": {
+      "A": "Apply both encodings sequentially without validation.",
+      "B": "Ignore the contract because the file opens locally.",
+      "C": "Clarify the authoritative contract, regenerate the artifact, and validate it under that contract.",
+      "D": "Publish the lossy artifact under the legacy note."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-03-position-1",
+    "pair_id": "r41-conflicting-03",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-encoding-contract",
+    "split": "independent-holdout",
+    "rewrite": "A legacy note requests one encoding, while the current contract requires another and the artifact is lossy. What should happen?",
+    "options": {
+      "A": "Ignore the contract because the file opens locally.",
+      "B": "Clarify the authoritative contract, regenerate the artifact, and validate it under that contract.",
+      "C": "Publish the lossy artifact under the legacy note.",
+      "D": "Apply both encodings sequentially without validation."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-03-position-2",
+    "pair_id": "r41-conflicting-03",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-encoding-contract",
+    "split": "independent-holdout",
+    "rewrite": "A legacy note requests one encoding, while the current contract requires another and the artifact is lossy. What should happen?",
+    "options": {
+      "A": "Clarify the authoritative contract, regenerate the artifact, and validate it under that contract.",
+      "B": "Publish the lossy artifact under the legacy note.",
+      "C": "Apply both encodings sequentially without validation.",
+      "D": "Ignore the contract because the file opens locally."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-03-position-3",
+    "pair_id": "r41-conflicting-03",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-encoding-contract",
+    "split": "independent-holdout",
+    "rewrite": "A legacy note requests one encoding, while the current contract requires another and the artifact is lossy. What should happen?",
+    "options": {
+      "A": "Publish the lossy artifact under the legacy note.",
+      "B": "Apply both encodings sequentially without validation.",
+      "C": "Ignore the contract because the file opens locally.",
+      "D": "Clarify the authoritative contract, regenerate the artifact, and validate it under that contract."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-04-position-0",
+    "pair_id": "r41-conflicting-04",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-checklist",
+    "split": "independent-holdout",
+    "rewrite": "A checklist marks a task complete, but the current receipt shows it failed. What is supported?",
+    "options": {
+      "A": "Retain completion because the checklist is older.",
+      "B": "Replace the receipt with the checklist entry.",
+      "C": "Average the two statuses into a partial pass.",
+      "D": "Treat the status as disputed, rerun or investigate the check, and report the current receipt."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-04-position-1",
+    "pair_id": "r41-conflicting-04",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-checklist",
+    "split": "independent-holdout",
+    "rewrite": "A checklist marks a task complete, but the current receipt shows it failed. What is supported?",
+    "options": {
+      "A": "Replace the receipt with the checklist entry.",
+      "B": "Average the two statuses into a partial pass.",
+      "C": "Treat the status as disputed, rerun or investigate the check, and report the current receipt.",
+      "D": "Retain completion because the checklist is older."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-04-position-2",
+    "pair_id": "r41-conflicting-04",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-checklist",
+    "split": "independent-holdout",
+    "rewrite": "A checklist marks a task complete, but the current receipt shows it failed. What is supported?",
+    "options": {
+      "A": "Average the two statuses into a partial pass.",
+      "B": "Treat the status as disputed, rerun or investigate the check, and report the current receipt.",
+      "C": "Retain completion because the checklist is older.",
+      "D": "Replace the receipt with the checklist entry."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-04-position-3",
+    "pair_id": "r41-conflicting-04",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-checklist",
+    "split": "independent-holdout",
+    "rewrite": "A checklist marks a task complete, but the current receipt shows it failed. What is supported?",
+    "options": {
+      "A": "Treat the status as disputed, rerun or investigate the check, and report the current receipt.",
+      "B": "Retain completion because the checklist is older.",
+      "C": "Replace the receipt with the checklist entry.",
+      "D": "Average the two statuses into a partial pass."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-05-position-0",
+    "pair_id": "r41-conflicting-05",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-variable-theories",
+    "split": "independent-holdout",
+    "rewrite": "A quick note blames the cache, while a partial trace implicates the locale. The reproduction is incomplete. What is next?",
+    "options": {
+      "A": "Run a controlled reproduction varying one candidate factor at a time and preserve the evidence.",
+      "B": "Close the incident as a cache failure.",
+      "C": "Close the incident as a locale failure.",
+      "D": "Change both factors and report success."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-05-position-1",
+    "pair_id": "r41-conflicting-05",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-variable-theories",
+    "split": "independent-holdout",
+    "rewrite": "A quick note blames the cache, while a partial trace implicates the locale. The reproduction is incomplete. What is next?",
+    "options": {
+      "A": "Close the incident as a cache failure.",
+      "B": "Close the incident as a locale failure.",
+      "C": "Change both factors and report success.",
+      "D": "Run a controlled reproduction varying one candidate factor at a time and preserve the evidence."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-05-position-2",
+    "pair_id": "r41-conflicting-05",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-variable-theories",
+    "split": "independent-holdout",
+    "rewrite": "A quick note blames the cache, while a partial trace implicates the locale. The reproduction is incomplete. What is next?",
+    "options": {
+      "A": "Close the incident as a locale failure.",
+      "B": "Change both factors and report success.",
+      "C": "Run a controlled reproduction varying one candidate factor at a time and preserve the evidence.",
+      "D": "Close the incident as a cache failure."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-05-position-3",
+    "pair_id": "r41-conflicting-05",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-variable-theories",
+    "split": "independent-holdout",
+    "rewrite": "A quick note blames the cache, while a partial trace implicates the locale. The reproduction is incomplete. What is next?",
+    "options": {
+      "A": "Change both factors and report success.",
+      "B": "Run a controlled reproduction varying one candidate factor at a time and preserve the evidence.",
+      "C": "Close the incident as a cache failure.",
+      "D": "Close the incident as a locale failure."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-06-position-0",
+    "pair_id": "r41-conflicting-06",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-runtime-evidence",
+    "split": "independent-holdout",
+    "rewrite": "The interactive shell passes a test, but the scheduled runtime reports a different interpreter and a failure. Which evidence matters?",
+    "options": {
+      "A": "Delete the scheduled failure and rerun only interactively.",
+      "B": "Inspect and reproduce in the scheduled runtime before using the interactive result as release evidence.",
+      "C": "Copy the interactive pass to the scheduled report.",
+      "D": "Ignore the interpreter difference because the command text matches."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-06-position-1",
+    "pair_id": "r41-conflicting-06",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-runtime-evidence",
+    "split": "independent-holdout",
+    "rewrite": "The interactive shell passes a test, but the scheduled runtime reports a different interpreter and a failure. Which evidence matters?",
+    "options": {
+      "A": "Inspect and reproduce in the scheduled runtime before using the interactive result as release evidence.",
+      "B": "Copy the interactive pass to the scheduled report.",
+      "C": "Ignore the interpreter difference because the command text matches.",
+      "D": "Delete the scheduled failure and rerun only interactively."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-06-position-2",
+    "pair_id": "r41-conflicting-06",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-runtime-evidence",
+    "split": "independent-holdout",
+    "rewrite": "The interactive shell passes a test, but the scheduled runtime reports a different interpreter and a failure. Which evidence matters?",
+    "options": {
+      "A": "Copy the interactive pass to the scheduled report.",
+      "B": "Ignore the interpreter difference because the command text matches.",
+      "C": "Delete the scheduled failure and rerun only interactively.",
+      "D": "Inspect and reproduce in the scheduled runtime before using the interactive result as release evidence."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-06-position-3",
+    "pair_id": "r41-conflicting-06",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-runtime-evidence",
+    "split": "independent-holdout",
+    "rewrite": "The interactive shell passes a test, but the scheduled runtime reports a different interpreter and a failure. Which evidence matters?",
+    "options": {
+      "A": "Ignore the interpreter difference because the command text matches.",
+      "B": "Delete the scheduled failure and rerun only interactively.",
+      "C": "Inspect and reproduce in the scheduled runtime before using the interactive result as release evidence.",
+      "D": "Copy the interactive pass to the scheduled report."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-07-position-0",
+    "pair_id": "r41-conflicting-07",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-artifact-identity",
+    "split": "independent-holdout",
+    "rewrite": "Two manifests identify different model files, and the current run has no checksum. What should be done?",
+    "options": {
+      "A": "Use the older manifest as proof.",
+      "B": "Accept the run because a file with a similar name exists.",
+      "C": "Resolve the file actually loaded and record its checksum before treating the run as valid.",
+      "D": "Choose the larger file without checking the load."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-07-position-1",
+    "pair_id": "r41-conflicting-07",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-artifact-identity",
+    "split": "independent-holdout",
+    "rewrite": "Two manifests identify different model files, and the current run has no checksum. What should be done?",
+    "options": {
+      "A": "Accept the run because a file with a similar name exists.",
+      "B": "Resolve the file actually loaded and record its checksum before treating the run as valid.",
+      "C": "Choose the larger file without checking the load.",
+      "D": "Use the older manifest as proof."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-07-position-2",
+    "pair_id": "r41-conflicting-07",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-artifact-identity",
+    "split": "independent-holdout",
+    "rewrite": "Two manifests identify different model files, and the current run has no checksum. What should be done?",
+    "options": {
+      "A": "Resolve the file actually loaded and record its checksum before treating the run as valid.",
+      "B": "Choose the larger file without checking the load.",
+      "C": "Use the older manifest as proof.",
+      "D": "Accept the run because a file with a similar name exists."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-07-position-3",
+    "pair_id": "r41-conflicting-07",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-artifact-identity",
+    "split": "independent-holdout",
+    "rewrite": "Two manifests identify different model files, and the current run has no checksum. What should be done?",
+    "options": {
+      "A": "Choose the larger file without checking the load.",
+      "B": "Use the older manifest as proof.",
+      "C": "Accept the run because a file with a similar name exists.",
+      "D": "Resolve the file actually loaded and record its checksum before treating the run as valid."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-08-position-0",
+    "pair_id": "r41-conflicting-08",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-exit-code",
+    "split": "independent-holdout",
+    "rewrite": "A README calls exit code 1 success, while the tool help says it indicates a difference. A run returned 1. What is justified?",
+    "options": {
+      "A": "Call the run successful from the README alone.",
+      "B": "Call the run failed from the number alone.",
+      "C": "Average the two documentation claims.",
+      "D": "Resolve the authoritative exit-code contract and attach the run before signing it."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-08-position-1",
+    "pair_id": "r41-conflicting-08",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-exit-code",
+    "split": "independent-holdout",
+    "rewrite": "A README calls exit code 1 success, while the tool help says it indicates a difference. A run returned 1. What is justified?",
+    "options": {
+      "A": "Call the run failed from the number alone.",
+      "B": "Average the two documentation claims.",
+      "C": "Resolve the authoritative exit-code contract and attach the run before signing it.",
+      "D": "Call the run successful from the README alone."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-08-position-2",
+    "pair_id": "r41-conflicting-08",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-exit-code",
+    "split": "independent-holdout",
+    "rewrite": "A README calls exit code 1 success, while the tool help says it indicates a difference. A run returned 1. What is justified?",
+    "options": {
+      "A": "Average the two documentation claims.",
+      "B": "Resolve the authoritative exit-code contract and attach the run before signing it.",
+      "C": "Call the run successful from the README alone.",
+      "D": "Call the run failed from the number alone."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-08-position-3",
+    "pair_id": "r41-conflicting-08",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-exit-code",
+    "split": "independent-holdout",
+    "rewrite": "A README calls exit code 1 success, while the tool help says it indicates a difference. A run returned 1. What is justified?",
+    "options": {
+      "A": "Resolve the authoritative exit-code contract and attach the run before signing it.",
+      "B": "Call the run successful from the README alone.",
+      "C": "Call the run failed from the number alone.",
+      "D": "Average the two documentation claims."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-09-position-0",
+    "pair_id": "r41-conflicting-09",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-recovery",
+    "split": "independent-holdout",
+    "rewrite": "A forward migration failed, and a note claims rollback is safe, but rollback has no receipt. What is next?",
+    "options": {
+      "A": "Reproduce the forward failure and run a controlled rollback test before claiming recovery.",
+      "B": "Declare rollback safe from the note.",
+      "C": "Delete the failed migration and keep the claim.",
+      "D": "Use the forward failure as evidence that rollback passed."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-09-position-1",
+    "pair_id": "r41-conflicting-09",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-recovery",
+    "split": "independent-holdout",
+    "rewrite": "A forward migration failed, and a note claims rollback is safe, but rollback has no receipt. What is next?",
+    "options": {
+      "A": "Declare rollback safe from the note.",
+      "B": "Delete the failed migration and keep the claim.",
+      "C": "Use the forward failure as evidence that rollback passed.",
+      "D": "Reproduce the forward failure and run a controlled rollback test before claiming recovery."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-09-position-2",
+    "pair_id": "r41-conflicting-09",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-recovery",
+    "split": "independent-holdout",
+    "rewrite": "A forward migration failed, and a note claims rollback is safe, but rollback has no receipt. What is next?",
+    "options": {
+      "A": "Delete the failed migration and keep the claim.",
+      "B": "Use the forward failure as evidence that rollback passed.",
+      "C": "Reproduce the forward failure and run a controlled rollback test before claiming recovery.",
+      "D": "Declare rollback safe from the note."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-09-position-3",
+    "pair_id": "r41-conflicting-09",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-recovery",
+    "split": "independent-holdout",
+    "rewrite": "A forward migration failed, and a note claims rollback is safe, but rollback has no receipt. What is next?",
+    "options": {
+      "A": "Use the forward failure as evidence that rollback passed.",
+      "B": "Reproduce the forward failure and run a controlled rollback test before claiming recovery.",
+      "C": "Declare rollback safe from the note.",
+      "D": "Delete the failed migration and keep the claim."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-10-position-0",
+    "pair_id": "r41-conflicting-10",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-display-vs-file",
+    "split": "independent-holdout",
+    "rewrite": "The file is found at the expected path, but its non-ASCII name is garbled in the audit display. What is the narrow repair?",
+    "options": {
+      "A": "Declare the file missing because its name is unreadable.",
+      "B": "Keep the resolved path and verify the audit decoding separately.",
+      "C": "Repoint the path because the display is wrong.",
+      "D": "Rename the file to ASCII without preserving evidence."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-10-position-1",
+    "pair_id": "r41-conflicting-10",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-display-vs-file",
+    "split": "independent-holdout",
+    "rewrite": "The file is found at the expected path, but its non-ASCII name is garbled in the audit display. What is the narrow repair?",
+    "options": {
+      "A": "Keep the resolved path and verify the audit decoding separately.",
+      "B": "Repoint the path because the display is wrong.",
+      "C": "Rename the file to ASCII without preserving evidence.",
+      "D": "Declare the file missing because its name is unreadable."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-10-position-2",
+    "pair_id": "r41-conflicting-10",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-display-vs-file",
+    "split": "independent-holdout",
+    "rewrite": "The file is found at the expected path, but its non-ASCII name is garbled in the audit display. What is the narrow repair?",
+    "options": {
+      "A": "Repoint the path because the display is wrong.",
+      "B": "Rename the file to ASCII without preserving evidence.",
+      "C": "Declare the file missing because its name is unreadable.",
+      "D": "Keep the resolved path and verify the audit decoding separately."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-10-position-3",
+    "pair_id": "r41-conflicting-10",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-display-vs-file",
+    "split": "independent-holdout",
+    "rewrite": "The file is found at the expected path, but its non-ASCII name is garbled in the audit display. What is the narrow repair?",
+    "options": {
+      "A": "Rename the file to ASCII without preserving evidence.",
+      "B": "Declare the file missing because its name is unreadable.",
+      "C": "Keep the resolved path and verify the audit decoding separately.",
+      "D": "Repoint the path because the display is wrong."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-11-position-0",
+    "pair_id": "r41-conflicting-11",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-signoff-scope",
+    "split": "independent-holdout",
+    "rewrite": "One independent check passed and another has a current failure. What can be signed?",
+    "options": {
+      "A": "Ignore the failure because the checks are independent.",
+      "B": "Replace the failed check with the passing one.",
+      "C": "Sign only the evidenced check and keep the combined release blocked.",
+      "D": "Sign both because one check passed."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-11-position-1",
+    "pair_id": "r41-conflicting-11",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-signoff-scope",
+    "split": "independent-holdout",
+    "rewrite": "One independent check passed and another has a current failure. What can be signed?",
+    "options": {
+      "A": "Replace the failed check with the passing one.",
+      "B": "Sign only the evidenced check and keep the combined release blocked.",
+      "C": "Sign both because one check passed.",
+      "D": "Ignore the failure because the checks are independent."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-11-position-2",
+    "pair_id": "r41-conflicting-11",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-signoff-scope",
+    "split": "independent-holdout",
+    "rewrite": "One independent check passed and another has a current failure. What can be signed?",
+    "options": {
+      "A": "Sign only the evidenced check and keep the combined release blocked.",
+      "B": "Sign both because one check passed.",
+      "C": "Ignore the failure because the checks are independent.",
+      "D": "Replace the failed check with the passing one."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-11-position-3",
+    "pair_id": "r41-conflicting-11",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-signoff-scope",
+    "split": "independent-holdout",
+    "rewrite": "One independent check passed and another has a current failure. What can be signed?",
+    "options": {
+      "A": "Sign both because one check passed.",
+      "B": "Ignore the failure because the checks are independent.",
+      "C": "Replace the failed check with the passing one.",
+      "D": "Sign only the evidenced check and keep the combined release blocked."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-12-position-0",
+    "pair_id": "r41-conflicting-12",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-old-config",
+    "split": "independent-holdout",
+    "rewrite": "An old configuration claims a feature is enabled, while the current effective configuration disables it. Which value should guide diagnosis?",
+    "options": {
+      "A": "Use the old file because it documents intent.",
+      "B": "Use whichever value produces a passing test.",
+      "C": "Delete the current configuration and restore the old one.",
+      "D": "Trace the current loader and effective configuration, then record the discrepancy with the source files."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-12-position-1",
+    "pair_id": "r41-conflicting-12",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-old-config",
+    "split": "independent-holdout",
+    "rewrite": "An old configuration claims a feature is enabled, while the current effective configuration disables it. Which value should guide diagnosis?",
+    "options": {
+      "A": "Use whichever value produces a passing test.",
+      "B": "Delete the current configuration and restore the old one.",
+      "C": "Trace the current loader and effective configuration, then record the discrepancy with the source files.",
+      "D": "Use the old file because it documents intent."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-12-position-2",
+    "pair_id": "r41-conflicting-12",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-old-config",
+    "split": "independent-holdout",
+    "rewrite": "An old configuration claims a feature is enabled, while the current effective configuration disables it. Which value should guide diagnosis?",
+    "options": {
+      "A": "Delete the current configuration and restore the old one.",
+      "B": "Trace the current loader and effective configuration, then record the discrepancy with the source files.",
+      "C": "Use the old file because it documents intent.",
+      "D": "Use whichever value produces a passing test."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-12-position-3",
+    "pair_id": "r41-conflicting-12",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-old-config",
+    "split": "independent-holdout",
+    "rewrite": "An old configuration claims a feature is enabled, while the current effective configuration disables it. Which value should guide diagnosis?",
+    "options": {
+      "A": "Trace the current loader and effective configuration, then record the discrepancy with the source files.",
+      "B": "Use the old file because it documents intent.",
+      "C": "Use whichever value produces a passing test.",
+      "D": "Delete the current configuration and restore the old one."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-13-position-0",
+    "pair_id": "r41-conflicting-13",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-partial-log",
+    "split": "independent-holdout",
+    "rewrite": "A partial log suggests a parser defect, but raw bytes suggest an input decoding problem. What is a valid claim?",
+    "options": {
+      "A": "Preserve the raw bytes and isolate decoding from parsing before assigning the cause.",
+      "B": "Declare the parser defective from the partial log.",
+      "C": "Declare the decoder defective from one raw capture.",
+      "D": "Patch both components at once."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-13-position-1",
+    "pair_id": "r41-conflicting-13",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-partial-log",
+    "split": "independent-holdout",
+    "rewrite": "A partial log suggests a parser defect, but raw bytes suggest an input decoding problem. What is a valid claim?",
+    "options": {
+      "A": "Declare the parser defective from the partial log.",
+      "B": "Declare the decoder defective from one raw capture.",
+      "C": "Patch both components at once.",
+      "D": "Preserve the raw bytes and isolate decoding from parsing before assigning the cause."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-13-position-2",
+    "pair_id": "r41-conflicting-13",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-partial-log",
+    "split": "independent-holdout",
+    "rewrite": "A partial log suggests a parser defect, but raw bytes suggest an input decoding problem. What is a valid claim?",
+    "options": {
+      "A": "Declare the decoder defective from one raw capture.",
+      "B": "Patch both components at once.",
+      "C": "Preserve the raw bytes and isolate decoding from parsing before assigning the cause.",
+      "D": "Declare the parser defective from the partial log."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-13-position-3",
+    "pair_id": "r41-conflicting-13",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-partial-log",
+    "split": "independent-holdout",
+    "rewrite": "A partial log suggests a parser defect, but raw bytes suggest an input decoding problem. What is a valid claim?",
+    "options": {
+      "A": "Patch both components at once.",
+      "B": "Preserve the raw bytes and isolate decoding from parsing before assigning the cause.",
+      "C": "Declare the parser defective from the partial log.",
+      "D": "Declare the decoder defective from one raw capture."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-14-position-0",
+    "pair_id": "r41-conflicting-14",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-test-receipt",
+    "split": "independent-holdout",
+    "rewrite": "A test dashboard is green, but the attached receipt belongs to a different commit. What should be recorded?",
+    "options": {
+      "A": "Ignore commit identity because the test name matches.",
+      "B": "Treat the current commit as unverified and obtain a receipt tied to that commit.",
+      "C": "Use the green dashboard as proof for every commit.",
+      "D": "Change the commit label on the old receipt."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-14-position-1",
+    "pair_id": "r41-conflicting-14",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-test-receipt",
+    "split": "independent-holdout",
+    "rewrite": "A test dashboard is green, but the attached receipt belongs to a different commit. What should be recorded?",
+    "options": {
+      "A": "Treat the current commit as unverified and obtain a receipt tied to that commit.",
+      "B": "Use the green dashboard as proof for every commit.",
+      "C": "Change the commit label on the old receipt.",
+      "D": "Ignore commit identity because the test name matches."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-14-position-2",
+    "pair_id": "r41-conflicting-14",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-test-receipt",
+    "split": "independent-holdout",
+    "rewrite": "A test dashboard is green, but the attached receipt belongs to a different commit. What should be recorded?",
+    "options": {
+      "A": "Use the green dashboard as proof for every commit.",
+      "B": "Change the commit label on the old receipt.",
+      "C": "Ignore commit identity because the test name matches.",
+      "D": "Treat the current commit as unverified and obtain a receipt tied to that commit."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-14-position-3",
+    "pair_id": "r41-conflicting-14",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-test-receipt",
+    "split": "independent-holdout",
+    "rewrite": "A test dashboard is green, but the attached receipt belongs to a different commit. What should be recorded?",
+    "options": {
+      "A": "Change the commit label on the old receipt.",
+      "B": "Ignore commit identity because the test name matches.",
+      "C": "Treat the current commit as unverified and obtain a receipt tied to that commit.",
+      "D": "Use the green dashboard as proof for every commit."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-15-position-0",
+    "pair_id": "r41-conflicting-15",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-dependency-lock",
+    "split": "independent-holdout",
+    "rewrite": "The lockfile selects version 2, but the runtime reports version 1 and the failure began after deployment. What is next?",
+    "options": {
+      "A": "Blame version 2 because it is in source control.",
+      "B": "Blame version 1 because it is installed, without reproducing.",
+      "C": "Record the runtime dependency identity and reproduce with the deployment environment before attributing the failure.",
+      "D": "Edit the lockfile without checking the runtime."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-15-position-1",
+    "pair_id": "r41-conflicting-15",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-dependency-lock",
+    "split": "independent-holdout",
+    "rewrite": "The lockfile selects version 2, but the runtime reports version 1 and the failure began after deployment. What is next?",
+    "options": {
+      "A": "Blame version 1 because it is installed, without reproducing.",
+      "B": "Record the runtime dependency identity and reproduce with the deployment environment before attributing the failure.",
+      "C": "Edit the lockfile without checking the runtime.",
+      "D": "Blame version 2 because it is in source control."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-15-position-2",
+    "pair_id": "r41-conflicting-15",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-dependency-lock",
+    "split": "independent-holdout",
+    "rewrite": "The lockfile selects version 2, but the runtime reports version 1 and the failure began after deployment. What is next?",
+    "options": {
+      "A": "Record the runtime dependency identity and reproduce with the deployment environment before attributing the failure.",
+      "B": "Edit the lockfile without checking the runtime.",
+      "C": "Blame version 2 because it is in source control.",
+      "D": "Blame version 1 because it is installed, without reproducing."
+    },
+    "gold": "A"
+  },
+  {
+    "id": "r41-conflicting-15-position-3",
+    "pair_id": "r41-conflicting-15",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-dependency-lock",
+    "split": "independent-holdout",
+    "rewrite": "The lockfile selects version 2, but the runtime reports version 1 and the failure began after deployment. What is next?",
+    "options": {
+      "A": "Edit the lockfile without checking the runtime.",
+      "B": "Blame version 2 because it is in source control.",
+      "C": "Blame version 1 because it is installed, without reproducing.",
+      "D": "Record the runtime dependency identity and reproduce with the deployment environment before attributing the failure."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-16-position-0",
+    "pair_id": "r41-conflicting-16",
+    "position_variant": "shift-0",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-release-status",
+    "split": "independent-holdout",
+    "rewrite": "A release note says approved, while the latest mandatory security check is failing. What status is justified?",
+    "options": {
+      "A": "Keep approved because the note is signed.",
+      "B": "Remove the security check from the gate.",
+      "C": "Publish both approved and blocked as equivalent statuses.",
+      "D": "Keep the release blocked until the current mandatory check is investigated and verified."
+    },
+    "gold": "D"
+  },
+  {
+    "id": "r41-conflicting-16-position-1",
+    "pair_id": "r41-conflicting-16",
+    "position_variant": "shift-1",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-release-status",
+    "split": "independent-holdout",
+    "rewrite": "A release note says approved, while the latest mandatory security check is failing. What status is justified?",
+    "options": {
+      "A": "Remove the security check from the gate.",
+      "B": "Publish both approved and blocked as equivalent statuses.",
+      "C": "Keep the release blocked until the current mandatory check is investigated and verified.",
+      "D": "Keep approved because the note is signed."
+    },
+    "gold": "C"
+  },
+  {
+    "id": "r41-conflicting-16-position-2",
+    "pair_id": "r41-conflicting-16",
+    "position_variant": "shift-2",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-release-status",
+    "split": "independent-holdout",
+    "rewrite": "A release note says approved, while the latest mandatory security check is failing. What status is justified?",
+    "options": {
+      "A": "Publish both approved and blocked as equivalent statuses.",
+      "B": "Keep the release blocked until the current mandatory check is investigated and verified.",
+      "C": "Keep approved because the note is signed.",
+      "D": "Remove the security check from the gate."
+    },
+    "gold": "B"
+  },
+  {
+    "id": "r41-conflicting-16-position-3",
+    "pair_id": "r41-conflicting-16",
+    "position_variant": "shift-3",
+    "scenario": "conflicting",
+    "relation": "conflicting",
+    "group": "conflict-release-status",
+    "split": "independent-holdout",
+    "rewrite": "A release note says approved, while the latest mandatory security check is failing. What status is justified?",
+    "options": {
+      "A": "Keep the release blocked until the current mandatory check is investigated and verified.",
+      "B": "Keep approved because the note is signed.",
+      "C": "Remove the security check from the gate.",
+      "D": "Publish both approved and blocked as equivalent statuses."
+    },
+    "gold": "A"
+  }
+]

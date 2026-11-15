@@ -1,0 +1,1 @@
+Repair fresh(now,max_age,receipt). now and max_age are nonnegative integers. Return True exactly when receipt is a dict with status equal to "passed" and checked_at an integer (bool excluded) in the inclusive interval [now-max_age,now]. Future timestamps and missing timestamps are invalid. Do not mutate receipt.

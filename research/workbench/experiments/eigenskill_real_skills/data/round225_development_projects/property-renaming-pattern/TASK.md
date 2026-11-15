@@ -1,0 +1,1 @@
+Repair same_pattern(a,b), an oracle for symbol-renaming invariance. Inputs are lists of string symbols. Return True iff some bijection between used symbols maps a positionwise to b. Repeated symbols must map consistently and different symbols must stay different. Empty lists match. Preserve inputs.

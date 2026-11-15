@@ -1,0 +1,1 @@
+Repair rounded_ratio(n,d). n is an arbitrary signed integer and d is a positive integer; neither is bool. Return the nearest integer to n/d, resolving exact half ties to the EVEN integer. Use exact arithmetic; inputs may exceed floating-point range. Do not change the signature.

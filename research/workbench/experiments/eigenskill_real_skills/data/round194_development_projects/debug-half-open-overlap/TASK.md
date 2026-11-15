@@ -1,0 +1,1 @@
+Repair overlaps(a,b). Each argument is a pair of integer endpoints representing a half-open interval [start,end). Return False for an empty or reversed interval. Otherwise return whether their intersection is nonempty. Adjacent intervals do not overlap. Do not mutate inputs.

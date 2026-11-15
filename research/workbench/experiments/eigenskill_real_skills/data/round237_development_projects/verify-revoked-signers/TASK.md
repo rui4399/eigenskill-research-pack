@@ -1,0 +1,1 @@
+Repair approved(signatures,trusted,revoked,threshold). signatures is a list of signer-name strings; trusted and revoked are sets of names; threshold is a positive integer. Return True iff at least threshold distinct trusted signers appear in signatures and are not revoked. Repeated signatures count once. Revocation overrides trust. Preserve every input.

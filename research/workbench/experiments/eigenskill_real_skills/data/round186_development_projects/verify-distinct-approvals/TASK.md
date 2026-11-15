@@ -1,0 +1,1 @@
+Repair approved(author,revision,votes). votes are chronological (reviewer,revision,decision) tuples, decision approve or reject. Only votes for the requested revision count. For each reviewer use their latest such vote. The author cannot count. Return True exactly when at least two distinct non-author reviewers have latest decision approve. Do not mutate votes.

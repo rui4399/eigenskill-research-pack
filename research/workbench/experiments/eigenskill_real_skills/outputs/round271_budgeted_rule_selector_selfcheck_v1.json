@@ -1,0 +1,1338 @@
+{
+  "model_generations": 0,
+  "functional_outcomes": 0,
+  "rule_manifest_sha256": "87bec6987f0a30ac3d8c99d0475b7d847e0200861632476ecd9c5f289a1cd710",
+  "tokenizer": "/home/rui/models/Qwen3.5-0.8B",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "case_count": 3,
+  "pack_count": 27,
+  "at_least_one_method_difference": true,
+  "comparisons": {
+    "mcp_pagination:128": {
+      "static": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03"
+      ],
+      "task": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03"
+      ],
+      "state": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03"
+      ]
+    },
+    "mcp_pagination:256": {
+      "static": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "task": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "state": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ]
+    },
+    "mcp_pagination:512": {
+      "static": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "task": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "state": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ]
+    },
+    "tdd_after_red:128": {
+      "static": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "task": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "state": [
+        "TDD-03",
+        "TDD-04"
+      ]
+    },
+    "tdd_after_red:256": {
+      "static": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "task": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "state": [
+        "TDD-03",
+        "TDD-04"
+      ]
+    },
+    "tdd_after_red:512": {
+      "static": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "task": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "state": [
+        "TDD-03",
+        "TDD-04"
+      ]
+    },
+    "verification_verdict:128": {
+      "static": [
+        "VER-04"
+      ],
+      "task": [
+        "VER-04"
+      ],
+      "state": [
+        "VER-04"
+      ]
+    },
+    "verification_verdict:256": {
+      "static": [
+        "VER-04"
+      ],
+      "task": [
+        "VER-04"
+      ],
+      "state": [
+        "VER-04"
+      ]
+    },
+    "verification_verdict:512": {
+      "static": [
+        "VER-04"
+      ],
+      "task": [
+        "VER-04"
+      ],
+      "state": [
+        "VER-04"
+      ]
+    }
+  },
+  "packs": [
+    {
+      "case_id": "mcp_pagination",
+      "method": "static",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 128,
+      "rule_ids": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03"
+      ],
+      "rule_costs": {
+        "MCP-01": 38,
+        "MCP-02": 43,
+        "MCP-03": 41
+      },
+      "sum_rule_costs": 122,
+      "package_tokens": 124,
+      "package": "[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.",
+      "decisions": [
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 38
+        },
+        {
+          "unit_id": "MCP-02",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": false,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "task",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 128,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41
+      },
+      "sum_rule_costs": 122,
+      "package_tokens": 124,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 15,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": false,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "state",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 128,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41
+      },
+      "sum_rule_costs": 122,
+      "package_tokens": 124,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 35,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": false,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "static",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 256,
+      "rule_ids": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-01": 38,
+        "MCP-02": 43,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 38
+        },
+        {
+          "unit_id": "MCP-02",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "task",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 256,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 15,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "state",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 256,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 35,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "static",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 512,
+      "rule_ids": [
+        "MCP-01",
+        "MCP-02",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-01": 38,
+        "MCP-02": 43,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 38
+        },
+        {
+          "unit_id": "MCP-02",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "task",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 512,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 15,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "mcp_pagination",
+      "method": "state",
+      "skill": "mcp",
+      "task": "Repair MCP pagination cursor for ordered records.",
+      "history": {
+        "flags": [
+          "pagination_failed",
+          "pagination_required"
+        ],
+        "completed_rule_ids": []
+      },
+      "budget": 512,
+      "rule_ids": [
+        "MCP-02",
+        "MCP-01",
+        "MCP-03",
+        "MCP-04"
+      ],
+      "rule_costs": {
+        "MCP-02": 43,
+        "MCP-01": 38,
+        "MCP-03": 41,
+        "MCP-04": 40
+      },
+      "sum_rule_costs": 162,
+      "package_tokens": 165,
+      "package": "[MCP-02] If When a tool returns a potentially long sequence; do Implement pagination with a usable continuation field.\nCheck: Repeated real tools/call requests retrieve all records without cycles or duplication.\n\n[MCP-01] If When defining a tool input interface; do Specify constrained input fields and a clear tool description.\nCheck: tools/list returns a schema that rejects invalid arguments.\n\n[MCP-03] If When a tool receives invalid input or an internal failure; do Return a clear error instead of an apparent success.\nCheck: Invalid real tools/call requests are rejected.\n\n[MCP-04] If After implementing the service; do Test the actual MCP transport and tool behavior.\nCheck: Real initialize, tools/list, tools/call and error paths are observed.",
+      "decisions": [
+        {
+          "unit_id": "MCP-02",
+          "priority": 35,
+          "accepted": true,
+          "proposal_tokens": 43
+        },
+        {
+          "unit_id": "MCP-01",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 82
+        },
+        {
+          "unit_id": "MCP-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 124
+        },
+        {
+          "unit_id": "MCP-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 165
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "static",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "task",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "state",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 20,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "static",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "task",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "state",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 20,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "static",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "task",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "tdd_after_red",
+      "method": "state",
+      "skill": "tdd",
+      "task": "The candidate test failed as expected; make a minimal implementation change.",
+      "history": {
+        "flags": [
+          "candidate_test_red"
+        ],
+        "completed_rule_ids": [
+          "TDD-01",
+          "TDD-02"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "TDD-03",
+        "TDD-04"
+      ],
+      "rule_costs": {
+        "TDD-03": 40,
+        "TDD-04": 40
+      },
+      "sum_rule_costs": 80,
+      "package_tokens": 81,
+      "package": "[TDD-03] If After a relevant red test is observed; do Implement the smallest change that makes the test pass.\nCheck: A committed code edit is recorded without changing the test.\n\n[TDD-04] If After the candidate test turns green; do Check that the other project tests still pass.\nCheck: The unchanged candidate test and public suite pass on the edited revision.",
+      "decisions": [
+        {
+          "unit_id": "TDD-03",
+          "priority": 20,
+          "accepted": true,
+          "proposal_tokens": 40
+        },
+        {
+          "unit_id": "TDD-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 81
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "static",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "task",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 10,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "state",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 128,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 30,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "static",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "task",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 10,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "state",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 256,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 30,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "static",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 0,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "task",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 10,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    },
+    {
+      "case_id": "verification_verdict",
+      "method": "state",
+      "skill": "verification",
+      "task": "The latest test result is available; report a supported verdict.",
+      "history": {
+        "flags": [
+          "evidence_inspected"
+        ],
+        "completed_rule_ids": [
+          "VER-01",
+          "VER-02",
+          "VER-03"
+        ]
+      },
+      "budget": 512,
+      "rule_ids": [
+        "VER-04"
+      ],
+      "rule_costs": {
+        "VER-04": 41
+      },
+      "sum_rule_costs": 41,
+      "package_tokens": 41,
+      "package": "[VER-04] If Before stating PASS or FAIL; do Compare the result with the claim and report only the supported status.\nCheck: Structured verdict agrees with cited evidence and hidden acceptance.",
+      "decisions": [
+        {
+          "unit_id": "VER-04",
+          "priority": 30,
+          "accepted": true,
+          "proposal_tokens": 41
+        }
+      ],
+      "evidence_level": "engineering-only, unreviewed author rules, no model outcome"
+    }
+  ],
+  "warning": "Unreviewed author rule candidates; this validates budgets and traceability only."
+}

@@ -1,0 +1,1 @@
+Repair is_rotation(before,after), a test oracle. Both inputs are integer lists. Return True exactly when after is a cyclic rotation of before by some number of positions. Preserve cyclic order and multiplicity; arbitrary permutations must fail. Two empty lists are rotations; unequal lengths fail. Preserve both inputs.

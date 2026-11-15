@@ -1,0 +1,1 @@
+Implement verified(required, runs). required is a list of unique check names. runs is chronological evidence with name and exit_code. Every required check must have a latest run with exit_code 0; unrelated checks do not count. Empty required is satisfied.

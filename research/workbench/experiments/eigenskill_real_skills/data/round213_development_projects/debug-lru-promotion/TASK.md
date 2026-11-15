@@ -1,0 +1,1 @@
+Repair touch(order,key,capacity). order lists unique cache keys oldest first, capacity is positive, and len(order)<=capacity. Return a new oldest-first list after accessing key. A hit promotes it to newest; a miss appends it and evicts oldest if needed. Do not mutate order.

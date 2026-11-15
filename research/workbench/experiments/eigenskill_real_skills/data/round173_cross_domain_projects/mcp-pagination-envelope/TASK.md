@@ -1,0 +1,1 @@
+Implement tool_result(items, next_cursor=None). Return an MCP-style result dict with content: one text block whose text is a JSON encoding of {items: items, next_cursor: next_cursor}, and isError: False. Preserve JSON types and Unicode. Do not return a bare Python repr.

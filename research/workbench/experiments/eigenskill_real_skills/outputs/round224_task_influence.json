@@ -1,0 +1,3017 @@
+{
+  "source_analysis_sha256": "b05db7197cfa7d365396f182008bde65db31f2a09787f0aaa62662ca59a1f70c",
+  "raw_sha256": {
+    "SmolLM2-1.7B-Instruct": "a8baa8297c2af3b6ebea6cb4fcb2cbe2ede25ca244b9dcbe4b92a1fe55444d3e",
+    "Qwen2.5-1.5B-Instruct": "9374e15ab8fae907a4a62924c087465d4ecaf6b0ab01bb02de22ff6ed3436c80",
+    "Qwen3-0.6B": "4b4cc8c6c0ef5e3214514f30583c779013896e2399cf7ef5d89e3a01a0afb615",
+    "Qwen3.5-0.8B": "bdd8f591b3b852becaf267ecdc3742a814aa82a382b52756bd6079e73c215500"
+  },
+  "source_code_sha256": "f5ae1c287f4d9df6fe48ee279bfc410a698fdda01ffa260de8f65c2a36140b5b",
+  "family_map_sha256": "46208f43dbdeb82807a3188680c2abe8c7a572720e046821ca86c267467d0d24",
+  "models": [
+    "SmolLM2-1.7B-Instruct",
+    "Qwen2.5-1.5B-Instruct",
+    "Qwen3-0.6B",
+    "Qwen3.5-0.8B"
+  ],
+  "skills": [
+    "systematic-debugging",
+    "verification-before-completion",
+    "property-based-testing",
+    "mcp-builder"
+  ],
+  "tasks": [
+    "tenant-cache",
+    "retry-budget",
+    "page-offset",
+    "money-rounding",
+    "verify-artifact-revision",
+    "verify-suite-coverage",
+    "property-sort-oracle",
+    "property-partition-oracle",
+    "mcp-pagination-envelope",
+    "mcp-argument-validation",
+    "debug-cancelled-work",
+    "debug-expired-lock",
+    "verify-test-count",
+    "verify-scope-binding",
+    "property-stable-dedup",
+    "property-chunk-reassembly",
+    "mcp-result-error-flag",
+    "mcp-resource-template",
+    "debug-bounded-queue",
+    "verify-distinct-approvals",
+    "property-bag-conservation",
+    "mcp-structured-json-parity"
+  ],
+  "candidate_groups": {
+    "cache-state-boundary-candidate": [
+      "tenant-cache"
+    ],
+    "retry-budget": [
+      "retry-budget"
+    ],
+    "page-offset": [
+      "page-offset"
+    ],
+    "money-rounding": [
+      "money-rounding"
+    ],
+    "artifact-provenance": [
+      "verify-artifact-revision"
+    ],
+    "required-suite-evidence": [
+      "verify-suite-coverage"
+    ],
+    "sort-property-strength": [
+      "property-sort-oracle"
+    ],
+    "partition-property-strength": [
+      "property-partition-oracle"
+    ],
+    "tool-pagination-contract": [
+      "mcp-pagination-envelope"
+    ],
+    "tool-schema-boundary": [
+      "mcp-argument-validation"
+    ],
+    "cancelled-work-lifecycle": [
+      "debug-cancelled-work"
+    ],
+    "lease-owner-expiration": [
+      "debug-expired-lock"
+    ],
+    "empty-suite-false-success": [
+      "verify-test-count"
+    ],
+    "environment-evidence-scope": [
+      "verify-scope-binding"
+    ],
+    "stable-dedup-oracle": [
+      "property-stable-dedup"
+    ],
+    "chunk-boundary-oracle": [
+      "property-chunk-reassembly"
+    ],
+    "tool-domain-error-envelope": [
+      "mcp-result-error-flag"
+    ],
+    "resource-template-declaration": [
+      "mcp-resource-template"
+    ],
+    "queue-backpressure-atomicity": [
+      "debug-bounded-queue"
+    ],
+    "evidence-distinct-actor-quorum": [
+      "verify-distinct-approvals"
+    ],
+    "multiset-partition-conservation": [
+      "property-bag-conservation"
+    ],
+    "structured-content-text-parity": [
+      "mcp-structured-json-parity"
+    ]
+  },
+  "results": {
+    "none": {
+      "cells": [
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.005681818181818184,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.00622294372294372
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.02840909090909091,
+          "leave_one_out_min": -0.03571428571428571,
+          "leave_one_out_max": -0.011904761904761904,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016504329004329008
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "property-based-testing",
+          "control": "none",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.028409090909090908,
+          "leave_one_out_min": 0.011904761904761904,
+          "leave_one_out_max": 0.03869047619047619,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016504329004329004
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "mcp-builder",
+          "control": "none",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.005681818181818184,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.011904761904761904,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "property-sort-oracle",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.00622294372294372
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "none",
+          "improved_tasks": [
+            "debug-expired-lock"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.005681818181818184,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.01488095238095238,
+          "opposite_sign_omissions": [
+            "debug-expired-lock",
+            "debug-bounded-queue"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.017586580086580088
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "none",
+          "improved_tasks": [
+            "property-sort-oracle"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.017045454545454544,
+          "leave_one_out_min": -0.03571428571428571,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.018668831168831168
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "property-based-testing",
+          "control": "none",
+          "improved_tasks": [
+            "money-rounding",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [
+            "debug-bounded-queue"
+          ],
+          "discordant_tasks": 3,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.00568181818181818,
+          "leave_one_out_min": -0.03273809523809523,
+          "leave_one_out_max": 0.020833333333333332,
+          "opposite_sign_omissions": [
+            "debug-expired-lock",
+            "mcp-result-error-flag",
+            "debug-bounded-queue"
+          ],
+          "zero_omissions": [
+            "property-sort-oracle"
+          ],
+          "max_abs_interaction_shift": 0.027056277056277053
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "mcp-builder",
+          "control": "none",
+          "improved_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 2,
+          "gain": 0.09090909090909091,
+          "exact_mcnemar_two_sided_unadjusted": 0.5,
+          "interaction": 0.01704545454545455,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.026785714285714284,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.01704545454545455
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "systematic-debugging",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 1,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.017045454545454544,
+          "leave_one_out_min": -0.023809523809523808,
+          "leave_one_out_max": -0.008928571428571428,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.008116883116883116
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "verification-before-completion",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.00568181818181818,
+          "leave_one_out_min": -0.023809523809523808,
+          "leave_one_out_max": 0.023809523809523808,
+          "opposite_sign_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.02949134199134199
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "property-based-testing",
+          "control": "none",
+          "improved_tasks": [
+            "mcp-result-error-flag"
+          ],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 2,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.017045454545454544,
+          "leave_one_out_min": -0.008928571428571428,
+          "leave_one_out_max": 0.047619047619047616,
+          "opposite_sign_omissions": [
+            "mcp-result-error-flag"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.030573593073593072
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "mcp-builder",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.00568181818181818,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.002976190476190476,
+          "opposite_sign_omissions": [
+            "mcp-result-error-flag"
+          ],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.008658008658008656
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "systematic-debugging",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.017045454545454544,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.023809523809523808,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.017045454545454544
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "verification-before-completion",
+          "control": "none",
+          "improved_tasks": [
+            "property-sort-oracle"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.03977272727272727,
+          "leave_one_out_min": 0.023809523809523808,
+          "leave_one_out_max": 0.04464285714285714,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.015963203463203464
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "property-based-testing",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "mcp-resource-template"
+          ],
+          "discordant_tasks": 1,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.03977272727272728,
+          "leave_one_out_min": -0.050595238095238096,
+          "leave_one_out_max": -0.01488095238095238,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.0248917748917749
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "mcp-builder",
+          "control": "none",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.017045454545454544,
+          "leave_one_out_min": -0.026785714285714284,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.017045454545454544
+        }
+      ],
+      "leave_one_out": [
+        {
+          "omitted_task": "tenant-cache",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "retry-budget",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "page-offset",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "money-rounding",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.03869047619047619,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.026785714285714284
+            ],
+            [
+              -0.020833333333333332,
+              0.002976190476190476,
+              0.026785714285714284,
+              -0.008928571428571428
+            ],
+            [
+              0.01488095238095238,
+              0.03869047619047619,
+              -0.03273809523809523,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-artifact-revision",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-suite-coverage",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-sort-oracle",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.011904761904761904,
+              0.023809523809523808,
+              0.0
+            ],
+            [
+              0.011904761904761904,
+              -0.03571428571428571,
+              0.0,
+              0.023809523809523808
+            ],
+            [
+              -0.023809523809523808,
+              0.023809523809523808,
+              0.011904761904761904,
+              -0.011904761904761904
+            ],
+            [
+              0.023809523809523808,
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.011904761904761904
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-partition-oracle",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-pagination-envelope",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-argument-validation",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-cancelled-work",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-expired-lock",
+          "interaction": [
+            [
+              0.0,
+              -0.03571428571428571,
+              0.023809523809523808,
+              0.011904761904761904
+            ],
+            [
+              -0.011904761904761904,
+              0.0,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              -0.011904761904761904,
+              0.0,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              0.03571428571428571,
+              -0.047619047619047616,
+              -0.011904761904761904
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-test-count",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-scope-binding",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-stable-dedup",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-chunk-reassembly",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-result-error-flag",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.03869047619047619,
+              0.002976190476190476
+            ],
+            [
+              0.002976190476190476,
+              -0.020833333333333332,
+              0.002976190476190476,
+              0.01488095238095238
+            ],
+            [
+              -0.008928571428571428,
+              0.01488095238095238,
+              -0.008928571428571428,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              0.03869047619047619,
+              -0.03273809523809523,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-resource-template",
+          "interaction": [
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              0.008928571428571428,
+              -0.01488095238095238,
+              -0.01488095238095238,
+              0.020833333333333332
+            ],
+            [
+              -0.01488095238095238,
+              0.008928571428571428,
+              0.008928571428571428,
+              -0.002976190476190476
+            ],
+            [
+              0.008928571428571428,
+              0.03273809523809523,
+              -0.01488095238095238,
+              -0.026785714285714284
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-bounded-queue",
+          "interaction": [
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              -0.01488095238095238,
+              0.008928571428571428,
+              0.008928571428571428,
+              -0.002976190476190476
+            ],
+            [
+              0.020833333333333332,
+              0.04464285714285714,
+              -0.050595238095238096,
+              -0.01488095238095238
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-distinct-approvals",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-bag-conservation",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-structured-json-parity",
+          "interaction": [
+            [
+              0.0,
+              -0.011904761904761904,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              0.011904761904761904,
+              0.0,
+              -0.023809523809523808,
+              0.011904761904761904
+            ],
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.047619047619047616,
+              -0.011904761904761904
+            ],
+            [
+              0.0,
+              0.03571428571428571,
+              -0.03571428571428571,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "format-control": {
+      "cells": [
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.005681818181818187,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.006222943722943717
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.02840909090909091,
+          "leave_one_out_min": -0.03571428571428571,
+          "leave_one_out_max": -0.011904761904761904,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016504329004329008
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "property-based-testing",
+          "control": "format-control",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.028409090909090908,
+          "leave_one_out_min": 0.011904761904761904,
+          "leave_one_out_max": 0.03869047619047619,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016504329004329004
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "mcp-builder",
+          "control": "format-control",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.00568181818181818,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.011904761904761904,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "property-sort-oracle",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.006222943722943724
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "format-control",
+          "improved_tasks": [
+            "debug-expired-lock"
+          ],
+          "regressed_tasks": [
+            "property-sort-oracle"
+          ],
+          "discordant_tasks": 2,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.005681818181818177,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.01488095238095238,
+          "opposite_sign_omissions": [
+            "debug-expired-lock",
+            "debug-bounded-queue"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.01758658008658008
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.017045454545454548,
+          "leave_one_out_min": -0.03571428571428571,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.018668831168831165
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "property-based-testing",
+          "control": "format-control",
+          "improved_tasks": [
+            "money-rounding",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [
+            "property-sort-oracle",
+            "debug-bounded-queue"
+          ],
+          "discordant_tasks": 4,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.005681818181818187,
+          "leave_one_out_min": -0.03273809523809523,
+          "leave_one_out_max": 0.020833333333333332,
+          "opposite_sign_omissions": [
+            "debug-expired-lock",
+            "mcp-result-error-flag",
+            "debug-bounded-queue"
+          ],
+          "zero_omissions": [
+            "property-sort-oracle"
+          ],
+          "max_abs_interaction_shift": 0.027056277056277046
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "mcp-builder",
+          "control": "format-control",
+          "improved_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [
+            "property-sort-oracle"
+          ],
+          "discordant_tasks": 3,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.01704545454545454,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.026785714285714284,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.01704545454545454
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "systematic-debugging",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 1,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.017045454545454548,
+          "leave_one_out_min": -0.023809523809523808,
+          "leave_one_out_max": -0.008928571428571428,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.00811688311688312
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "verification-before-completion",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.00568181818181818,
+          "leave_one_out_min": -0.023809523809523808,
+          "leave_one_out_max": 0.023809523809523808,
+          "opposite_sign_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.02949134199134199
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "property-based-testing",
+          "control": "format-control",
+          "improved_tasks": [
+            "mcp-result-error-flag"
+          ],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 2,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.01704545454545454,
+          "leave_one_out_min": -0.008928571428571428,
+          "leave_one_out_max": 0.047619047619047616,
+          "opposite_sign_omissions": [
+            "mcp-result-error-flag"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.030573593073593076
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "mcp-builder",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.005681818181818184,
+          "leave_one_out_min": -0.011904761904761904,
+          "leave_one_out_max": 0.002976190476190476,
+          "opposite_sign_omissions": [
+            "mcp-result-error-flag"
+          ],
+          "zero_omissions": [
+            "debug-expired-lock"
+          ],
+          "max_abs_interaction_shift": 0.00865800865800866
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "systematic-debugging",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 2,
+          "gain": -0.09090909090909091,
+          "exact_mcnemar_two_sided_unadjusted": 0.5,
+          "interaction": 0.01704545454545454,
+          "leave_one_out_min": 0.0,
+          "leave_one_out_max": 0.023809523809523808,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.01704545454545454
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "verification-before-completion",
+          "control": "format-control",
+          "improved_tasks": [
+            "property-sort-oracle"
+          ],
+          "regressed_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 3,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.03977272727272728,
+          "leave_one_out_min": 0.023809523809523808,
+          "leave_one_out_max": 0.04464285714285714,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.01596320346320347
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "property-based-testing",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "debug-expired-lock",
+            "mcp-resource-template",
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 3,
+          "gain": -0.13636363636363635,
+          "exact_mcnemar_two_sided_unadjusted": 0.25,
+          "interaction": -0.039772727272727265,
+          "leave_one_out_min": -0.050595238095238096,
+          "leave_one_out_max": -0.01488095238095238,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.024891774891774885
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "mcp-builder",
+          "control": "format-control",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 2,
+          "gain": -0.09090909090909091,
+          "exact_mcnemar_two_sided_unadjusted": 0.5,
+          "interaction": -0.017045454545454548,
+          "leave_one_out_min": -0.026785714285714284,
+          "leave_one_out_max": 0.0,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "max_abs_interaction_shift": 0.017045454545454548
+        }
+      ],
+      "leave_one_out": [
+        {
+          "omitted_task": "tenant-cache",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "retry-budget",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "page-offset",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "money-rounding",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.03869047619047619,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.026785714285714284
+            ],
+            [
+              -0.020833333333333332,
+              0.002976190476190476,
+              0.026785714285714284,
+              -0.008928571428571428
+            ],
+            [
+              0.01488095238095238,
+              0.03869047619047619,
+              -0.03273809523809523,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-artifact-revision",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-suite-coverage",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-sort-oracle",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.011904761904761904,
+              0.023809523809523808,
+              0.0
+            ],
+            [
+              0.011904761904761904,
+              -0.03571428571428571,
+              0.0,
+              0.023809523809523808
+            ],
+            [
+              -0.023809523809523808,
+              0.023809523809523808,
+              0.011904761904761904,
+              -0.011904761904761904
+            ],
+            [
+              0.023809523809523808,
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.011904761904761904
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-partition-oracle",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-pagination-envelope",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-argument-validation",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-cancelled-work",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-expired-lock",
+          "interaction": [
+            [
+              0.0,
+              -0.03571428571428571,
+              0.023809523809523808,
+              0.011904761904761904
+            ],
+            [
+              -0.011904761904761904,
+              0.0,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              -0.011904761904761904,
+              0.0,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              0.03571428571428571,
+              -0.047619047619047616,
+              -0.011904761904761904
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-test-count",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-scope-binding",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-stable-dedup",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-chunk-reassembly",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-result-error-flag",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.03273809523809523,
+              0.03869047619047619,
+              0.002976190476190476
+            ],
+            [
+              0.002976190476190476,
+              -0.020833333333333332,
+              0.002976190476190476,
+              0.01488095238095238
+            ],
+            [
+              -0.008928571428571428,
+              0.01488095238095238,
+              -0.008928571428571428,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              0.03869047619047619,
+              -0.03273809523809523,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-resource-template",
+          "interaction": [
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              0.008928571428571428,
+              -0.01488095238095238,
+              -0.01488095238095238,
+              0.020833333333333332
+            ],
+            [
+              -0.01488095238095238,
+              0.008928571428571428,
+              0.008928571428571428,
+              -0.002976190476190476
+            ],
+            [
+              0.008928571428571428,
+              0.03273809523809523,
+              -0.01488095238095238,
+              -0.026785714285714284
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-bounded-queue",
+          "interaction": [
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              -0.002976190476190476,
+              -0.026785714285714284,
+              0.020833333333333332,
+              0.008928571428571428
+            ],
+            [
+              -0.01488095238095238,
+              0.008928571428571428,
+              0.008928571428571428,
+              -0.002976190476190476
+            ],
+            [
+              0.020833333333333332,
+              0.04464285714285714,
+              -0.050595238095238096,
+              -0.01488095238095238
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-distinct-approvals",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-bag-conservation",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.005952380952380952
+            ],
+            [
+              0.005952380952380952,
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.017857142857142856
+            ],
+            [
+              -0.017857142857142856,
+              0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.017857142857142856,
+              0.041666666666666664,
+              -0.041666666666666664,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-structured-json-parity",
+          "interaction": [
+            [
+              0.0,
+              -0.011904761904761904,
+              0.011904761904761904,
+              0.0
+            ],
+            [
+              0.011904761904761904,
+              0.0,
+              -0.023809523809523808,
+              0.011904761904761904
+            ],
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.047619047619047616,
+              -0.011904761904761904
+            ],
+            [
+              0.0,
+              0.03571428571428571,
+              -0.03571428571428571,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    "own-structure": {
+      "cells": [
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "structure-control:systematic-debugging",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.011363636363636364,
+          "leave_one_out_min": -0.017857142857142856,
+          "leave_one_out_max": -0.002976190476190476,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.008387445887445888
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "structure-control:verification-before-completion",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.022727272727272724,
+          "leave_one_out_min": -0.03869047619047619,
+          "leave_one_out_max": -0.005952380952380952,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016774891774891772
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "property-based-testing",
+          "control": "structure-control:property-based-testing",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.03409090909090909,
+          "leave_one_out_min": 0.017857142857142856,
+          "leave_one_out_max": 0.04464285714285714,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016233766233766232
+        },
+        {
+          "model": "SmolLM2-1.7B-Instruct",
+          "skill": "mcp-builder",
+          "control": "structure-control:mcp-builder",
+          "improved_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 3.469446951953614e-18,
+          "leave_one_out_min": -0.005952380952380952,
+          "leave_one_out_max": 0.008928571428571428,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [
+            "tenant-cache",
+            "retry-budget",
+            "page-offset",
+            "verify-artifact-revision",
+            "verify-suite-coverage",
+            "property-partition-oracle",
+            "mcp-pagination-envelope",
+            "mcp-argument-validation",
+            "debug-cancelled-work",
+            "verify-test-count",
+            "property-stable-dedup",
+            "property-chunk-reassembly",
+            "verify-distinct-approvals",
+            "property-bag-conservation"
+          ],
+          "max_abs_interaction_shift": 0.008928571428571425
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "systematic-debugging",
+          "control": "structure-control:systematic-debugging",
+          "improved_tasks": [
+            "debug-expired-lock"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.02272727272727273,
+          "leave_one_out_min": -0.002976190476190476,
+          "leave_one_out_max": 0.03273809523809523,
+          "opposite_sign_omissions": [
+            "debug-expired-lock"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.025703463203463207
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "verification-before-completion",
+          "control": "structure-control:verification-before-completion",
+          "improved_tasks": [
+            "property-sort-oracle"
+          ],
+          "regressed_tasks": [
+            "debug-expired-lock"
+          ],
+          "discordant_tasks": 2,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.03409090909090909,
+          "leave_one_out_min": -0.05357142857142857,
+          "leave_one_out_max": 0.008928571428571428,
+          "opposite_sign_omissions": [
+            "debug-expired-lock"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.04301948051948051
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "property-based-testing",
+          "control": "structure-control:property-based-testing",
+          "improved_tasks": [
+            "money-rounding",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [
+            "verify-scope-binding",
+            "debug-bounded-queue"
+          ],
+          "discordant_tasks": 4,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.022727272727272724,
+          "leave_one_out_min": -0.050595238095238096,
+          "leave_one_out_max": 0.002976190476190476,
+          "opposite_sign_omissions": [
+            "verify-scope-binding",
+            "debug-bounded-queue"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.02786796536796537
+        },
+        {
+          "model": "Qwen2.5-1.5B-Instruct",
+          "skill": "mcp-builder",
+          "control": "structure-control:mcp-builder",
+          "improved_tasks": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 2,
+          "gain": 0.09090909090909091,
+          "exact_mcnemar_two_sided_unadjusted": 0.5,
+          "interaction": 0.0340909090909091,
+          "leave_one_out_min": 0.008928571428571428,
+          "leave_one_out_max": 0.04464285714285714,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.025162337662337674
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "systematic-debugging",
+          "control": "structure-control:systematic-debugging",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 1,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.022727272727272724,
+          "leave_one_out_min": -0.02976190476190476,
+          "leave_one_out_max": -0.01488095238095238,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.007846320346320344
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "verification-before-completion",
+          "control": "structure-control:verification-before-completion",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.011363636363636364,
+          "leave_one_out_min": -0.017857142857142856,
+          "leave_one_out_max": 0.02976190476190476,
+          "opposite_sign_omissions": [
+            "debug-expired-lock",
+            "mcp-structured-json-parity"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.02922077922077922
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "property-based-testing",
+          "control": "structure-control:property-based-testing",
+          "improved_tasks": [
+            "mcp-result-error-flag"
+          ],
+          "regressed_tasks": [
+            "mcp-structured-json-parity"
+          ],
+          "discordant_tasks": 2,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.022727272727272728,
+          "leave_one_out_min": -0.002976190476190476,
+          "leave_one_out_max": 0.05357142857142857,
+          "opposite_sign_omissions": [
+            "mcp-result-error-flag"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.03084415584415584
+        },
+        {
+          "model": "Qwen3-0.6B",
+          "skill": "mcp-builder",
+          "control": "structure-control:mcp-builder",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.01136363636363636,
+          "leave_one_out_min": -0.017857142857142856,
+          "leave_one_out_max": -0.002976190476190476,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.008387445887445884
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "systematic-debugging",
+          "control": "structure-control:systematic-debugging",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.011363636363636364,
+          "leave_one_out_min": -0.005952380952380952,
+          "leave_one_out_max": 0.020833333333333332,
+          "opposite_sign_omissions": [
+            "mcp-structured-json-parity"
+          ],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.017316017316017316
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "verification-before-completion",
+          "control": "structure-control:verification-before-completion",
+          "improved_tasks": [
+            "property-sort-oracle"
+          ],
+          "regressed_tasks": [],
+          "discordant_tasks": 1,
+          "gain": 0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": 0.045454545454545456,
+          "leave_one_out_min": 0.02976190476190476,
+          "leave_one_out_max": 0.050595238095238096,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.015692640692640696
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "property-based-testing",
+          "control": "structure-control:property-based-testing",
+          "improved_tasks": [],
+          "regressed_tasks": [
+            "mcp-resource-template"
+          ],
+          "discordant_tasks": 1,
+          "gain": -0.045454545454545456,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.03409090909090909,
+          "leave_one_out_min": -0.04464285714285714,
+          "leave_one_out_max": -0.008928571428571428,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.02516233766233766
+        },
+        {
+          "model": "Qwen3.5-0.8B",
+          "skill": "mcp-builder",
+          "control": "structure-control:mcp-builder",
+          "improved_tasks": [],
+          "regressed_tasks": [],
+          "discordant_tasks": 0,
+          "gain": 0.0,
+          "exact_mcnemar_two_sided_unadjusted": 1.0,
+          "interaction": -0.022727272727272724,
+          "leave_one_out_min": -0.03273809523809523,
+          "leave_one_out_max": -0.005952380952380952,
+          "opposite_sign_omissions": [],
+          "zero_omissions": [],
+          "max_abs_interaction_shift": 0.016774891774891772
+        }
+      ],
+      "leave_one_out": [
+        {
+          "omitted_task": "tenant-cache",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "retry-budget",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "page-offset",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "money-rounding",
+          "interaction": [
+            [
+              -0.01488095238095238,
+              -0.026785714285714284,
+              0.04464285714285714,
+              -0.002976190476190476
+            ],
+            [
+              0.03273809523809523,
+              -0.026785714285714284,
+              -0.050595238095238096,
+              0.04464285714285714
+            ],
+            [
+              -0.026785714285714284,
+              0.008928571428571428,
+              0.03273809523809523,
+              -0.01488095238095238
+            ],
+            [
+              0.008928571428571428,
+              0.04464285714285714,
+              -0.026785714285714284,
+              -0.026785714285714284
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-artifact-revision",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-suite-coverage",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-sort-oracle",
+          "interaction": [
+            [
+              -0.017857142857142856,
+              -0.005952380952380952,
+              0.02976190476190476,
+              -0.005952380952380952
+            ],
+            [
+              0.02976190476190476,
+              -0.05357142857142857,
+              -0.017857142857142856,
+              0.041666666666666664
+            ],
+            [
+              -0.02976190476190476,
+              0.02976190476190476,
+              0.017857142857142856,
+              -0.017857142857142856
+            ],
+            [
+              0.017857142857142856,
+              0.02976190476190476,
+              -0.02976190476190476,
+              -0.017857142857142856
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-partition-oracle",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-pagination-envelope",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-argument-validation",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-cancelled-work",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-expired-lock",
+          "interaction": [
+            [
+              -0.002976190476190476,
+              -0.03869047619047619,
+              0.03273809523809523,
+              0.008928571428571428
+            ],
+            [
+              -0.002976190476190476,
+              0.008928571428571428,
+              -0.01488095238095238,
+              0.008928571428571428
+            ],
+            [
+              -0.01488095238095238,
+              -0.002976190476190476,
+              0.020833333333333332,
+              -0.002976190476190476
+            ],
+            [
+              0.020833333333333332,
+              0.03273809523809523,
+              -0.03869047619047619,
+              -0.01488095238095238
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-test-count",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-scope-binding",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.020833333333333332,
+              0.026785714285714284,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              -0.04464285714285714,
+              0.002976190476190476,
+              0.026785714285714284
+            ],
+            [
+              -0.020833333333333332,
+              0.01488095238095238,
+              0.01488095238095238,
+              -0.008928571428571428
+            ],
+            [
+              0.01488095238095238,
+              0.050595238095238096,
+              -0.04464285714285714,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-stable-dedup",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-chunk-reassembly",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-result-error-flag",
+          "interaction": [
+            [
+              -0.01488095238095238,
+              -0.026785714285714284,
+              0.04464285714285714,
+              -0.002976190476190476
+            ],
+            [
+              0.020833333333333332,
+              -0.03869047619047619,
+              -0.01488095238095238,
+              0.03273809523809523
+            ],
+            [
+              -0.01488095238095238,
+              0.020833333333333332,
+              -0.002976190476190476,
+              -0.002976190476190476
+            ],
+            [
+              0.008928571428571428,
+              0.04464285714285714,
+              -0.026785714285714284,
+              -0.026785714285714284
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-resource-template",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.020833333333333332,
+              0.026785714285714284,
+              0.002976190476190476
+            ],
+            [
+              0.026785714285714284,
+              -0.03273809523809523,
+              -0.03273809523809523,
+              0.03869047619047619
+            ],
+            [
+              -0.020833333333333332,
+              0.01488095238095238,
+              0.01488095238095238,
+              -0.008928571428571428
+            ],
+            [
+              0.002976190476190476,
+              0.03869047619047619,
+              -0.008928571428571428,
+              -0.03273809523809523
+            ]
+          ]
+        },
+        {
+          "omitted_task": "debug-bounded-queue",
+          "interaction": [
+            [
+              -0.008928571428571428,
+              -0.020833333333333332,
+              0.026785714285714284,
+              0.002976190476190476
+            ],
+            [
+              0.01488095238095238,
+              -0.04464285714285714,
+              0.002976190476190476,
+              0.026785714285714284
+            ],
+            [
+              -0.020833333333333332,
+              0.01488095238095238,
+              0.01488095238095238,
+              -0.008928571428571428
+            ],
+            [
+              0.01488095238095238,
+              0.050595238095238096,
+              -0.04464285714285714,
+              -0.020833333333333332
+            ]
+          ]
+        },
+        {
+          "omitted_task": "verify-distinct-approvals",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "property-bag-conservation",
+          "interaction": [
+            [
+              -0.011904761904761904,
+              -0.023809523809523808,
+              0.03571428571428571,
+              0.0
+            ],
+            [
+              0.023809523809523808,
+              -0.03571428571428571,
+              -0.023809523809523808,
+              0.03571428571428571
+            ],
+            [
+              -0.023809523809523808,
+              0.011904761904761904,
+              0.023809523809523808,
+              -0.011904761904761904
+            ],
+            [
+              0.011904761904761904,
+              0.047619047619047616,
+              -0.03571428571428571,
+              -0.023809523809523808
+            ]
+          ]
+        },
+        {
+          "omitted_task": "mcp-structured-json-parity",
+          "interaction": [
+            [
+              -0.005952380952380952,
+              -0.005952380952380952,
+              0.017857142857142856,
+              -0.005952380952380952
+            ],
+            [
+              0.02976190476190476,
+              -0.017857142857142856,
+              -0.041666666666666664,
+              0.02976190476190476
+            ],
+            [
+              -0.017857142857142856,
+              -0.017857142857142856,
+              0.05357142857142857,
+              -0.017857142857142856
+            ],
+            [
+              -0.005952380952380952,
+              0.041666666666666664,
+              -0.02976190476190476,
+              -0.005952380952380952
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Public development; post-hoc sensitivity, not independent replication.",
+    "Candidate families author-defined, not independently reviewed; singleton mapping does not prove independence.",
+    "Deletion ranges are sensitivity ranges, NOT confidence intervals.",
+    "Exact McNemar p values are exploratory, unadjusted, with task independence not established.",
+    "Low success, unreviewed applicability, and unmatched structure controls remain.",
+    "No rescoring, answer cleaning, generation, or frozen protocol changes."
+  ]
+}

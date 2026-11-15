@@ -1,0 +1,1 @@
+Repair accepted(actual,expected,atol,rtol). Inputs are finite real numbers; tolerances are nonnegative. Return bool whether abs(actual-expected)<=max(atol,rtol*abs(expected)). Equality passes. This local numerical acceptance contract uses expected as reference, not actual.

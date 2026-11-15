@@ -1,0 +1,1 @@
+Repair combined_mean(batches). Each batch is (count,mean), count a nonnegative integer. Combine using sum(count*mean)/sum(count). Ignore empty batches even if their mean is None. Return None when total count is zero. Preserve the input.

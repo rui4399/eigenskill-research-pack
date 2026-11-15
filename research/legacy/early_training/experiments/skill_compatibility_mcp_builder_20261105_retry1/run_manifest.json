@@ -1,0 +1,839 @@
+{
+  "experiment": "skill_compatibility_weight_adaptation",
+  "base_starting_point": "/mnt/d/Desktop/量化/EigenSkill-Q/models/eigenskill-smollm2-360m-merged-fp16",
+  "old_adapter_unmerged": "/mnt/d/Desktop/量化/EigenSkill-Q/models/eigenskill-smollm2-360m-lora-fp16/checkpoint-600/adapter_model.safetensors",
+  "target_skill": "/mnt/c/Users/18042/Documents/Codex/2026-05-12/codex-skills-planning-with-files-ralph/anthropics-skills-src/skills/mcp-builder/SKILL.md",
+  "wrong_skill": "/mnt/c/Users/18042/Documents/Codex/2026-05-12/codex-skills-planning-with-files-ralph/anthropics-skills-src/skills/brand-guidelines/SKILL.md",
+  "target_skill_sha256": "57231330040e18e033dad8b2fdc0340a6185034c32b42b7d3448f444a6af6cf2",
+  "wrong_skill_sha256": "a0aa0a21ebf9e8511a045cc234bc839adc2b6706db727add14e9855f242e11a7",
+  "compatibility_measurement": {
+    "model": "/mnt/d/Desktop/量化/EigenSkill-Q/models/eigenskill-smollm2-360m-merged-fp16",
+    "pretrained_model_required": true,
+    "skill_file": "/mnt/c/Users/18042/Documents/Codex/2026-05-12/codex-skills-planning-with-files-ralph/anthropics-skills-src/skills/mcp-builder/SKILL.md",
+    "device": "cuda",
+    "layer": 16,
+    "conditions": {
+      "skill": {
+        "count": 4,
+        "mean_margin": -3.885986328125
+      },
+      "no_skill": {
+        "count": 4,
+        "mean_margin": 5.190673828125
+      },
+      "control": {
+        "count": 4,
+        "mean_margin": 3.10693359375
+      }
+    },
+    "skill_split_half_cosine": 0.9999997615814209,
+    "equal_norm_intervention": {
+      "targeted_delta_margin": 0.102294921875,
+      "random_delta_margin": -0.115966796875,
+      "norm": 1.0
+    },
+    "claim_boundary": "Results are valid only if this run loads the named pretrained checkpoint; no synthetic fallback exists."
+  },
+  "reconstruction": {
+    "old_adapter_file": "/mnt/d/Desktop/量化/EigenSkill-Q/models/eigenskill-smollm2-360m-lora-fp16/checkpoint-600/adapter_model.safetensors",
+    "old_lora_modules": 224,
+    "old_lora_scale": 2.0,
+    "max_abs_remerge_error": 0.0019040107727050781,
+    "mean_abs_remerge_error": 0.0007052492084247726,
+    "claim_boundary": "Algebraic unmerge of the local merged artifact; the original remote base checkpoint was not available."
+  },
+  "new_adapter": "/mnt/d/Desktop/量化/EigenSkill-Q/experiments/skill_compatibility_mcp_builder_20261105_retry1/adapter",
+  "new_merged_model": "/mnt/d/Desktop/量化/EigenSkill-Q/experiments/skill_compatibility_mcp_builder_20261105_retry1/merged_model",
+  "train_examples": 25,
+  "heldout_examples": 15,
+  "retention_examples": 8,
+  "training": {
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "new_lora_r": 8,
+    "new_lora_alpha": 16
+  },
+  "base_eval": {
+    "target": {
+      "target_skill": {
+        "n": 15,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "no_skill": {
+        "n": 15,
+        "correct": 5,
+        "accuracy": 0.3333333333333333
+      },
+      "wrong_skill": {
+        "n": 15,
+        "correct": 3,
+        "accuracy": 0.2
+      }
+    },
+    "retention": {
+      "n": 8,
+      "correct": 2,
+      "accuracy": 0.25
+    },
+    "target_rows": [
+      {
+        "id": "ev_plan_01",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_01",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_plan_01",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\nLABEL:"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\nLABEL:"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# PL"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "ERROR",
+        "raw": "ERROR\n\nA"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n## Pl"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "parameter\nLABEL: return"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n## PL"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "ERROR",
+        "raw": "error\n\nQUESTION"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "SELECT\n\nOPT"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nQUEST"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "ERROR",
+        "raw": "A: The error"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "A bad input should"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "READ_ONLY"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nQUEST"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nSELECTION"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "READ_ONLY"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "SELECTION"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "open-world\nLABEL"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      }
+    ],
+    "retention_rows": [
+      {
+        "id": "ret_01",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_02",
+        "gold": "B",
+        "prediction": "A",
+        "raw": "The answer is A"
+      },
+      {
+        "id": "ret_03",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_04",
+        "gold": "B",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_05",
+        "gold": "A",
+        "prediction": "A",
+        "raw": "The answer is A"
+      },
+      {
+        "id": "ret_06",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_07",
+        "gold": "B",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_08",
+        "gold": "A",
+        "prediction": "A",
+        "raw": "A:"
+      }
+    ]
+  },
+  "adapted_eval": {
+    "target": {
+      "target_skill": {
+        "n": 15,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "no_skill": {
+        "n": 15,
+        "correct": 4,
+        "accuracy": 0.26666666666666666
+      },
+      "wrong_skill": {
+        "n": 15,
+        "correct": 4,
+        "accuracy": 0.26666666666666666
+      }
+    },
+    "retention": {
+      "n": 8,
+      "correct": 2,
+      "accuracy": 0.25
+    },
+    "target_rows": [
+      {
+        "id": "ev_plan_01",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_01",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_plan_01",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\nLABEL:"
+      },
+      {
+        "id": "ev_plan_02",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nSELECTION"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "target_skill",
+        "gold": "PLAN",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "no_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\nLABEL:"
+      },
+      {
+        "id": "ev_plan_03",
+        "condition": "wrong_skill",
+        "gold": "PLAN",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# PL"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA tool"
+      },
+      {
+        "id": "ev_schema_01",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "parameter\nLABEL: return"
+      },
+      {
+        "id": "ev_schema_02",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n## PL"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "target_skill",
+        "gold": "SCHEMA",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "no_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\nLABEL:"
+      },
+      {
+        "id": "ev_schema_03",
+        "condition": "wrong_skill",
+        "gold": "SCHEMA",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "ERROR",
+        "raw": "error\n\nA: The"
+      },
+      {
+        "id": "ev_error_01",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "ERROR",
+        "raw": "error\n\n# Error"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nQUEST"
+      },
+      {
+        "id": "ev_error_02",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "target_skill",
+        "gold": "ERROR",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "no_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_error_03",
+        "condition": "wrong_skill",
+        "gold": "ERROR",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "READ_ONLY"
+      },
+      {
+        "id": "ev_eval_01",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nQUEST"
+      },
+      {
+        "id": "ev_eval_02",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "target_skill",
+        "gold": "EVAL",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "no_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA good"
+      },
+      {
+        "id": "ev_eval_03",
+        "condition": "wrong_skill",
+        "gold": "EVAL",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nSELECTION"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "READ_ONLY"
+      },
+      {
+        "id": "ev_security_01",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nSELECTION"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "ERROR",
+        "raw": "ERROR\n\nA"
+      },
+      {
+        "id": "ev_security_02",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\n# Plan"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "target_skill",
+        "gold": "SECURITY",
+        "prediction": "",
+        "raw": "set**: Choose 10"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "no_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nA:"
+      },
+      {
+        "id": "ev_security_03",
+        "condition": "wrong_skill",
+        "gold": "SECURITY",
+        "prediction": "PLAN",
+        "raw": "PLAN\n\nOPTIONS"
+      }
+    ],
+    "retention_rows": [
+      {
+        "id": "ret_01",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_02",
+        "gold": "B",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_03",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_04",
+        "gold": "B",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_05",
+        "gold": "A",
+        "prediction": "A",
+        "raw": "The answer is A"
+      },
+      {
+        "id": "ret_06",
+        "gold": "A",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_07",
+        "gold": "B",
+        "prediction": "",
+        "raw": ""
+      },
+      {
+        "id": "ret_08",
+        "gold": "A",
+        "prediction": "A",
+        "raw": "A:"
+      }
+    ]
+  },
+  "claim_boundary": "This is a single 360M full-precision local model run with a small held-out classification suite. It is not evidence of general LLM capability reallocation or a clean remote-base reproduction."
+}

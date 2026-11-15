@@ -1,0 +1,110 @@
+{
+  "checks_passed": 13,
+  "model_generations": 0,
+  "checks": [
+    {
+      "name": "host_paths_network_and_readonly",
+      "exit_code": 0,
+      "stdout": "ISOLATION_PROBE_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "name": "tenant-cache",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert fetch('beta', 'invoice') == 'beta:invoice'\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "name": "tenant-cache",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "name": "tenant-cache",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 18, in <module>\n    assert len(calls) == 3, 'cache reuse is required'\nAssertionError: cache reuse is required\n",
+      "timeout": false
+    },
+    {
+      "name": "retry-budget",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "name": "retry-budget",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "name": "retry-budget",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert len(calls) == budget\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "name": "page-offset",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.page(items, 1, 4) == [0,1,2,3]\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "name": "page-offset",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "name": "page-offset",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.page(items, 2, 4) == [4,5,6,7]\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "name": "money-rounding",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+      "timeout": false
+    },
+    {
+      "name": "money-rounding",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "name": "money-rounding",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.cents(value) == result, (value, solution.cents(value), result)\nAssertionError: ('1.005', 100, 101)\n",
+      "timeout": false
+    }
+  ],
+  "limitations": "Linux kernel shared; runtime /usr visible read-only; no seccomp; not a security certification"
+}

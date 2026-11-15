@@ -1,0 +1,1 @@
+Repair differences(xs) and restore(first,ds). For a nonempty integer list xs, differences returns consecutive signed changes xs[i+1]-xs[i]. restore returns the sequence starting at first and cumulatively adding ds. Require restore(xs[0],differences(xs))==xs. For a singleton the differences are empty. Preserve both input lists.

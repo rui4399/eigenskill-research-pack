@@ -1,0 +1,152 @@
+{
+  "out_json": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16/outputs/rtx3090_env_guard_2026_06_16.json",
+  "out_md": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16/outputs/RTX3090_ENV_GUARD_2026_06_16.md"
+}
+Traceback (most recent call last):
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/utils/hub.py", line 479, in cached_files
+    hf_hub_download(
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1014, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1121, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1653, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find the requested files in the disk cache and outgoing traffic has been disabled. To enable hf.co look-ups and downloads online, set 'local_files_only' to False.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16/train_python/eval_chat_task_benchmark.py", line 552, in <module>
+    main()
+  File "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16/train_python/eval_chat_task_benchmark.py", line 499, in main
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=args.local_files_only, trust_remote_code=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/models/auto/tokenization_auto.py", line 1109, in from_pretrained
+    config = AutoConfig.from_pretrained(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/models/auto/configuration_auto.py", line 1332, in from_pretrained
+    config_dict, unused_kwargs = PretrainedConfig.get_config_dict(pretrained_model_name_or_path, **kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/configuration_utils.py", line 662, in get_config_dict
+    config_dict, kwargs = cls._get_config_dict(pretrained_model_name_or_path, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/configuration_utils.py", line 721, in _get_config_dict
+    resolved_config_file = cached_file(
+                           ^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/utils/hub.py", line 322, in cached_file
+    file = cached_files(path_or_repo_id=path_or_repo_id, filenames=[filename], **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/dell/anaconda3/envs/zr3090/lib/python3.12/site-packages/transformers/utils/hub.py", line 553, in cached_files
+    raise OSError(
+OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+{
+  "command": [
+    "python3",
+    "train_python/eval_chat_task_benchmark.py",
+    "--tasks-jsonl",
+    "data_eval/public_task_benchmark_v1/mmlu_broad5x20_test.jsonl",
+    "--task-format",
+    "mmlu",
+    "--model",
+    "Qwen/Qwen2.5-7B-Instruct",
+    "--loader",
+    "hf",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--max-new-tokens",
+    "16",
+    "--max-seq-len",
+    "512",
+    "--limit",
+    "25",
+    "--chat-template",
+    "--no-think",
+    "--local-files-only",
+    "--out-json",
+    "outputs/rtx3090_fp16_qwen25_7b_mmlu_25_summary_2026_06_16.json",
+    "--out-md",
+    "outputs/RTX3090_FP16_QWEN25_7B_MMLU_25_2026_06_16.md"
+  ],
+  "returncode": 1,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 7200.0,
+  "max_memory_used_mib": 1038,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.042236328125,
+  "max_utilization_gpu_pct": 0,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1038,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.042236328125
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1038,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.042236328125
+  },
+  "start_disk_state": {
+    "path": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "total_bytes": 2000381014016,
+    "used_bytes": 566952390656,
+    "free_bytes": 1433428623360,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 528.0155601501465,
+    "free_gb": 1334.9844360351562
+  },
+  "end_disk_state": {
+    "path": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "total_bytes": 2000381014016,
+    "used_bytes": 566952394752,
+    "free_bytes": 1433428619264,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 528.0155639648438,
+    "free_gb": 1334.984432220459
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 1,
+    "estimated_bytes": 247003,
+    "estimated_mib": 0.23556041717529297,
+    "targets": [
+      {
+        "path": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16/train_python/__pycache__",
+        "bytes": 247003
+      }
+    ],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1038,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.042236328125,
+      "t_seconds": 1781604323.4798055
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1038,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.042236328125,
+      "t_seconds": 1781604325.5717034
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1038,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.042236328125,
+      "t_seconds": 1781604327.6563869
+    }
+  ]
+}

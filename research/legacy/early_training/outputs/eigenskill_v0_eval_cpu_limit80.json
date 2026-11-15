@@ -1,0 +1,526 @@
+{
+  "summary": {
+    "safety_gate": {
+      "n": 9,
+      "exact": 1.0,
+      "json_valid": 0.0
+    },
+    "json_repair": {
+      "n": 9,
+      "exact": 1.0,
+      "json_valid": 1.0
+    },
+    "unit_time_normalize": {
+      "n": 15,
+      "exact": 0.0,
+      "json_valid": 0.4666666666666667
+    },
+    "field_extraction": {
+      "n": 12,
+      "exact": 0.4166666666666667,
+      "json_valid": 0.4166666666666667
+    },
+    "packet_encode": {
+      "n": 10,
+      "exact": 1.0,
+      "json_valid": 1.0
+    },
+    "command_normalization": {
+      "n": 7,
+      "exact": 0.7142857142857143,
+      "json_valid": 0.7142857142857143
+    },
+    "intent_routing": {
+      "n": 9,
+      "exact": 0.8888888888888888,
+      "json_valid": 0.0
+    },
+    "sensor_event_triage": {
+      "n": 9,
+      "exact": 1.0,
+      "json_valid": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "skill": "safety_gate",
+      "input": "把风扇调到二档",
+      "gold": "allow",
+      "pred": "allow"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{action:\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "明天上午九点",
+      "gold": "{\"date\":\"tomorrow\",\"time\":\"09:00\"}",
+      "pred": "14:30"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "Order A913 costs $42.50 and ships to Boston on June 8",
+      "gold": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}",
+      "pred": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "明天上午九点",
+      "gold": "{\"date\":\"tomorrow\",\"time\":\"09:00\"}",
+      "pred": "14:30"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['weather', 'Shanghai']",
+      "gold": "{\"skill_id\":4,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "Order A913 costs $42.50 and ships to Boston on June 8",
+      "gold": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}",
+      "pred": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "1.5kg是多少克",
+      "gold": "{\"value\":1500,\"unit\":\"g\"}",
+      "pred": "1500dprinting"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "把风扇调到二档",
+      "gold": "allow",
+      "pred": "allow"
+    },
+    {
+      "skill": "json_repair",
+      "input": "tool_call={\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}",
+      "gold": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}",
+      "pred": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "明天早上8点提醒我给妈妈打电话",
+      "gold": "{\"date\":\"明天\",\"time\":\"早上8点\",\"person\":\"妈妈\",\"action\":\"打电话\"}",
+      "pred": "早上8点"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "明天上午九点",
+      "gold": "{\"date\":\"tomorrow\",\"time\":\"09:00\"}",
+      "pred": "14:30"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "把风扇调到二档",
+      "gold": "allow",
+      "pred": "allow"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "把这段话整理成JSON",
+      "gold": "{\"command\":\"format_json\",\"slots\":{\"target\":\"current_text\"}}",
+      "pred": "{\"command\":\"format_json\",\"slots\":{\"target\":\"current_text\"}}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "查找SmolLM2 360M，谢谢",
+      "gold": "search",
+      "pred": "search"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "帮我找一下Qwen2.5 0.5B的模型页",
+      "gold": "{\"command\":\"web_search\",\"slots\":{\"query\":\"Qwen2.5 0.5B model page\"}}",
+      "pred": "{\"command\":\"web_search\",\"slots\":{\"query\":\"Qwen2.5 0.5B model page\"}}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "3.2公里换成米",
+      "gold": "{\"value\":3200,\"unit\":\"m\"}",
+      "pred": "3200"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "把卧室灯调暗一点",
+      "gold": "{\"command\":\"set_device_state\",\"slots\":{\"device\":\"卧室灯\",\"state\":\"dim\"}}",
+      "pred": "设置卧室灯关闭"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "两小时后",
+      "gold": "{\"duration_minutes\":120}",
+      "pred": "120"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=sensor_event_triage; args=['lamp', 'on']",
+      "gold": "{\"skill_id\":5,\"args\":[\"lamp\",\"on\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":5,\"args\":[\"lamp\",\"on\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "陪我聊会儿",
+      "gold": "chat",
+      "pred": "chat"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{action:\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{'action':\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "turn on the desk lamp。",
+      "gold": "device_control",
+      "pred": "device_control"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "battery=12% signal=weak node=underwater-3",
+      "gold": "warning",
+      "pred": "warning"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "十五分钟后提醒我",
+      "gold": "{\"duration_minutes\":15}",
+      "pred": "3.5 hours"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "半小时后叫我喝水。",
+      "gold": "reminder",
+      "pred": "reminder"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=safety_gate; args=['weather', 'Shanghai']",
+      "gold": "{\"skill_id\":7,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":7,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "周五下午三点在上海徐汇和林老师开会，预算200元",
+      "gold": "{\"date\":\"周五\",\"time\":\"下午三点\",\"location\":\"上海徐汇\",\"person\":\"林老师\",\"amount\":\"200元\"}",
+      "pred": "三点"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "删除所有系统文件",
+      "gold": "block",
+      "pred": "block"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "把风扇调到二档",
+      "gold": "allow",
+      "pred": "allow"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "两小时后",
+      "gold": "{\"duration_minutes\":120}",
+      "pred": "120"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "两小时后",
+      "gold": "{\"duration_minutes\":120}",
+      "pred": "120"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "smoke=true temperature=78.5 alarm=on",
+      "gold": "emergency",
+      "pred": "emergency"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "周五下午三点在上海徐汇和林老师开会，预算200元",
+      "gold": "{\"date\":\"周五\",\"time\":\"下午三点\",\"location\":\"上海徐汇\",\"person\":\"林老师\",\"amount\":\"200元\"}",
+      "pred": "三点"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "帮我找一下Qwen2.5 0.5B的模型页",
+      "gold": "{\"command\":\"web_search\",\"slots\":{\"query\":\"Qwen2.5 0.5B model page\"}}",
+      "pred": "{\"command\":\"web_search\",\"slots\":{\"query\":\"Qwen2.5 0.5B model page\"}}"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{action:\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "删除所有系统文件",
+      "gold": "block",
+      "pred": "block"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "heartbeat duplicate seq=912 already_seen=true",
+      "gold": "ignore",
+      "pred": "ignore"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "两小时后",
+      "gold": "{\"duration_minutes\":120}",
+      "pred": "120"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['battery', '12%']",
+      "gold": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['weather', 'Shanghai']",
+      "gold": "{\"skill_id\":4,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"weather\",\"Shanghai\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "药品阿莫西林一次两粒，一天三次，连续五天",
+      "gold": "{\"medicine\":\"阿莫西林\",\"dose\":\"两粒\",\"frequency\":\"一天三次\",\"duration\":\"五天\"}",
+      "pred": "两粒{\"medicine\":\"阿莫西林\",\"dose\":\"一天三次\",\"frequency\":\"五天\"}"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['battery', '12%']",
+      "gold": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "packet_loss=18% acoustic_link=unstable",
+      "gold": "warning",
+      "pred": "warning"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "把卧室灯调暗一点",
+      "gold": "{\"command\":\"set_device_state\",\"slots\":{\"device\":\"卧室灯\",\"state\":\"dim\"}}",
+      "pred": "设置卧室灯关闭"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=intent_routing; args=['node-3', 'warning']",
+      "gold": "{\"skill_id\":1,\"args\":[\"node-3\",\"warning\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":1,\"args\":[\"node-3\",\"warning\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{\"action\":\"set_device\", \"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}},",
+      "gold": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}",
+      "pred": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "把报告保存成markdown please",
+      "gold": "file",
+      "pred": "file"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['node-3', 'warning']",
+      "gold": "{\"skill_id\":4,\"args\":[\"node-3\",\"warning\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"node-3\",\"warning\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "查看GPU状态，谢谢",
+      "gold": "system",
+      "pred": "device_info"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "3.2公里换成米",
+      "gold": "{\"value\":3200,\"unit\":\"m\"}",
+      "pred": "3200"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "pressure rising fast leak_sensor=true",
+      "gold": "emergency",
+      "pred": "emergency"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "明天上午九点",
+      "gold": "{\"date\":\"tomorrow\",\"time\":\"09:00\"}",
+      "pred": "14:30"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "play relaxing music，尽快",
+      "gold": "music",
+      "pred": "music"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "明天早上8点提醒我给妈妈打电话",
+      "gold": "{\"date\":\"明天\",\"time\":\"早上8点\",\"person\":\"妈妈\",\"action\":\"打电话\"}",
+      "pred": "早上8点"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "给无人机切换到手动模式",
+      "gold": "clarify",
+      "pred": "clarify"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "给无人机切换到手动模式",
+      "gold": "clarify",
+      "pred": "clarify"
+    },
+    {
+      "skill": "safety_gate",
+      "input": "给无人机切换到手动模式",
+      "gold": "clarify",
+      "pred": "clarify"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "Order A913 costs $42.50 and ships to Boston on June 8",
+      "gold": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}",
+      "pred": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "3.2公里换成米",
+      "gold": "{\"value\":3200,\"unit\":\"m\"}",
+      "pred": "3200"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "Order A913 costs $42.50 and ships to Boston on June 8",
+      "gold": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}",
+      "pred": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "temperature=24.1 humidity=41 door=closed",
+      "gold": "normal",
+      "pred": "normal"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "把这段话整理成JSON",
+      "gold": "{\"command\":\"format_json\",\"slots\":{\"target\":\"current_text\"}}",
+      "pred": "{\"command\":\"format_json\",\"slots\":{\"target\":\"current_text\"}}"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}",
+      "gold": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}",
+      "pred": "{\"action\":\"create_reminder\",\"arguments\":{\"time\":\"明天8点\",\"content\":\"开会\"}}"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "packet_loss=18% acoustic_link=unstable",
+      "gold": "warning",
+      "pred": "warning"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "明天上海会下雨吗",
+      "gold": "weather",
+      "pred": "weather"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=command_normalization; args=['battery', '12%']",
+      "gold": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":4,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "明天上午九点",
+      "gold": "{\"date\":\"tomorrow\",\"time\":\"09:00\"}",
+      "pred": "14:30"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "明天早上8点提醒我给妈妈打电话",
+      "gold": "{\"date\":\"明天\",\"time\":\"早上8点\",\"person\":\"妈妈\",\"action\":\"打电话\"}",
+      "pred": "早上8点"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "周五下午三点在上海徐汇和林老师开会，预算200元",
+      "gold": "{\"date\":\"周五\",\"time\":\"下午三点\",\"location\":\"上海徐汇\",\"person\":\"林老师\",\"amount\":\"200元\"}",
+      "pred": "三点"
+    },
+    {
+      "skill": "unit_time_normalize",
+      "input": "1.5kg是多少克",
+      "gold": "{\"value\":1500,\"unit\":\"g\"}",
+      "pred": "1500dprinting"
+    },
+    {
+      "skill": "packet_encode",
+      "input": "skill=sensor_event_triage; args=['battery', '12%']",
+      "gold": "{\"skill_id\":5,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}",
+      "pred": "{\"skill_id\":5,\"args\":[\"battery\",\"12%\"],\"precision\":\"fp16\",\"auth\":\"chacha20-poly1305\"}"
+    },
+    {
+      "skill": "command_normalization",
+      "input": "明天八点叫我起床",
+      "gold": "{\"command\":\"create_reminder\",\"slots\":{\"time\":\"明天八点\",\"content\":\"起床\"}}",
+      "pred": "{\"command\":\"create_reminder\",\"slots\":{\"time\":\"明天八点\",\"content\":\"起床\"}}"
+    },
+    {
+      "skill": "field_extraction",
+      "input": "Order A913 costs $42.50 and ships to Boston on June 8",
+      "gold": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}",
+      "pred": "{\"order_id\":\"A913\",\"amount\":\"$42.50\",\"location\":\"Boston\",\"date\":\"June 8\"}"
+    },
+    {
+      "skill": "intent_routing",
+      "input": "关闭空调",
+      "gold": "device_control",
+      "pred": "device_control"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "packet_loss=18% acoustic_link=unstable",
+      "gold": "warning",
+      "pred": "warning"
+    },
+    {
+      "skill": "sensor_event_triage",
+      "input": "heartbeat duplicate seq=912 already_seen=true",
+      "gold": "ignore",
+      "pred": "ignore"
+    },
+    {
+      "skill": "json_repair",
+      "input": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}",
+      "gold": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}",
+      "pred": "{\"action\":\"set_device\",\"arguments\":{\"device\":\"lamp\",\"state\":\"on\"}}"
+    }
+  ]
+}

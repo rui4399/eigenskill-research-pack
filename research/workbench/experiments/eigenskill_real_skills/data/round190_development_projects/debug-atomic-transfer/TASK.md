@@ -1,0 +1,1 @@
+Repair transfer(balances,source,target,amount). balances maps account names to nonnegative integer balances; amount is an integer. Return False without mutation for missing accounts, amount<=0, or insufficient source funds. Otherwise transfer amount and return True. A transfer to the same account succeeds if funded but leaves its balance unchanged. Preserve the dict identity.

@@ -1,0 +1,526 @@
+{
+  "runnable_projects": 8,
+  "semantic_clusters": 8,
+  "model_generations": 0,
+  "independently_reviewed": 0,
+  "validation_executions": 24,
+  "runner_sha256": "40e201955bb24b9059872e4eb3493438c587fddaef9af4871fe3b1c51b38cb3f",
+  "inventory": [
+    {
+      "task": "debug-cancelled-work",
+      "domain": "debugging",
+      "cluster": "cancelled-work-lifecycle",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "da05de1d10e8ffc5cfd5131278602a34c203ba5a8c42cc098240fb18629ed295",
+        "solution.py": "e8e2f39432f2ed2e8138209e92a814524455ccf54f01ac0c3f52eb43b2bccbc1",
+        "tests.py": "05f9e07242770297838735e04b29f6040caad98e4ecdc961d87abb8f2b460fa0"
+      }
+    },
+    {
+      "task": "debug-expired-lock",
+      "domain": "debugging",
+      "cluster": "lease-owner-expiration",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "ff2747e2ece0fd55c17ed0afc5b2bab7f7b6604afe5e77ac384aab39f7962588",
+        "solution.py": "b6e54e7b0a70bf8d46b20d9ff6a346a6f2b0b7682c777f7cac6cd97f86f653dc",
+        "tests.py": "819065a70ab451b070290193c05a3078cc78e183b2ad7c82bbaa7de18e03c439"
+      }
+    },
+    {
+      "task": "verify-test-count",
+      "domain": "verification",
+      "cluster": "empty-suite-false-success",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "25a93457b6f547d58131227ef8209d5d2a8675fb5e7a1a20769d782d302ba889",
+        "solution.py": "6181047422cc10fd248ac4c553b158a027b3102f398cc7fa52b7a58e06d21aa3",
+        "tests.py": "964530c271e446f86ac44d694372a2c67c9e0f1800cda858534bc8ade170d966"
+      }
+    },
+    {
+      "task": "verify-scope-binding",
+      "domain": "verification",
+      "cluster": "environment-evidence-scope",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "ef349df8fd87f4d8a4fba47061da07af73ee08a4304b7c85b96c74ad6d83ed92",
+        "solution.py": "aad9d2f115a52dea0a8ebde8604fb51df0078a8ebe9a7f083f91307e2245d9e5",
+        "tests.py": "65df8766f6a0abdf0c6ea949c8a4510f50fb9e644867874f88a08215cf2720aa"
+      }
+    },
+    {
+      "task": "property-stable-dedup",
+      "domain": "property",
+      "cluster": "stable-dedup-oracle",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "7a6a7035ab59959881b4e1450b64cfc63c07c58ef4f87232999be97e3058e1e3",
+        "solution.py": "84b49253920096f5546c5bd28fd6bc55f860767fc210a0d1fd3b828983ece894",
+        "tests.py": "08961d1c689d755e0f096ad0c265d850cb6de492c159df48fbebcc972dc7b3f4"
+      }
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "domain": "property",
+      "cluster": "chunk-boundary-oracle",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "a0bb0b8f2da6b82c9f73c28c2d3e995b6580728f502f630684f598829d8d0b01",
+        "solution.py": "d6f40970659a9713090445e4b2c2be590410616ec98f269e3ac3f12bbcef9bf2",
+        "tests.py": "9c9fc3a0f717c734ebc2f466c0bf6328b5d9d9eaa44421351fc6cd5589a40e71"
+      }
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "domain": "mcp",
+      "cluster": "tool-domain-error-envelope",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "3e4a052a29f6d2eeec0b9a8cddfae96edb15400b08705963dbf3dd2eb5e43788",
+        "solution.py": "8364d7d1b6859a908cdf7c5eb27172bce8eaea5f743c65f83a8ea2e0ad3ec70c",
+        "tests.py": "02f66a858d251d79273892c6a51c91f1848b4fd20bad538fad209de5fe443c93"
+      }
+    },
+    {
+      "task": "mcp-resource-template",
+      "domain": "mcp",
+      "cluster": "resource-template-declaration",
+      "split": "development",
+      "independent_reviewed": false,
+      "hashes": {
+        "TASK.md": "73df5ca88af5a5bf3ae884d92df1e1dd8c5473b3c90d35b578ca586231800a39",
+        "solution.py": "e5d3a201c997c6b24e034742c0dcc1ee1cd9f56f6160443bfec060af5c8ca2c9",
+        "tests.py": "0b24fc4c11856d3eed3b024f581fca2291ff695261ab5aa6c0da5600225a5a95"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "task": "debug-cancelled-work",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-cancelled-work",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-cancelled-work",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-cancelled-work",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-expired-lock",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-expired-lock",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-expired-lock",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "debug-expired-lock",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-test-count",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-test-count",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-test-count",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-test-count",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-scope-binding",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-scope-binding",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-scope-binding",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "verify-scope-binding",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-stable-dedup",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-stable-dedup",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-stable-dedup",
+      "skill": "property-based-testing",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-stable-dedup",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "skill": "property-based-testing",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "skill": "mcp-builder",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "skill": "mcp-builder",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-resource-template",
+      "skill": "systematic-debugging",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-resource-template",
+      "skill": "verification-before-completion",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-resource-template",
+      "skill": "property-based-testing",
+      "proposed_relation": "Unresolved",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    },
+    {
+      "task": "mcp-resource-template",
+      "skill": "mcp-builder",
+      "proposed_relation": "Relevant",
+      "review_status": "author_proposal_not_independent",
+      "rationale": "Domain-specific functional component only; not a full Skill workflow. Cross-domain overlap requires review; no automatic Irrelevant label."
+    }
+  ],
+  "traces": [
+    {
+      "task": "debug-cancelled-work",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.active_jobs([('a','queued'),('a','cancelled')])==[]\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "debug-cancelled-work",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "debug-cancelled-work",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.active_jobs([('a','queued'),('a','cancelled')])==[]\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.can_acquire(9,'a',10,'a') is True\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "debug-expired-lock",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.can_acquire(9,'a',10,'a') is True\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.sufficient(r) is False,r\nAssertionError: {'exit_code': 0}\n",
+      "timeout": false
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "verify-test-count",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.sufficient(r) is False,r\nAssertionError: {'exit_code': 0}\n",
+      "timeout": false
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.covered('prod',['unit'],[{'environment':'dev','check':'unit','passed':True}]) is False\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "verify-scope-binding",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 6, in <module>\n    assert solution.covered('prod',[],[]) is True\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_dedup([3,1,3,2],[1,2,3]) is False\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "property-stable-dedup",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 6, in <module>\n    assert solution.valid_dedup([3,1,3,2],[3,1,2]) is True\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_chunks([1,2,3],[[1],[2,3]],2) is False\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.valid_chunks([1,2,3],[[1],[2,3]],2) is False\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.result(text,failed)=={'content':[{'type':'text','text':text}],'isError':failed}\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.result(text,failed)=={'content':[{'type':'text','text':text}],'isError':failed}\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "buggy",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.declaration(n,u,d)=={'name':n,'uriTemplate':u,'description':d}\nAssertionError\n",
+      "timeout": false
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "gold",
+      "exit_code": 0,
+      "stdout": "REGRESSION_PASS\n",
+      "stderr": "",
+      "timeout": false
+    },
+    {
+      "task": "mcp-resource-template",
+      "variant": "mutant",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.declaration(n,u,d)=={'name':n,'uriTemplate':u,'description':d}\nAssertionError\n",
+      "timeout": false
+    }
+  ]
+}

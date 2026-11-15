@@ -1,0 +1,1 @@
+Repair certified(reading,limit). reading and limit are integer measurement units. A displayed reading r represents an unknown TRUE value in the half-open interval [r-1,r+1). Return True iff EVERY compatible true value is <=limit. Decide from the full uncertainty interval, not just its midpoint. Negative readings and limits are allowed.

@@ -1,0 +1,1 @@
+Repair approved(revision,quorum,records). quorum is a positive integer; records are (revision,witness,status) tuples. Only target revision records count. Any target status other than "pass" vetoes approval. Otherwise at least quorum distinct witness names must have passed. Repeated passes by one witness count once. Return bool.

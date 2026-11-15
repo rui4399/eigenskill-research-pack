@@ -1,0 +1,1 @@
+Repair verified(expected_revision,expected_digest,receipt). receipt is a dict. Return True only if receipt revision equals expected_revision, status is exactly "passed", digest equals expected_digest, and expected_digest is exactly 64 lowercase ASCII hexadecimal characters. A matching but malformed digest is not valid evidence. Do not mutate receipt.

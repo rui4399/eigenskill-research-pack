@@ -1,0 +1,1 @@
+Repair sufficient(report). report is a dict. Return True only if exit_code is exactly integer 0 (not bool), collected is a positive integer (not bool), and passed equals collected with passed also a strict integer. Missing evidence or inconsistent counts means False. A zero-exit empty test run is not completion evidence.

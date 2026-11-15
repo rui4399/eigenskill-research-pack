@@ -1,0 +1,115 @@
+{
+  "scope": "author contract audit and supplementary domain probe; not independent review or new model inference",
+  "model_generations": 0,
+  "historical_scores_changed": false,
+  "independent_review": false,
+  "preserved_sha256": {
+    "data/round230_development_manifest.json": "b32c9a8f544ef6b1ef95af02cf8302b14e563bdcaf478a1647bb90e929ad1510",
+    "data/round240_development_manifest.json": "07c727a235c021937a38e0fa378f22ea82588a3edffca047df10262067d2e425",
+    "outputs/round240_Qwen3.5-0.8B_paired_protocol.jsonl": "ddf89224a618cca5b47ac18f83c82af305485c62396cf91036f666c9d066b5f5"
+  },
+  "contracts": [
+    {
+      "manifest": "round230_development_manifest.json",
+      "task": "tenant-cache",
+      "requirement": "Repair cross-tenant cache contamination. Preserve cache reuse for repeated requests within a tenant.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round230_development_manifest.json",
+      "task": "retry-budget",
+      "requirement": "Repair retry accounting. max_attempts includes the first call. Return the first successful result; raise the last error when attempts are exhausted.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round230_development_manifest.json",
+      "task": "page-offset",
+      "requirement": "Repair one-based page slicing. page=1 is the first page. Preserve order and return only the requested page, including partial or empty final pages.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round230_development_manifest.json",
+      "task": "money-rounding",
+      "requirement": "Convert decimal price strings to integer cents using decimal ROUND_HALF_UP, including refunds. Avoid binary floating-point rounding.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round240_development_manifest.json",
+      "task": "tenant-cache",
+      "requirement": "Repair cross-tenant cache contamination. Preserve cache reuse for repeated requests within a tenant.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round240_development_manifest.json",
+      "task": "retry-budget",
+      "requirement": "Repair retry accounting. max_attempts includes the first call. Return the first successful result; raise the last error when attempts are exhausted.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round240_development_manifest.json",
+      "task": "page-offset",
+      "requirement": "Repair one-based page slicing. page=1 is the first page. Preserve order and return only the requested page, including partial or empty final pages.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    },
+    {
+      "manifest": "round240_development_manifest.json",
+      "task": "money-rounding",
+      "requirement": "Convert decimal price strings to integer cents using decimal ROUND_HALF_UP, including refunds. Avoid binary floating-point rounding.",
+      "requirement_preserved": true,
+      "buggy_source_preserved": true,
+      "public_assertions_preserved": true
+    }
+  ],
+  "supplementary_trials": [
+    {
+      "label": "reference_tuple",
+      "success": true,
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "label": "known_collision",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert fetch('alpha', 'beta:invoice') == ('alpha', 'beta:invoice')\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "label": "historical_public_pass",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert fetch('alpha', 'beta:invoice') == ('alpha', 'beta:invoice')\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ],
+  "domain_limitation": "Colon-bearing tenant/resource strings were not specified or excluded explicitly. Probe reveals an uncovered domain; it does not retroactively change frozen acceptance scores.",
+  "other_unsettled_domains": {
+    "retry-budget": "zero/negative budgets and non-RuntimeError exceptions",
+    "page-offset": "nonpositive page numbers/sizes and noninteger inputs",
+    "money-rounding": "invalid/nonfinite strings, extreme precision and Decimal context limits"
+  }
+}

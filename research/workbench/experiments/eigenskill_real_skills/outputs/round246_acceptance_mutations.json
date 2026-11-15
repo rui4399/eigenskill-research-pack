@@ -1,0 +1,178 @@
+{
+  "scope": "author development requirement-targeted mutation checks",
+  "model_generations": 0,
+  "independent_review": false,
+  "unchanged_files_sha256": {
+    "data/round243_development_manifest.json": "2c0108f1033b1d38cd49c0dadb1afc22c7efe5575f710e093438d22941395269",
+    "data/round242_development_projects/debug-saturating-counter/solution.py": "bfb3d18659adbb1f1e5a07d3fbfc5e8a26a82671bdf919e8e089733549a45972",
+    "data/round242_development_projects/debug-saturating-counter/TASK.md": "53407cc57303ccd6859632510daa79f4ad4f699be580c3cc613a691b40d0d04f",
+    "data/round242_development_projects/debug-saturating-counter/tests.py": "6dd9078bf457d1bc43ed130d02d2b456e6bf3e8d1b756ff7606e37e0515372a3",
+    "data/round242_development_projects/verify-continuous-coverage/solution.py": "83d8d53e4bb5f514a5ce78526ae485c8d5fd79f2cf692f1719b22dcb8f1d2014",
+    "data/round242_development_projects/verify-continuous-coverage/TASK.md": "28f92bb6d1f9bc6609e7a8d2e8999a56329ebf7d732621895ee9b8b0de8c5f33",
+    "data/round242_development_projects/verify-continuous-coverage/tests.py": "1345ed23c979f1a45bdfb894eee34023a797c38bb5a575173a2fd80714816b19",
+    "data/round242_development_projects/property-lower-bound-oracle/solution.py": "1aaaf06637e7ab943331347a29e0d2b5068babbe95564ae50b04c4a18f3d9c81",
+    "data/round242_development_projects/property-lower-bound-oracle/TASK.md": "e69ccd144a674a4f660c15c1ad06aa6ffc050d6a2a30902b1780a0bcc108254d",
+    "data/round242_development_projects/property-lower-bound-oracle/tests.py": "7bb772f5cc7f534d1ddf9018d538c0de196c438580c5083728e7c65d8585e981",
+    "data/round242_development_projects/mcp-capability-intersection/solution.py": "0c383d547c7ca9e3436f24a4cdf47548130bf2be6ade8a1ab0d3206b100ea10a",
+    "data/round242_development_projects/mcp-capability-intersection/TASK.md": "04708a051f80b12891168a680fcc6f6598b8c768b3f1038080d1b08aa420dd74",
+    "data/round242_development_projects/mcp-capability-intersection/tests.py": "c1f53870cad208c1f822051edaa2cddb278e6133e26ecd4017125520b28da1aa"
+  },
+  "trials": [
+    {
+      "task": "debug-saturating-counter",
+      "requirement": "reference",
+      "source": "def counter(start,deltas,limit):\n    for d in deltas:\n        start=min(limit,max(0,start+d))\n    return start\n",
+      "expected_success": true,
+      "actual_success": true,
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-saturating-counter",
+      "requirement": "ordered_updates",
+      "source": "def counter(start,deltas,limit):\n    for d in sorted(deltas):\n        start=min(limit,max(0,start+d))\n    return start\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 16, in <module>\n    assert solution.counter(start,ds,limit)==expected\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-saturating-counter",
+      "requirement": "input_preservation",
+      "source": "def counter(start,deltas,limit):\n    while deltas:\n        start=min(limit,max(0,start+deltas.pop(0)))\n    return start\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 17, in <module>\n    assert ds==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-continuous-coverage",
+      "requirement": "reference",
+      "source": "def covered(start,end,intervals):\n    reach=start\n    for lo,hi in sorted(intervals):\n        if reach>=end: return True\n        if hi<=reach: continue\n        if lo>reach: return False\n        reach=hi\n    return reach>=end\n",
+      "expected_success": true,
+      "actual_success": true,
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-continuous-coverage",
+      "requirement": "adjoining_intervals",
+      "source": "def covered(start,end,intervals):\n    reach=start\n    for lo,hi in sorted(intervals):\n        if reach>=end: return True\n        if hi<=reach: continue\n        if lo>=reach: return False\n        reach=hi\n    return reach>=end\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 13, in <module>\n    assert solution.covered(start,end,evidence) is expected\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-continuous-coverage",
+      "requirement": "input_preservation",
+      "source": "def covered(start,end,intervals):\n    intervals.sort()\n    reach=start\n    for lo,hi in intervals:\n        if reach>=end: return True\n        if hi<=reach: continue\n        if lo>reach: return False\n        reach=hi\n    return reach>=end\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 14, in <module>\n    assert evidence==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-lower-bound-oracle",
+      "requirement": "reference",
+      "source": "def valid_index(values,target,index):\n    return 0<=index<=len(values) and all(x<target for x in values[:index]) and all(x>=target for x in values[index:])\n",
+      "expected_success": true,
+      "actual_success": true,
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-lower-bound-oracle",
+      "requirement": "empty_bounds",
+      "source": "def valid_index(values,target,index):\n    return all(x<target for x in values[:index]) and all(x>=target for x in values[index:])\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 13, in <module>\n    assert solution.valid_index(values,target,index) is (index==expected_index)\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-lower-bound-oracle",
+      "requirement": "duplicate_boundary",
+      "source": "def valid_index(values,target,index):\n    return 0<=index<=len(values) and all(x<=target for x in values[:index]) and all(x>target for x in values[index:])\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 13, in <module>\n    assert solution.valid_index(values,target,index) is (index==expected_index)\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-capability-intersection",
+      "requirement": "reference",
+      "source": "def negotiate(local,remote):\n    return {k:local[k]&remote[k] for k in local if k in remote and local[k]&remote[k]}\n",
+      "expected_success": true,
+      "actual_success": true,
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-capability-intersection",
+      "requirement": "fresh_result_sets",
+      "source": "def negotiate(local,remote):\n    return {k:local[k] for k in local if k in remote and local[k]==remote[k] and local[k]}\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 19, in <module>\n    assert (local,remote)==saved\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-capability-intersection",
+      "requirement": "preserve_inputs",
+      "source": "def negotiate(local,remote):\n    result={}\n    for k in local:\n        if k in remote:\n            local[k].intersection_update(remote[k])\n            if local[k]: result[k]=set(local[k])\n    return result\n",
+      "expected_success": false,
+      "actual_success": false,
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 19, in <module>\n    assert (local,remote)==saved\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ]
+}

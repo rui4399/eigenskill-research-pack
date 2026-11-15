@@ -1,0 +1,1 @@
+Repair has_cycle(graph). graph maps string nodes to lists of outgoing neighbor names; neighbors absent as keys have no outgoing edges. Return whether the directed graph contains a cycle, including self loops. Shared descendants are not cycles. Do not mutate graph.

@@ -1,0 +1,467 @@
+{
+  "model_generations": 0,
+  "actual_stdio_sessions": 3,
+  "variant_checks_passed": 3,
+  "sdk_version": "1.30.0",
+  "source_sha256": "6faf10ac478791ed9d213fca79a514384a18880d43f257008cb625d10c578f62",
+  "scope": "One authored development pagination service, three implementation variants. Not model or Skill efficacy.",
+  "trials": [
+    {
+      "variant": "buggy",
+      "passed": false,
+      "errors": [
+        "records_incomplete_or_duplicated"
+      ],
+      "trace": [
+        {
+          "method": "initialize",
+          "response": {
+            "meta": null,
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "experimental": {},
+              "logging": null,
+              "prompts": null,
+              "resources": null,
+              "tools": {
+                "listChanged": false
+              },
+              "completions": null,
+              "tasks": null
+            },
+            "serverInfo": {
+              "name": "eigenskill-pagination-development",
+              "title": null,
+              "version": "1.30.0",
+              "websiteUrl": null,
+              "icons": null
+            },
+            "instructions": null
+          }
+        },
+        {
+          "method": "tools/list",
+          "response": {
+            "meta": null,
+            "nextCursor": null,
+            "tools": [
+              {
+                "name": "list_records",
+                "title": null,
+                "description": "List two records at a time. Pass returned next_cursor until null.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "outputSchema": null,
+                "icons": null,
+                "annotations": null,
+                "meta": null,
+                "execution": null
+              }
+            ]
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": 0
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"alpha\", \"雪\"], \"next_cursor\": null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": -1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: -1 is less than the minimum of 0",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": "0"
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: '0' is not of type 'integer'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "extra": 1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: Additional properties are not allowed ('extra' was unexpected)",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        }
+      ]
+    },
+    {
+      "variant": "gold",
+      "passed": true,
+      "errors": [],
+      "trace": [
+        {
+          "method": "initialize",
+          "response": {
+            "meta": null,
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "experimental": {},
+              "logging": null,
+              "prompts": null,
+              "resources": null,
+              "tools": {
+                "listChanged": false
+              },
+              "completions": null,
+              "tasks": null
+            },
+            "serverInfo": {
+              "name": "eigenskill-pagination-development",
+              "title": null,
+              "version": "1.30.0",
+              "websiteUrl": null,
+              "icons": null
+            },
+            "instructions": null
+          }
+        },
+        {
+          "method": "tools/list",
+          "response": {
+            "meta": null,
+            "nextCursor": null,
+            "tools": [
+              {
+                "name": "list_records",
+                "title": null,
+                "description": "List two records at a time. Pass returned next_cursor until null.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "outputSchema": null,
+                "icons": null,
+                "annotations": null,
+                "meta": null,
+                "execution": null
+              }
+            ]
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": 0
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"alpha\", \"雪\"], \"next_cursor\": 2}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": 2
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"gamma\", \"delta\"], \"next_cursor\": 4}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": 4
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"omega\"], \"next_cursor\": null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": -1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: -1 is less than the minimum of 0",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": "0"
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: '0' is not of type 'integer'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "extra": 1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: Additional properties are not allowed ('extra' was unexpected)",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        }
+      ]
+    },
+    {
+      "variant": "mutant",
+      "passed": false,
+      "errors": [
+        "cursor_cycle",
+        "records_incomplete_or_duplicated"
+      ],
+      "trace": [
+        {
+          "method": "initialize",
+          "response": {
+            "meta": null,
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "experimental": {},
+              "logging": null,
+              "prompts": null,
+              "resources": null,
+              "tools": {
+                "listChanged": false
+              },
+              "completions": null,
+              "tasks": null
+            },
+            "serverInfo": {
+              "name": "eigenskill-pagination-development",
+              "title": null,
+              "version": "1.30.0",
+              "websiteUrl": null,
+              "icons": null
+            },
+            "instructions": null
+          }
+        },
+        {
+          "method": "tools/list",
+          "response": {
+            "meta": null,
+            "nextCursor": null,
+            "tools": [
+              {
+                "name": "list_records",
+                "title": null,
+                "description": "List two records at a time. Pass returned next_cursor until null.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "outputSchema": null,
+                "icons": null,
+                "annotations": null,
+                "meta": null,
+                "execution": null
+              }
+            ]
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": 0
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"alpha\", \"雪\"], \"next_cursor\": 0}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": -1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: -1 is less than the minimum of 0",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "cursor": "0"
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: '0' is not of type 'integer'",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        },
+        {
+          "method": "tools/call",
+          "arguments": {
+            "extra": 1
+          },
+          "response": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: Additional properties are not allowed ('extra' was unexpected)",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        }
+      ]
+    }
+  ]
+}

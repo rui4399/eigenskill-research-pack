@@ -1,0 +1,1 @@
+Repair valid_chunks(original,chunks,size). original is an integer list, chunks a list of integer lists, size a positive integer. Valid chunks are exactly consecutive nonempty slices of size, except a possibly shorter last slice, and concatenate to original in order. Empty original requires empty chunks. Return bool without mutation.

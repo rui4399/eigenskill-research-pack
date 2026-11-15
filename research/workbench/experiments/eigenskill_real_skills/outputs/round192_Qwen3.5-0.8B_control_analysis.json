@@ -1,0 +1,3061 @@
+{
+  "model": "Qwen3.5-0.8B",
+  "records": 220,
+  "semantic_tasks": 22,
+  "source_sha256": "bdd8f591b3b852becaf267ecdc3742a814aa82a382b52756bd6079e73c215500",
+  "summary": {
+    "none": {
+      "n": 22,
+      "success": 2,
+      "executed": 21,
+      "rejected": 1,
+      "functional_failure": 19,
+      "budget_reached": 0,
+      "output_tokens": 1439,
+      "prompt_tokens": 6309,
+      "errors": {
+        "name not allowed": 1
+      }
+    },
+    "format-control": {
+      "n": 22,
+      "success": 4,
+      "executed": 19,
+      "rejected": 3,
+      "functional_failure": 15,
+      "budget_reached": 3,
+      "output_tokens": 3794,
+      "prompt_tokens": 6771,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 3
+      }
+    },
+    "systematic-debugging": {
+      "n": 22,
+      "success": 2,
+      "executed": 15,
+      "rejected": 7,
+      "functional_failure": 13,
+      "budget_reached": 4,
+      "output_tokens": 5061,
+      "prompt_tokens": 57723,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 4,
+        "invalid syntax (<unknown>, line 4)": 2,
+        "import not allowed": 1
+      }
+    },
+    "verification-before-completion": {
+      "n": 22,
+      "success": 3,
+      "executed": 19,
+      "rejected": 3,
+      "functional_failure": 16,
+      "budget_reached": 2,
+      "output_tokens": 3314,
+      "prompt_tokens": 26065,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 2,
+        "import not allowed": 1
+      }
+    },
+    "property-based-testing": {
+      "n": 22,
+      "success": 1,
+      "executed": 16,
+      "rejected": 6,
+      "functional_failure": 15,
+      "budget_reached": 2,
+      "output_tokens": 3501,
+      "prompt_tokens": 38077,
+      "errors": {
+        "invalid syntax. Maybe you meant '==' or ':=' instead of '='? (<unknown>, line 5)": 1,
+        "invalid syntax (<unknown>, line 8)": 1,
+        "invalid syntax (<unknown>, line 1)": 2,
+        "invalid syntax (<unknown>, line 5)": 1,
+        "import not allowed": 1
+      }
+    },
+    "mcp-builder": {
+      "n": 22,
+      "success": 2,
+      "executed": 16,
+      "rejected": 6,
+      "functional_failure": 14,
+      "budget_reached": 3,
+      "output_tokens": 4011,
+      "prompt_tokens": 50199,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 3,
+        "invalid syntax (<unknown>, line 8)": 1,
+        "import not allowed": 1,
+        "invalid syntax (<unknown>, line 4)": 1
+      }
+    },
+    "structure-control:systematic-debugging": {
+      "n": 22,
+      "success": 2,
+      "executed": 21,
+      "rejected": 1,
+      "functional_failure": 19,
+      "budget_reached": 1,
+      "output_tokens": 2234,
+      "prompt_tokens": 37197,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 1
+      }
+    },
+    "structure-control:verification-before-completion": {
+      "n": 22,
+      "success": 2,
+      "executed": 19,
+      "rejected": 3,
+      "functional_failure": 17,
+      "budget_reached": 1,
+      "output_tokens": 2559,
+      "prompt_tokens": 19465,
+      "errors": {
+        "invalid syntax (<unknown>, line 1)": 1,
+        "invalid syntax (<unknown>, line 4)": 1,
+        "import not allowed": 1
+      }
+    },
+    "structure-control:property-based-testing": {
+      "n": 22,
+      "success": 2,
+      "executed": 21,
+      "rejected": 1,
+      "functional_failure": 19,
+      "budget_reached": 0,
+      "output_tokens": 1944,
+      "prompt_tokens": 19003,
+      "errors": {
+        "import not allowed": 1
+      }
+    },
+    "structure-control:mcp-builder": {
+      "n": 22,
+      "success": 2,
+      "executed": 22,
+      "rejected": 0,
+      "functional_failure": 20,
+      "budget_reached": 0,
+      "output_tokens": 1520,
+      "prompt_tokens": 30993,
+      "errors": {}
+    }
+  },
+  "comparisons": {
+    "format-control minus none": {
+      "n": 22,
+      "effect": 0.09090909090909091,
+      "improved": 2,
+      "regressed": 0,
+      "unchanged": 20,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.22727272727272727
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "format-control",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": true,
+          "right_success": false
+        }
+      ]
+    },
+    "systematic-debugging minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "verification-before-completion minus none": {
+      "n": 22,
+      "effect": 0.045454545454545456,
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "verification-before-completion",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "property-based-testing minus none": {
+      "n": 22,
+      "effect": -0.045454545454545456,
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        -0.13636363636363635,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "property-based-testing",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "mcp-builder minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "mcp-builder",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "structure-control:systematic-debugging minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "structure-control:systematic-debugging",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "structure-control:verification-before-completion minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "structure-control:verification-before-completion",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "structure-control:property-based-testing minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "structure-control:property-based-testing",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "structure-control:mcp-builder minus none": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "structure-control:mcp-builder",
+      "right": "none",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "systematic-debugging minus format-control": {
+      "n": 22,
+      "effect": -0.09090909090909091,
+      "improved": 0,
+      "regressed": 2,
+      "unchanged": 20,
+      "task_bootstrap_ci95": [
+        -0.22727272727272727,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "format-control",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": true
+        }
+      ]
+    },
+    "verification-before-completion minus format-control": {
+      "n": 22,
+      "effect": -0.045454545454545456,
+      "improved": 1,
+      "regressed": 2,
+      "unchanged": 19,
+      "task_bootstrap_ci95": [
+        -0.18181818181818182,
+        0.09090909090909091
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "verification-before-completion",
+      "right": "format-control",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": true
+        }
+      ]
+    },
+    "property-based-testing minus format-control": {
+      "n": 22,
+      "effect": -0.13636363636363635,
+      "improved": 0,
+      "regressed": 3,
+      "unchanged": 19,
+      "task_bootstrap_ci95": [
+        -0.2727272727272727,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "property-based-testing",
+      "right": "format-control",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": true
+        }
+      ]
+    },
+    "mcp-builder minus format-control": {
+      "n": 22,
+      "effect": -0.09090909090909091,
+      "improved": 0,
+      "regressed": 2,
+      "unchanged": 20,
+      "task_bootstrap_ci95": [
+        -0.22727272727272727,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "mcp-builder",
+      "right": "format-control",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": true
+        }
+      ]
+    },
+    "systematic-debugging minus structure-control:systematic-debugging": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "structure-control:systematic-debugging",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "verification-before-completion minus structure-control:verification-before-completion": {
+      "n": 22,
+      "effect": 0.045454545454545456,
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "verification-before-completion",
+      "right": "structure-control:verification-before-completion",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "property-based-testing minus structure-control:property-based-testing": {
+      "n": 22,
+      "effect": -0.045454545454545456,
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        -0.13636363636363635,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "property-based-testing",
+      "right": "structure-control:property-based-testing",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "mcp-builder minus structure-control:mcp-builder": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "mcp-builder",
+      "right": "structure-control:mcp-builder",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "systematic-debugging minus verification-before-completion": {
+      "n": 22,
+      "effect": -0.045454545454545456,
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        -0.13636363636363635,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "verification-before-completion",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "systematic-debugging minus property-based-testing": {
+      "n": 22,
+      "effect": 0.045454545454545456,
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "property-based-testing",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "systematic-debugging minus mcp-builder": {
+      "n": 22,
+      "effect": 0.0,
+      "improved": 0,
+      "regressed": 0,
+      "unchanged": 22,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "systematic-debugging",
+      "right": "mcp-builder",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "verification-before-completion minus property-based-testing": {
+      "n": 22,
+      "effect": 0.09090909090909091,
+      "improved": 2,
+      "regressed": 0,
+      "unchanged": 20,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.22727272727272727
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "verification-before-completion",
+      "right": "property-based-testing",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "verification-before-completion minus mcp-builder": {
+      "n": 22,
+      "effect": 0.045454545454545456,
+      "improved": 1,
+      "regressed": 0,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        0.0,
+        0.13636363636363635
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "verification-before-completion",
+      "right": "mcp-builder",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": true,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    },
+    "property-based-testing minus mcp-builder": {
+      "n": 22,
+      "effect": -0.045454545454545456,
+      "improved": 0,
+      "regressed": 1,
+      "unchanged": 21,
+      "task_bootstrap_ci95": [
+        -0.13636363636363635,
+        0.0
+      ],
+      "caveat": "descriptive public-development interval; degenerate intervals do not prove zero population effect",
+      "left": "property-based-testing",
+      "right": "mcp-builder",
+      "per_task": [
+        {
+          "task": "tenant-cache",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "retry-budget",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "page-offset",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "money-rounding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-artifact-revision",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-suite-coverage",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-sort-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-partition-oracle",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-pagination-envelope",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-argument-validation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-cancelled-work",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "debug-expired-lock",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-test-count",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "verify-scope-binding",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-stable-dedup",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-chunk-reassembly",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-result-error-flag",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-resource-template",
+          "left_success": false,
+          "right_success": true
+        },
+        {
+          "task": "debug-bounded-queue",
+          "left_success": true,
+          "right_success": true
+        },
+        {
+          "task": "verify-distinct-approvals",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "property-bag-conservation",
+          "left_success": false,
+          "right_success": false
+        },
+        {
+          "task": "mcp-structured-json-parity",
+          "left_success": false,
+          "right_success": false
+        }
+      ]
+    }
+  },
+  "bootstrap": {
+    "seed": 192,
+    "resamples": 10000,
+    "unit": "authored semantic task",
+    "confidence": 0.95
+  },
+  "limitations": [
+    "exploratory multiple comparisons, not confirmatory significance tests",
+    "public development only; independent task relation review pending",
+    "structure controls not length matched; generic instruction semantics remain",
+    "no causal family attribution or Skill selectivity established",
+    "strict scores preserved; output-container sensitivity must be reported separately"
+  ]
+}

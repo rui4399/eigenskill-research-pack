@@ -1,0 +1,1 @@
+fn(a,b) accepts nonempty half-open integer intervals as two-element tuples (start,end), start<end. Return True exactly when they share a point. Touching endpoints do not overlap. Negative endpoints are valid. Write tests of fn.

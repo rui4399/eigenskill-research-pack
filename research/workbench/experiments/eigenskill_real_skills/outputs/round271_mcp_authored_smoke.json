@@ -1,0 +1,243 @@
+{
+  "model_generations": 0,
+  "authored_fixture": true,
+  "real_stdio": true,
+  "trials": [
+    {
+      "variant": "gold",
+      "hidden_pass": true,
+      "invalid_rejected": true,
+      "items": [
+        "alpha",
+        "雪",
+        "gamma",
+        "delta",
+        "omega"
+      ],
+      "trace": [
+        {
+          "method": "initialize",
+          "result": {
+            "meta": null,
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "experimental": {},
+              "logging": null,
+              "prompts": null,
+              "resources": null,
+              "tools": {
+                "listChanged": false
+              },
+              "completions": null,
+              "tasks": null
+            },
+            "serverInfo": {
+              "name": "eigenskill-pagination-development",
+              "title": null,
+              "version": "1.30.0",
+              "websiteUrl": null,
+              "icons": null
+            },
+            "instructions": null
+          }
+        },
+        {
+          "method": "tools/list",
+          "result": {
+            "meta": null,
+            "nextCursor": null,
+            "tools": [
+              {
+                "name": "list_records",
+                "title": null,
+                "description": "List two records at a time. Pass returned next_cursor until null.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "outputSchema": null,
+                "icons": null,
+                "annotations": null,
+                "meta": null,
+                "execution": null
+              }
+            ]
+          }
+        },
+        {
+          "method": "tools/call",
+          "cursor": 0,
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"alpha\", \"雪\"], \"next_cursor\": 2}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "cursor": 2,
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"gamma\", \"delta\"], \"next_cursor\": 4}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call",
+          "cursor": 4,
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"omega\"], \"next_cursor\": null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call_invalid",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: -1 is less than the minimum of 0",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        }
+      ]
+    },
+    {
+      "variant": "buggy",
+      "hidden_pass": false,
+      "invalid_rejected": true,
+      "items": [
+        "alpha",
+        "雪"
+      ],
+      "trace": [
+        {
+          "method": "initialize",
+          "result": {
+            "meta": null,
+            "protocolVersion": "2025-11-25",
+            "capabilities": {
+              "experimental": {},
+              "logging": null,
+              "prompts": null,
+              "resources": null,
+              "tools": {
+                "listChanged": false
+              },
+              "completions": null,
+              "tasks": null
+            },
+            "serverInfo": {
+              "name": "eigenskill-pagination-development",
+              "title": null,
+              "version": "1.30.0",
+              "websiteUrl": null,
+              "icons": null
+            },
+            "instructions": null
+          }
+        },
+        {
+          "method": "tools/list",
+          "result": {
+            "meta": null,
+            "nextCursor": null,
+            "tools": [
+              {
+                "name": "list_records",
+                "title": null,
+                "description": "List two records at a time. Pass returned next_cursor until null.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "cursor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "outputSchema": null,
+                "icons": null,
+                "annotations": null,
+                "meta": null,
+                "execution": null
+              }
+            ]
+          }
+        },
+        {
+          "method": "tools/call",
+          "cursor": 0,
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"items\": [\"alpha\", \"雪\"], \"next_cursor\": null}",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": false
+          }
+        },
+        {
+          "method": "tools/call_invalid",
+          "result": {
+            "meta": null,
+            "content": [
+              {
+                "type": "text",
+                "text": "Input validation error: -1 is less than the minimum of 0",
+                "annotations": null,
+                "meta": null
+              }
+            ],
+            "structuredContent": null,
+            "isError": true
+          }
+        }
+      ]
+    }
+  ],
+  "limitation": "SDK server is authored and runs outside the R271 model-code sandbox; not a model-generated MCP task."
+}

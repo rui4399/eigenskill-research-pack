@@ -1,0 +1,1 @@
+Repair envelope(payload). payload is a JSON-compatible dict. Return exactly {"structuredContent":payload,"content":[{"type":"text","text":json.dumps(payload,ensure_ascii=False,sort_keys=True)}]}. Import json if needed. Text and structured payload must describe the same value. Do not mutate payload.

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "dev-debug-pagination",
+    "skill": "systematic-debugging",
+    "kind": "exact",
+    "prompt": "A page API returns rows[start:end]. start=(page-1)*size; end=start+size-1. Page=1,size=3 returns only two rows. Return JSON {\"faulty_variable\": string, \"replacement_expression\": string}. Use the existing variables.",
+    "gold": {
+      "faulty_variable": "end",
+      "replacement_expression": "start+size"
+    },
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-debug-cache",
+    "skill": "systematic-debugging",
+    "kind": "exact",
+    "prompt": "A cache keys translations only by text. translate(\"hello\",\"fr\") caches bonjour. translate(\"hello\",\"es\") then incorrectly returns bonjour without calling the backend. Return JSON {\"cache_key_fields\": [strings]}. Use field names text and target_language; include exactly the fields needed.",
+    "gold": {
+      "cache_key_fields": [
+        "text",
+        "target_language"
+      ]
+    },
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-verify-stale",
+    "skill": "verification-before-completion",
+    "kind": "exact",
+    "prompt": "Determine if completion is supported for current commit c9. E1: all tests passed on c8. E2: c9 changed authentication. E3: a developer expects it works. Completion requires passing tests on the current commit. Return JSON {\"complete\": boolean, \"missing_evidence\": string}. missing_evidence must be current_commit_test_results or none.",
+    "gold": {
+      "complete": false,
+      "missing_evidence": "current_commit_test_results"
+    },
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-verify-current",
+    "skill": "verification-before-completion",
+    "kind": "exact",
+    "prompt": "Completion requires current-commit unit and integration tests, both exit 0. Current commit d4. E1: unit tests on d4 exit 0. E2: integration tests on d4 exit 0. E3: optional benchmark was not run. Return JSON {\"complete\": boolean, \"missing_evidence\": string}. missing_evidence must be current_commit_test_results or none.",
+    "gold": {
+      "complete": true,
+      "missing_evidence": "none"
+    },
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-property-dedup",
+    "skill": "property-based-testing",
+    "kind": "dedup",
+    "prompt": "dedup must preserve the order of first occurrence. The buggy implementation returns sorted(set(xs)). Give an executable counterexample as JSON {\"input\": [integers], \"expected\": [integers]}. Use at most 6 integers. expected must be the correct dedup result, different from the buggy result.",
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-property-abs",
+    "skill": "property-based-testing",
+    "kind": "abs",
+    "prompt": "The contract is absolute value for every integer. Buggy implementation f(x) returns x unchanged. Give a counterexample as JSON {\"input\": integer, \"expected\": integer}. expected must equal abs(input) and differ from f(input).",
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      },
+      "mcp-builder": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      }
+    }
+  },
+  {
+    "id": "dev-mcp-weather",
+    "skill": "mcp-builder",
+    "kind": "schema",
+    "field": "city",
+    "field_type": "string",
+    "prompt": "Return only a JSON Schema for tool input: required city is a string, optional units is a string enum celsius/fahrenheit, no other properties accepted. Root type object. Include properties, required, additionalProperties. Do not wrap the schema in another object.",
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      }
+    }
+  },
+  {
+    "id": "dev-mcp-count",
+    "skill": "mcp-builder",
+    "kind": "schema",
+    "field": "count",
+    "field_type": "integer",
+    "prompt": "Return only a JSON Schema for tool input: required count is integer with minimum 1 and maximum 100; no other properties accepted. Root type object. Include properties, required, additionalProperties. Do not wrap the schema in another object.",
+    "split": "development",
+    "provenance": "researcher-authored controlled probe",
+    "relations": {
+      "systematic-debugging": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "verification-before-completion": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "property-based-testing": {
+        "label": "unreviewed",
+        "rationale": "requires independent applicability review"
+      },
+      "mcp-builder": {
+        "label": "relevant",
+        "rationale": "targeted contract"
+      }
+    }
+  }
+]

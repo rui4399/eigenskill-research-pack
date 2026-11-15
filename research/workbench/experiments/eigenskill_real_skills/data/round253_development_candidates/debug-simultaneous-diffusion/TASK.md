@@ -1,0 +1,1 @@
+Repair diffuse(values). values is a list of integers representing a line, not a ring. Return a NEW list where position i is the sum of its existing immediate neighbors in the ORIGINAL list (i-1 and i+1). Missing neighbors contribute zero. Do not include values[i], update sequentially, or mutate values. Empty input returns [].

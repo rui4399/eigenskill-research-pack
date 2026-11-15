@@ -1,0 +1,4189 @@
+{"skip_complete":"outputs/smollm2_360m_n4_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}
+{"run":{"n":4,"seed":"01","prompt_seed":20262001,"out_json":"outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": -0.000159332257675171, "elapsed_sec": 0.34}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": 0.0028846965116615664, "elapsed_sec": 13.74}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.008424675132468362, "elapsed_sec": 28.19}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0016350148262995745, "elapsed_sec": 42.8}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.0034220480697446654, "elapsed_sec": 56.42}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.19265853989604098, "elapsed_sec": 73.51}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N4_SEED01_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n4_seed01_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.6562297477072838,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 168,
+        "8": 57
+      },
+      "positive_delta_nll_total": 0.6562297477072838,
+      "positive_delta_nll_protected": 0.3139493937832003,
+      "positive_delta_nll_protected_ratio": 0.4784138403967017
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "4",
+    "--prompt-sample-size",
+    "4",
+    "--prompt-seed",
+    "20262001",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n4_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N4_SEED01_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n4_seed01_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2537,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10323079427083333,
+  "max_utilization_gpu_pct": 28,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1378,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.056070963541666664
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1407,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0572509765625
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609285165056,
+    "free_bytes": 1391095848960,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4410285949707,
+    "free_gb": 1295.558967590332
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609285570560,
+    "free_bytes": 1391095443456,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.44140625,
+    "free_gb": 1295.5585899353027
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1378,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.056070963541666664,
+      "t_seconds": 1781622957.5725899
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1378,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.056070963541666664,
+      "t_seconds": 1781622959.6405535
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1378,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.056070963541666664,
+      "t_seconds": 1781622961.7102811
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1378,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.056070963541666664,
+      "t_seconds": 1781622963.777084
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1378,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.056070963541666664,
+      "t_seconds": 1781622965.8211563
+    },
+    {
+      "utilization_gpu_pct": 6,
+      "memory_used_mib": 2475,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1007080078125,
+      "t_seconds": 1781622967.8589163
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622969.9237704
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622971.9772067
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622974.0407305
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2475,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1007080078125,
+      "t_seconds": 1781622976.0763574
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622978.1284747
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622980.1840894
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2457,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0999755859375,
+      "t_seconds": 1781622982.2223227
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622984.2602792
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2457,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0999755859375,
+      "t_seconds": 1781622986.296079
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622988.3407254
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622990.3759265
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622992.4151504
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2457,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0999755859375,
+      "t_seconds": 1781622994.4479618
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622996.4873123
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781622998.6098583
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2475,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1007080078125,
+      "t_seconds": 1781623000.6423588
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2425,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09867350260416667,
+      "t_seconds": 1781623002.6835365
+    },
+    {
+      "utilization_gpu_pct": 12,
+      "memory_used_mib": 2457,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0999755859375,
+      "t_seconds": 1781623004.7182028
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2440,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09928385416666667,
+      "t_seconds": 1781623006.7964044
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2482,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10099283854166667,
+      "t_seconds": 1781623008.833882
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2537,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10323079427083333,
+      "t_seconds": 1781623010.86609
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2463,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1002197265625,
+      "t_seconds": 1781623012.907596
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2504,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10188802083333333,
+      "t_seconds": 1781623014.9410763
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623016.9731698
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623019.0232291
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623021.0585349
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2504,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10188802083333333,
+      "t_seconds": 1781623023.09703
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623025.145443
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623027.1970396
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2504,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10188802083333333,
+      "t_seconds": 1781623029.2293937
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623031.2889168
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623033.3409417
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623035.4285877
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623037.475713
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623039.5319755
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623041.5668116
+    }
+  ]
+}
+{"run":{"n":4,"seed":"02","prompt_seed":20262002,"out_json":"outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.0011986181849525934, "elapsed_sec": 0.29}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.0004498986970813412, "elapsed_sec": 13.83}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.003942647860163628, "elapsed_sec": 29.08}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0010310737859633434, "elapsed_sec": 43.01}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.006067179498218334, "elapsed_sec": 57.0}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.2732829536710466, "elapsed_sec": 74.05}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N4_SEED02_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n4_seed02_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.905678619231487,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 170,
+        "8": 55
+      },
+      "positive_delta_nll_total": 0.905678619231487,
+      "positive_delta_nll_protected": 0.40081766815412223,
+      "positive_delta_nll_protected_ratio": 0.4425605945012104
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "4",
+    "--prompt-sample-size",
+    "4",
+    "--prompt-seed",
+    "20262002",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n4_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N4_SEED02_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n4_seed02_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2494,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10148111979166667,
+  "max_utilization_gpu_pct": 28,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1407,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0572509765625
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1350,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.054931640625
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609285611520,
+    "free_bytes": 1391095402496,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4414443969727,
+    "free_gb": 1295.55855178833
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286008832,
+    "free_bytes": 1391095005184,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4418144226074,
+    "free_gb": 1295.5581817626953
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0572509765625,
+      "t_seconds": 1781623044.0579543
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0572509765625,
+      "t_seconds": 1781623046.119862
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0572509765625,
+      "t_seconds": 1781623048.1559415
+    },
+    {
+      "utilization_gpu_pct": 2,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623050.1932807
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623052.2540092
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623054.3385363
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623056.4280741
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623058.5039966
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623060.5755906
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623062.606194
+    },
+    {
+      "utilization_gpu_pct": 13,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623064.6709328
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623066.7474065
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623068.7811189
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623070.853645
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623072.8891106
+    },
+    {
+      "utilization_gpu_pct": 12,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623074.93314
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623076.9757516
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623079.046368
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2494,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10148111979166667,
+      "t_seconds": 1781623081.0922189
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623083.1903505
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623085.2904499
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623087.3616304
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623089.4262166
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2476,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10074869791666667,
+      "t_seconds": 1781623091.4636393
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2492,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10139973958333333,
+      "t_seconds": 1781623093.5000474
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623095.545406
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2434,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09903971354166667,
+      "t_seconds": 1781623097.5811152
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2403,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0977783203125,
+      "t_seconds": 1781623099.6133716
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2403,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0977783203125,
+      "t_seconds": 1781623101.6544719
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2456,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09993489583333333,
+      "t_seconds": 1781623103.7090673
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623105.7623198
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623107.8479898
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623109.9379804
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623112.0123947
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623114.0393872
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2455,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09989420572916667,
+      "t_seconds": 1781623116.0731766
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623118.1284087
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623120.1937237
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623122.2671344
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2397,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0975341796875,
+      "t_seconds": 1781623124.3145518
+    }
+  ]
+}
+{"run":{"n":4,"seed":"03","prompt_seed":20262003,"out_json":"outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.0025291031117555818, "elapsed_sec": 0.31}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": 0.008803242096329544, "elapsed_sec": 13.75}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.0036291033444628695, "elapsed_sec": 27.68}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.00040097422586482523, "elapsed_sec": 41.69}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 7.919016654778233e-05, "elapsed_sec": 55.57}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.22352493506620164, "elapsed_sec": 75.29}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N4_SEED03_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n4_seed03_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.8028326692022993,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 168,
+        "8": 57
+      },
+      "positive_delta_nll_total": 0.8028326692022993,
+      "positive_delta_nll_protected": 0.36334504788963384,
+      "positive_delta_nll_protected_ratio": 0.45257880231836634
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "4",
+    "--prompt-sample-size",
+    "4",
+    "--prompt-seed",
+    "20262003",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n4_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N4_SEED03_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n4_seed03_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2491,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10135904947916667,
+  "max_utilization_gpu_pct": 35,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1350,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.054931640625
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1407,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0572509765625
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286021120,
+    "free_bytes": 1391094992896,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4418258666992,
+    "free_gb": 1295.5581703186035
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286418432,
+    "free_bytes": 1391094595584,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.442195892334,
+    "free_gb": 1295.5578002929688
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1350,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.054931640625,
+      "t_seconds": 1781623126.81409
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1350,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.054931640625,
+      "t_seconds": 1781623128.8783348
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1350,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.054931640625,
+      "t_seconds": 1781623130.9142818
+    },
+    {
+      "utilization_gpu_pct": 7,
+      "memory_used_mib": 2454,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.099853515625,
+      "t_seconds": 1781623132.9510844
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2415,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0982666015625,
+      "t_seconds": 1781623134.9823823
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2415,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0982666015625,
+      "t_seconds": 1781623137.063794
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2415,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0982666015625,
+      "t_seconds": 1781623139.0936928
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2413,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09818522135416667,
+      "t_seconds": 1781623141.127092
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2413,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09818522135416667,
+      "t_seconds": 1781623143.1841092
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2414,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09822591145833333,
+      "t_seconds": 1781623145.2214377
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2414,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09822591145833333,
+      "t_seconds": 1781623147.2627923
+    },
+    {
+      "utilization_gpu_pct": 35,
+      "memory_used_mib": 2435,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09908040364583333,
+      "t_seconds": 1781623149.3136773
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2435,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09908040364583333,
+      "t_seconds": 1781623151.3595915
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2435,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09908040364583333,
+      "t_seconds": 1781623153.401579
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2491,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10135904947916667,
+      "t_seconds": 1781623155.4449103
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2403,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0977783203125,
+      "t_seconds": 1781623157.5256474
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2462,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10017903645833333,
+      "t_seconds": 1781623159.5665395
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623161.6275733
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623163.6821494
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2458,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10001627604166667,
+      "t_seconds": 1781623165.7208757
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2456,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09993489583333333,
+      "t_seconds": 1781623167.7750297
+    },
+    {
+      "utilization_gpu_pct": 32,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623169.8082209
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2405,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09785970052083333,
+      "t_seconds": 1781623171.8531115
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623173.9241683
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623175.9613686
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623178.0057824
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623180.071282
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623182.1058705
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623184.147307
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623186.2001133
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623188.2424378
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2462,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10017903645833333,
+      "t_seconds": 1781623190.2795727
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623192.324218
+    },
+    {
+      "utilization_gpu_pct": 10,
+      "memory_used_mib": 2415,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0982666015625,
+      "t_seconds": 1781623194.393545
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2415,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0982666015625,
+      "t_seconds": 1781623196.4370325
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623198.5028386
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623200.549543
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2463,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1002197265625,
+      "t_seconds": 1781623202.584914
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623204.659217
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623206.7562113
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623208.795082
+    }
+  ]
+}
+{"run":{"n":4,"seed":"04","prompt_seed":20262004,"out_json":"outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.00048587970039060124, "elapsed_sec": 0.34}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.0026405979605281793, "elapsed_sec": 13.73}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.010474516564056291, "elapsed_sec": 28.07}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0011018932032649253, "elapsed_sec": 43.92}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.007552492518384746, "elapsed_sec": 58.0}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.19367732821392414, "elapsed_sec": 75.26}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N4_SEED04_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n4_seed04_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.6923948229193799,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 170,
+        "8": 55
+      },
+      "positive_delta_nll_total": 0.6923948229193799,
+      "positive_delta_nll_protected": 0.3417992782191974,
+      "positive_delta_nll_protected_ratio": 0.49364794031539916
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "4",
+    "--prompt-sample-size",
+    "4",
+    "--prompt-seed",
+    "20262004",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n4_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N4_SEED04_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n4_seed04_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2490,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.101318359375,
+  "max_utilization_gpu_pct": 37,
+  "start_state": {
+    "utilization_gpu_pct": 3,
+    "memory_used_mib": 1407,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0572509765625
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1371,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0557861328125
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286463488,
+    "free_bytes": 1391094550528,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4422378540039,
+    "free_gb": 1295.5577583312988
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286860800,
+    "free_bytes": 1391094153216,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4426078796387,
+    "free_gb": 1295.557388305664
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 3,
+      "memory_used_mib": 1407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0572509765625,
+      "t_seconds": 1781623211.3592238
+    },
+    {
+      "utilization_gpu_pct": 2,
+      "memory_used_mib": 1359,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0552978515625,
+      "t_seconds": 1781623213.4276478
+    },
+    {
+      "utilization_gpu_pct": 2,
+      "memory_used_mib": 1359,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0552978515625,
+      "t_seconds": 1781623215.5307405
+    },
+    {
+      "utilization_gpu_pct": 6,
+      "memory_used_mib": 1359,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0552978515625,
+      "t_seconds": 1781623217.5947871
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623219.6304102
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2464,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10026041666666667,
+      "t_seconds": 1781623221.6659331
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623223.7019978
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2464,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10026041666666667,
+      "t_seconds": 1781623225.7319326
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623227.7828782
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623229.8148441
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2464,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10026041666666667,
+      "t_seconds": 1781623231.8481183
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623233.8977373
+    },
+    {
+      "utilization_gpu_pct": 32,
+      "memory_used_mib": 2465,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10030110677083333,
+      "t_seconds": 1781623235.9312243
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623237.9876938
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2406,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.097900390625,
+      "t_seconds": 1781623240.0212367
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2437,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09916178385416667,
+      "t_seconds": 1781623242.0659919
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2435,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09908040364583333,
+      "t_seconds": 1781623244.1389802
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2490,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.101318359375,
+      "t_seconds": 1781623246.1737924
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2405,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09785970052083333,
+      "t_seconds": 1781623248.2467122
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2405,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09785970052083333,
+      "t_seconds": 1781623250.280902
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2458,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10001627604166667,
+      "t_seconds": 1781623252.3163776
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2400,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09765625,
+      "t_seconds": 1781623254.35925
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2400,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09765625,
+      "t_seconds": 1781623256.4271677
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2410,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09806315104166667,
+      "t_seconds": 1781623258.4804482
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623260.5204756
+    },
+    {
+      "utilization_gpu_pct": 37,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623262.5583951
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623264.5892255
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623266.6558816
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623268.718795
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2475,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1007080078125,
+      "t_seconds": 1781623270.7518506
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623272.8025448
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623274.8852665
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2417,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09834798177083333,
+      "t_seconds": 1781623276.9144602
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623278.945223
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623280.9831212
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2476,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10074869791666667,
+      "t_seconds": 1781623283.018115
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623285.074514
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623287.1061032
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2476,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10074869791666667,
+      "t_seconds": 1781623289.1425295
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623291.2396936
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623293.3232534
+    }
+  ]
+}
+{"run":{"n":4,"seed":"05","prompt_seed":20262005,"out_json":"outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": -0.0011889914616234343, "elapsed_sec": 0.3}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.005117152062631192, "elapsed_sec": 13.86}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": -0.004517840475757318, "elapsed_sec": 27.85}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0012375644322557555, "elapsed_sec": 41.92}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.002798234519852283, "elapsed_sec": 55.95}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.14205426658428477, "elapsed_sec": 73.21}
+{"checkpoint_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N4_SEED05_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n4_seed05_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.7827711859121327,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 169,
+        "8": 56
+      },
+      "positive_delta_nll_total": 0.7827711859121327,
+      "positive_delta_nll_protected": 0.4565594212922557,
+      "positive_delta_nll_protected_ratio": 0.5832603824836051
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "4",
+    "--prompt-sample-size",
+    "4",
+    "--prompt-seed",
+    "20262005",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n4_seed05_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N4_SEED05_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n4_seed05_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2474,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10066731770833333,
+  "max_utilization_gpu_pct": 29,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1371,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0557861328125
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1371,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0557861328125
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609286873088,
+    "free_bytes": 1391094140928,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4426193237305,
+    "free_gb": 1295.5573768615723
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609287274496,
+    "free_bytes": 1391093739520,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4429931640625,
+    "free_gb": 1295.5570030212402
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623295.8477373
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623297.9111006
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623299.9501417
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1380,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.05615234375,
+      "t_seconds": 1781623301.9920492
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623304.0246007
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623306.1034582
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623308.1901069
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623310.222843
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623312.2747526
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623314.3088067
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623316.361796
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623318.3936696
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623320.438408
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623322.4777267
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2438,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09920247395833333,
+      "t_seconds": 1781623324.5473788
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623326.586728
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623328.6253653
+    },
+    {
+      "utilization_gpu_pct": 11,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623330.6984932
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623332.770972
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623334.8068771
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623336.8457797
+    },
+    {
+      "utilization_gpu_pct": 12,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623338.9496212
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623340.9928133
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623343.0435646
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623345.0876217
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623347.1456778
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623349.1838603
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623351.22264
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623353.2857738
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623355.3249152
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623357.3630807
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623359.4005637
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623361.4342668
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623363.5202436
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623365.56077
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623367.61687
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623369.6737523
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623371.7269242
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623373.8222926
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623375.8603723
+    }
+  ]
+}
+{"run":{"n":8,"seed":"00","prompt_seed":20262400,"out_json":"outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.00029069051213514996, "elapsed_sec": 0.42}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.0010873824581389968, "elapsed_sec": 20.53}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.0007825106873862175, "elapsed_sec": 40.75}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0005700312990479794, "elapsed_sec": 59.66}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.0031469529536534147, "elapsed_sec": 78.82}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.18214374521504295, "elapsed_sec": 101.23}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N8_SEED00_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n8_seed00_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.8498794163899892,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 166,
+        "8": 59
+      },
+      "positive_delta_nll_total": 0.8498794163899892,
+      "positive_delta_nll_protected": 0.4544352995402132,
+      "positive_delta_nll_protected_ratio": 0.5347056191459564
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "8",
+    "--prompt-sample-size",
+    "8",
+    "--prompt-seed",
+    "20262400",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n8_seed00_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N8_SEED00_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n8_seed00_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2474,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10066731770833333,
+  "max_utilization_gpu_pct": 31,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1371,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.0557861328125
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609287352320,
+    "free_bytes": 1391093661696,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4430656433105,
+    "free_gb": 1295.5569305419922
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609287749632,
+    "free_bytes": 1391093264384,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4434356689453,
+    "free_gb": 1295.5565605163574
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623378.4167733
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623380.4795458
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1371,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0557861328125,
+      "t_seconds": 1781623382.5199
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2360,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09602864583333333,
+      "t_seconds": 1781623384.5525684
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623386.5833392
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623388.6179702
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623390.6474562
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2418,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.098388671875,
+      "t_seconds": 1781623392.6826236
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2474,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10066731770833333,
+      "t_seconds": 1781623394.7379303
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2419,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09842936197916667,
+      "t_seconds": 1781623396.7757564
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2410,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09806315104166667,
+      "t_seconds": 1781623398.8161802
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2414,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09822591145833333,
+      "t_seconds": 1781623400.8638794
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2414,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09822591145833333,
+      "t_seconds": 1781623402.9377034
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623404.9774358
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623407.0115056
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623409.0881143
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623411.132928
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623413.1816857
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623415.2613597
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623417.3058136
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623419.3475516
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623421.3804626
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623423.4262202
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623425.4824746
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623427.5410013
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623429.5785625
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623431.6121638
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623433.6533508
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623435.6897905
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623437.7332177
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623439.7946248
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623441.8283336
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623443.8666983
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623445.9032776
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623447.9347236
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623449.976212
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623452.0166068
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623454.0674226
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623456.0996273
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623458.137208
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623460.1739278
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623462.2139783
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623464.2497864
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623466.289855
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623468.3276286
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623470.3629365
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623472.4028087
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623474.43422
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623476.4917724
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623478.5284507
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623480.5612433
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623482.592732
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623484.659474
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623486.7007701
+    }
+  ]
+}
+{"run":{"n":8,"seed":"01","prompt_seed":20262401,"out_json":"outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.00014566554280781574, "elapsed_sec": 0.41}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.0011946573228893698, "elapsed_sec": 19.12}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": -0.0008416177626857646, "elapsed_sec": 38.19}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0018683268638426398, "elapsed_sec": 57.53}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.0044461428048365725, "elapsed_sec": 76.46}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.1805361835899464, "elapsed_sec": 99.15}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N8_SEED01_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n8_seed01_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.7820420061756477,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 171,
+        "8": 54
+      },
+      "positive_delta_nll_total": 0.7820420061756477,
+      "positive_delta_nll_protected": 0.4418864125263089,
+      "positive_delta_nll_protected_ratio": 0.5650417868053249
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "8",
+    "--prompt-sample-size",
+    "8",
+    "--prompt-seed",
+    "20262401",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n8_seed01_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N8_SEED01_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n8_seed01_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2469,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.1004638671875,
+  "max_utilization_gpu_pct": 31,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609287766016,
+    "free_bytes": 1391093248000,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4434509277344,
+    "free_gb": 1295.5565452575684
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609288163328,
+    "free_bytes": 1391092850688,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4438209533691,
+    "free_gb": 1295.5561752319336
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623489.195613
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623491.2636096
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623493.3087542
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2407,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09794108072916667,
+      "t_seconds": 1781623495.3503442
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623497.3856165
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623499.421791
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623501.45334
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623503.491759
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623505.5532331
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623507.5923467
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623509.6384227
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623511.684521
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623513.7203968
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623515.7697735
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623517.8112948
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623519.8494425
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2465,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10030110677083333,
+      "t_seconds": 1781623521.8891156
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623523.9390516
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623525.9970202
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623528.0392203
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623530.0939157
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623532.1294947
+    },
+    {
+      "utilization_gpu_pct": 12,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623534.1641927
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623536.197487
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623538.2337365
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623540.2673144
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623542.314249
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623544.351587
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623546.3914876
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623548.42608
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623550.4700105
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623552.5160828
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623554.5836034
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623556.636735
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623558.6781602
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623560.7267778
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623562.7657137
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623564.8225377
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623566.9027503
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2465,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10030110677083333,
+      "t_seconds": 1781623568.9425285
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2409,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.0980224609375,
+      "t_seconds": 1781623570.9894245
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623573.0210142
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623575.0697148
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623577.1084404
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623579.1464496
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623581.1909423
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623583.2284124
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2469,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.1004638671875,
+      "t_seconds": 1781623585.2654471
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623587.3185296
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623589.3588498
+    },
+    {
+      "utilization_gpu_pct": 12,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623591.3976462
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623593.4600623
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623595.5071902
+    }
+  ]
+}
+{"run":{"n":8,"seed":"02","prompt_seed":20262402,"out_json":"outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.0013193044816972588, "elapsed_sec": 0.41}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": 0.0011568013276899158, "elapsed_sec": 18.79}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.0037513779961835247, "elapsed_sec": 38.07}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0007328295391682005, "elapsed_sec": 58.22}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.0006515151095491944, "elapsed_sec": 77.55}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.20609782230169316, "elapsed_sec": 101.03}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N8_SEED02_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n8_seed02_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.6143412224849443,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 173,
+        "8": 52
+      },
+      "positive_delta_nll_total": 0.6143412224849443,
+      "positive_delta_nll_protected": 0.2933858999974164,
+      "positive_delta_nll_protected_ratio": 0.47756179995654846
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "8",
+    "--prompt-sample-size",
+    "8",
+    "--prompt-seed",
+    "20262402",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n8_seed02_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N8_SEED02_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n8_seed02_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2467,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10038248697916667,
+  "max_utilization_gpu_pct": 31,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "end_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609288179712,
+    "free_bytes": 1391092834304,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4438362121582,
+    "free_gb": 1295.5561599731445
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609288577024,
+    "free_bytes": 1391092436992,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.444206237793,
+    "free_gb": 1295.5557899475098
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623597.9818423
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623600.0434592
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623602.0884235
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2405,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09785970052083333,
+      "t_seconds": 1781623604.125843
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623606.1665256
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623608.2061217
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623610.2370224
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623612.2711117
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623614.3057823
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623616.340494
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623618.3932645
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623620.4252841
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623622.4617274
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623624.4964423
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623626.5353727
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623628.581116
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623630.6259596
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623632.6613946
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623634.7008777
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623636.7780495
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623638.8430977
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623640.9018583
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623642.9423778
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623644.9767153
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623647.020937
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623649.0616114
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623651.113961
+    },
+    {
+      "utilization_gpu_pct": 14,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623653.1469057
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623655.194721
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623657.2416472
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623659.279352
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623661.3127384
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623663.3528318
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623665.3880732
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623667.433018
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623669.4755526
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623671.5191872
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623673.5930128
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623675.6567025
+    },
+    {
+      "utilization_gpu_pct": 31,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623677.6957572
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623679.7390428
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623681.7758114
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623683.815626
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623685.8575218
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623687.8944085
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623689.9410944
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623691.9839072
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623694.0176127
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2467,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10038248697916667,
+      "t_seconds": 1781623696.053337
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623698.097596
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623700.1356764
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623702.1950176
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623704.2557757
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623706.4235764
+    }
+  ]
+}
+{"run":{"n":8,"seed":"03","prompt_seed":20262403,"out_json":"outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": -0.00010363104129940126, "elapsed_sec": 0.43}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": 0.002369995001415326, "elapsed_sec": 18.8}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}
+{"progress": "90/225", "module": "model.layers.12.mlp.up_proj", "delta_nll": 0.007572523559894684, "elapsed_sec": 40.59}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 90, "linear_modules": 225}
+{"progress": "135/225", "module": "model.layers.19.self_attn.k_proj", "delta_nll": 0.0006999397856692902, "elapsed_sec": 59.93}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 135, "linear_modules": 225}
+{"progress": "180/225", "module": "model.layers.25.mlp.gate_proj", "delta_nll": 0.0015913333082417935, "elapsed_sec": 79.34}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 180, "linear_modules": 225}
+{"progress": "225/225", "module": "lm_head", "delta_nll": 0.23509745279465566, "elapsed_sec": 101.83}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": true, "measured_modules": 225, "linear_modules": 225}
+{
+  "out_json": "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+  "out_md": "outputs/SMOLLM2_360M_N8_SEED03_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+  "out_allocation": "outputs/smollm2_360m_n8_seed03_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json",
+  "summaries": [
+    {
+      "name": "uniform_int4",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1447034880.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.8888888888888888,
+      "avg_bits": 4.0,
+      "bit_hist": {
+        "4": 225
+      },
+      "positive_delta_nll_total": 0.7495744948322227,
+      "positive_delta_nll_protected": 0,
+      "positive_delta_nll_protected_ratio": 0.0
+    },
+    {
+      "name": "loss_sensitive_4to8",
+      "groups": 225,
+      "budget_avg_bits": 4.5,
+      "memory": 1627668480.0,
+      "budget": 1627914240.0,
+      "budget_used": 0.9998490338164251,
+      "avg_bits": 4.499320652173913,
+      "bit_hist": {
+        "4": 168,
+        "8": 57
+      },
+      "positive_delta_nll_total": 0.7495744948322227,
+      "positive_delta_nll_protected": 0.3508025590494368,
+      "positive_delta_nll_protected_ratio": 0.46800226190721306
+    }
+  ]
+}
+{
+  "command": [
+    "/home/dell/anaconda3/envs/zr3090/bin/python3",
+    "train_python/measure_module_quant_sensitivity.py",
+    "--model",
+    "/mnt/e/hf_cache/hub/models--HuggingFaceTB--SmolLM2-360M-Instruct/snapshots/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "--prompts",
+    "data_eval/text_prompts/wikitext2_validation_32.txt",
+    "--limit-prompts",
+    "8",
+    "--prompt-sample-size",
+    "8",
+    "--prompt-seed",
+    "20262403",
+    "--max-length",
+    "96",
+    "--device",
+    "cuda",
+    "--dtype",
+    "float16",
+    "--probe-bits",
+    "4",
+    "--group-size",
+    "128",
+    "--max-modules",
+    "0",
+    "--progress-every",
+    "45",
+    "--checkpoint-every",
+    "45",
+    "--lowmem-row-chunk",
+    "16",
+    "--out-json",
+    "outputs/smollm2_360m_n8_seed03_second_pool_module_loss_sensitivity_group128_2026_06_16.json",
+    "--out-md",
+    "outputs/SMOLLM2_360M_N8_SEED03_SECOND_POOL_MODULE_LOSS_SENSITIVITY_GROUP128_2026_06_16.md",
+    "--out-allocation",
+    "outputs/smollm2_360m_n8_seed03_second_pool_loss_sensitive_alloc_4to8_2026_06_16.json"
+  ],
+  "returncode": 0,
+  "killed_by_guard": false,
+  "killed_by_timeout": false,
+  "timeout_seconds": 3600.0,
+  "max_memory_used_mib": 2461,
+  "memory_total_mib": 24576,
+  "max_memory_used_ratio": 0.10013834635416667,
+  "max_utilization_gpu_pct": 32,
+  "start_state": {
+    "utilization_gpu_pct": 0,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "end_state": {
+    "utilization_gpu_pct": 1,
+    "memory_used_mib": 1363,
+    "memory_total_mib": 24576,
+    "memory_used_ratio": 0.055460611979166664
+  },
+  "start_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609288593408,
+    "free_bytes": 1391092420608,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.444221496582,
+    "free_gb": 1295.5557746887207
+  },
+  "end_disk_state": {
+    "path": "/mnt/e",
+    "total_bytes": 2000381014016,
+    "used_bytes": 609288990720,
+    "free_bytes": 1391092023296,
+    "total_gb": 1862.9999961853027,
+    "used_gb": 567.4445915222168,
+    "free_gb": 1295.555404663086
+  },
+  "post_cleanup": {
+    "root": "/mnt/e/eigenskill-rtx3090-experiments-2026-06-16",
+    "dry_run": false,
+    "target_count": 0,
+    "estimated_bytes": 0,
+    "estimated_mib": 0.0,
+    "targets": [],
+    "errors": []
+  },
+  "samples": [
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623708.918148
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623710.9887896
+    },
+    {
+      "utilization_gpu_pct": 0,
+      "memory_used_mib": 1363,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.055460611979166664,
+      "t_seconds": 1781623713.0411477
+    },
+    {
+      "utilization_gpu_pct": 32,
+      "memory_used_mib": 2395,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09745279947916667,
+      "t_seconds": 1781623715.0735037
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623717.129167
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623719.1636012
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623721.199446
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623723.2502832
+    },
+    {
+      "utilization_gpu_pct": 19,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623725.2903302
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623727.3253462
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623729.387532
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623731.4557648
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623733.4946847
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623735.5356536
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623737.5771682
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623739.6227834
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623741.6654227
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623743.7103016
+    },
+    {
+      "utilization_gpu_pct": 13,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623745.752935
+    },
+    {
+      "utilization_gpu_pct": 23,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623747.7953098
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623749.8425145
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623751.8905723
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623753.9260762
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623755.9920259
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623758.035621
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623760.073737
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623762.1254709
+    },
+    {
+      "utilization_gpu_pct": 20,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623764.159296
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623766.1983764
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623768.2510233
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623770.2994251
+    },
+    {
+      "utilization_gpu_pct": 27,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623772.345218
+    },
+    {
+      "utilization_gpu_pct": 18,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623774.4108317
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623776.4504814
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623778.4929812
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623780.6035647
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623782.6562219
+    },
+    {
+      "utilization_gpu_pct": 24,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623784.693276
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623786.7293603
+    },
+    {
+      "utilization_gpu_pct": 26,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623788.7640617
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623790.802706
+    },
+    {
+      "utilization_gpu_pct": 29,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623792.852534
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623794.889314
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623796.9252903
+    },
+    {
+      "utilization_gpu_pct": 16,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623798.9684465
+    },
+    {
+      "utilization_gpu_pct": 15,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623801.0124514
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623803.0476205
+    },
+    {
+      "utilization_gpu_pct": 21,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623805.0852199
+    },
+    {
+      "utilization_gpu_pct": 22,
+      "memory_used_mib": 2461,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.10013834635416667,
+      "t_seconds": 1781623807.1292129
+    },
+    {
+      "utilization_gpu_pct": 30,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623809.1636243
+    },
+    {
+      "utilization_gpu_pct": 17,
+      "memory_used_mib": 2443,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09940592447916667,
+      "t_seconds": 1781623811.1941133
+    },
+    {
+      "utilization_gpu_pct": 28,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623813.2648005
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623815.3484282
+    },
+    {
+      "utilization_gpu_pct": 25,
+      "memory_used_mib": 2411,
+      "memory_total_mib": 24576,
+      "memory_used_ratio": 0.09810384114583333,
+      "t_seconds": 1781623817.3796194
+    }
+  ]
+}
+{"run":{"n":8,"seed":"04","prompt_seed":20262404,"out_json":"outputs/smollm2_360m_n8_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json"}}
+{"progress": "1/225", "module": "model.layers.0.self_attn.q_proj", "delta_nll": 0.0009767727537468573, "elapsed_sec": 0.41}
+{"progress": "45/225", "module": "model.layers.6.self_attn.v_proj", "delta_nll": -0.003418046367037242, "elapsed_sec": 18.58}
+{"checkpoint_json": "outputs/smollm2_360m_n8_seed04_second_pool_module_loss_sensitivity_group128_2026_06_16.json", "complete": false, "measured_modules": 45, "linear_modules": 225}

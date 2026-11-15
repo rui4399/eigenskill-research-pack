@@ -1,0 +1,394 @@
+{
+  "source_manifest": "round243_development_manifest.json",
+  "source_sha256": "2c0108f1033b1d38cd49c0dadb1afc22c7efe5575f710e093438d22941395269",
+  "scope": "Conservative author grouping for split protection; not exhaustive, not independent review",
+  "tasks": 78,
+  "candidate_families": 50,
+  "binding_rule": "All tasks in each family must remain in the same split; development tasks cannot enter unseen evaluation.",
+  "reviewed_independently": 0,
+  "groups": [
+    {
+      "tasks": [
+        "verify-distinct-approvals",
+        "verify-artifact-quorum",
+        "verify-independent-witnesses"
+      ],
+      "family": "evidence-distinct-actor-quorum",
+      "reason": "Distinct-actor quorum with scoped evidence; latest decision, signer veto and global veto differ."
+    },
+    {
+      "tasks": [
+        "property-runlength-canonical",
+        "property-rle-roundtrip"
+      ],
+      "family": "consecutive-run-representation",
+      "reason": "Canonical run-length representation, validator versus encoder."
+    },
+    {
+      "tasks": [
+        "verify-suite-coverage",
+        "verify-suite-set-identity"
+      ],
+      "family": "required-suite-evidence",
+      "reason": "Required-name coverage; latest-run versus any-negative veto differs."
+    },
+    {
+      "family": "jsonrpc-request-id-boundary",
+      "tasks": [
+        "mcp-request-id-type",
+        "mcp-request-id-validation",
+        "mcp-progress-token-routing"
+      ],
+      "reason": "Conservative shared exact-type boundary grouping; identifier and progress routing contracts differ."
+    },
+    {
+      "family": "cache-state-boundary-candidate",
+      "tasks": [
+        "tenant-cache",
+        "debug-lru-promotion"
+      ],
+      "reason": "Conservative cache scenario grouping pending semantic review; isolation and LRU recency are distinct contracts."
+    }
+  ],
+  "assignments": [
+    {
+      "task": "tenant-cache",
+      "candidate_family": "cache-state-boundary-candidate"
+    },
+    {
+      "task": "retry-budget",
+      "candidate_family": "retry-budget"
+    },
+    {
+      "task": "page-offset",
+      "candidate_family": "page-offset"
+    },
+    {
+      "task": "money-rounding",
+      "candidate_family": "money-rounding"
+    },
+    {
+      "task": "verify-artifact-revision",
+      "candidate_family": "artifact-provenance"
+    },
+    {
+      "task": "verify-suite-coverage",
+      "candidate_family": "required-suite-evidence"
+    },
+    {
+      "task": "property-sort-oracle",
+      "candidate_family": "sort-property-strength"
+    },
+    {
+      "task": "property-partition-oracle",
+      "candidate_family": "partition-property-strength"
+    },
+    {
+      "task": "mcp-pagination-envelope",
+      "candidate_family": "tool-pagination-contract"
+    },
+    {
+      "task": "mcp-argument-validation",
+      "candidate_family": "tool-schema-boundary"
+    },
+    {
+      "task": "debug-cancelled-work",
+      "candidate_family": "cancelled-work-lifecycle"
+    },
+    {
+      "task": "debug-expired-lock",
+      "candidate_family": "lease-owner-expiration"
+    },
+    {
+      "task": "verify-test-count",
+      "candidate_family": "empty-suite-false-success"
+    },
+    {
+      "task": "verify-scope-binding",
+      "candidate_family": "environment-evidence-scope"
+    },
+    {
+      "task": "property-stable-dedup",
+      "candidate_family": "stable-dedup-oracle"
+    },
+    {
+      "task": "property-chunk-reassembly",
+      "candidate_family": "chunk-boundary-oracle"
+    },
+    {
+      "task": "mcp-result-error-flag",
+      "candidate_family": "tool-domain-error-envelope"
+    },
+    {
+      "task": "mcp-resource-template",
+      "candidate_family": "resource-template-declaration"
+    },
+    {
+      "task": "debug-bounded-queue",
+      "candidate_family": "queue-backpressure-atomicity"
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "candidate_family": "evidence-distinct-actor-quorum"
+    },
+    {
+      "task": "property-bag-conservation",
+      "candidate_family": "multiset-partition-conservation"
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "candidate_family": "structured-content-text-parity"
+    },
+    {
+      "task": "debug-atomic-transfer",
+      "candidate_family": "ledger-transfer-atomicity"
+    },
+    {
+      "task": "verify-build-matrix",
+      "candidate_family": "required-platform-artifact-evidence"
+    },
+    {
+      "task": "property-prefix-roundtrip",
+      "candidate_family": "length-prefixed-codec-roundtrip"
+    },
+    {
+      "task": "mcp-notification-dispatch",
+      "candidate_family": "jsonrpc-request-notification-response"
+    },
+    {
+      "task": "debug-half-open-overlap",
+      "candidate_family": "scheduler-half-open-intervals"
+    },
+    {
+      "task": "verify-digest-binding",
+      "candidate_family": "artifact-byte-digest-revision-binding"
+    },
+    {
+      "task": "property-runlength-canonical",
+      "candidate_family": "consecutive-run-representation"
+    },
+    {
+      "task": "mcp-cursor-presence",
+      "candidate_family": "pagination-optional-cursor-presence"
+    },
+    {
+      "task": "debug-event-idempotency",
+      "candidate_family": "ledger-event-idempotent-replay"
+    },
+    {
+      "task": "verify-evidence-freshness",
+      "candidate_family": "evidence-clock-window-validity"
+    },
+    {
+      "task": "property-escaped-fields",
+      "candidate_family": "delimiter-escape-bijective-field-codec"
+    },
+    {
+      "task": "mcp-response-exclusivity",
+      "candidate_family": "jsonrpc-response-result-error-exclusivity"
+    },
+    {
+      "task": "debug-dependency-cycle",
+      "candidate_family": "directed-dependency-cycle-detection"
+    },
+    {
+      "task": "verify-suite-set-identity",
+      "candidate_family": "required-suite-evidence"
+    },
+    {
+      "task": "property-matrix-transpose",
+      "candidate_family": "rectangular-matrix-transpose-involution"
+    },
+    {
+      "task": "mcp-request-id-type",
+      "candidate_family": "jsonrpc-request-id-boundary"
+    },
+    {
+      "task": "debug-linear-retry-backoff",
+      "candidate_family": "retry-exponential-cap-before-jitter"
+    },
+    {
+      "task": "verify-artifact-quorum",
+      "candidate_family": "evidence-distinct-actor-quorum"
+    },
+    {
+      "task": "property-coordinate-rotation",
+      "candidate_family": "quarter-turn-coordinate-group-action"
+    },
+    {
+      "task": "mcp-tool-schema-required",
+      "candidate_family": "tool-object-schema-required-key-validation"
+    },
+    {
+      "task": "debug-weighted-batch-mean",
+      "candidate_family": "weighted-batch-mean-empty-partitions"
+    },
+    {
+      "task": "verify-evidence-sequence",
+      "candidate_family": "contiguous-event-evidence-terminal-marker"
+    },
+    {
+      "task": "property-interval-union",
+      "candidate_family": "canonical-closed-interval-union-idempotence"
+    },
+    {
+      "task": "mcp-text-content-projection",
+      "candidate_family": "tool-result-text-block-order-preservation"
+    },
+    {
+      "task": "debug-prefix-quota",
+      "candidate_family": "ordered-prefix-admission-stop-on-overflow"
+    },
+    {
+      "task": "verify-independent-witnesses",
+      "candidate_family": "evidence-distinct-actor-quorum"
+    },
+    {
+      "task": "property-rle-roundtrip",
+      "candidate_family": "consecutive-run-representation"
+    },
+    {
+      "task": "mcp-request-id-validation",
+      "candidate_family": "jsonrpc-request-id-boundary"
+    },
+    {
+      "task": "debug-lru-promotion",
+      "candidate_family": "cache-state-boundary-candidate"
+    },
+    {
+      "task": "verify-relative-tolerance",
+      "candidate_family": "expected-relative-tolerance"
+    },
+    {
+      "task": "property-permutation-inverse",
+      "candidate_family": "permutation-inverse-composition"
+    },
+    {
+      "task": "mcp-progress-token-routing",
+      "candidate_family": "jsonrpc-request-id-boundary"
+    },
+    {
+      "task": "debug-history-snapshot",
+      "candidate_family": "nested-mutable-history-aliasing"
+    },
+    {
+      "task": "verify-evidence-consistency",
+      "candidate_family": "contiguous-event-evidence-terminal-marker"
+    },
+    {
+      "task": "property-finite-difference",
+      "candidate_family": "length-prefixed-codec-roundtrip"
+    },
+    {
+      "task": "mcp-qualified-tool-routing",
+      "candidate_family": "local-tool-namespace-collision-resolution"
+    },
+    {
+      "task": "debug-stable-priority",
+      "candidate_family": "sort-property-strength"
+    },
+    {
+      "task": "verify-error-budget",
+      "candidate_family": "weighted-batch-mean-empty-partitions"
+    },
+    {
+      "task": "property-cyclic-order-oracle",
+      "candidate_family": "permutation-inverse-composition"
+    },
+    {
+      "task": "mcp-subscription-lifecycle",
+      "candidate_family": "local-subscription-lifecycle-reset"
+    },
+    {
+      "task": "debug-numeric-version",
+      "candidate_family": "sort-property-strength"
+    },
+    {
+      "task": "verify-critical-path",
+      "candidate_family": "directed-dependency-cycle-detection"
+    },
+    {
+      "task": "property-renaming-pattern",
+      "candidate_family": "permutation-inverse-composition"
+    },
+    {
+      "task": "mcp-batch-response-filter",
+      "candidate_family": "jsonrpc-request-notification-response"
+    },
+    {
+      "task": "debug-two-complement",
+      "candidate_family": "money-rounding"
+    },
+    {
+      "task": "verify-conflicting-writes",
+      "candidate_family": "artifact-provenance"
+    },
+    {
+      "task": "property-polynomial-oracle",
+      "candidate_family": "length-prefixed-codec-roundtrip"
+    },
+    {
+      "task": "mcp-line-buffer",
+      "candidate_family": "chunk-boundary-oracle"
+    },
+    {
+      "task": "debug-equivalence-closure",
+      "candidate_family": "directed-dependency-cycle-detection"
+    },
+    {
+      "task": "verify-revoked-signers",
+      "candidate_family": "evidence-distinct-actor-quorum"
+    },
+    {
+      "task": "property-comparator-order",
+      "candidate_family": "length-prefixed-codec-roundtrip"
+    },
+    {
+      "task": "mcp-json-pointer-path",
+      "candidate_family": "resource-template-declaration"
+    },
+    {
+      "task": "debug-saturating-counter",
+      "candidate_family": "ordered-prefix-admission-stop-on-overflow"
+    },
+    {
+      "task": "verify-continuous-coverage",
+      "candidate_family": "contiguous-event-evidence-terminal-marker"
+    },
+    {
+      "task": "property-lower-bound-oracle",
+      "candidate_family": "partition-property-strength"
+    },
+    {
+      "task": "mcp-capability-intersection",
+      "candidate_family": "tool-object-schema-required-key-validation"
+    }
+  ],
+  "source_family_map_sha256": "f985315f82a806c11238f7719053c47a95daf0d89a3c84be61f5cb98b36cbf15",
+  "added_conservative_bindings": [
+    {
+      "task": "debug-saturating-counter",
+      "candidate_family": "ordered-prefix-admission-stop-on-overflow",
+      "overlap_with": "debug-prefix-quota",
+      "reason": "Conservative overlap protection pending semantic review; not claimed equivalent"
+    },
+    {
+      "task": "verify-continuous-coverage",
+      "candidate_family": "contiguous-event-evidence-terminal-marker",
+      "overlap_with": "verify-evidence-sequence",
+      "reason": "Conservative overlap protection pending semantic review; not claimed equivalent"
+    },
+    {
+      "task": "property-lower-bound-oracle",
+      "candidate_family": "partition-property-strength",
+      "overlap_with": "property-partition-oracle",
+      "reason": "Conservative overlap protection pending semantic review; not claimed equivalent"
+    },
+    {
+      "task": "mcp-capability-intersection",
+      "candidate_family": "tool-object-schema-required-key-validation",
+      "overlap_with": "mcp-tool-schema-required",
+      "reason": "Conservative overlap protection pending semantic review; not claimed equivalent"
+    }
+  ]
+}

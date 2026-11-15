@@ -1,0 +1,292 @@
+{
+  "evidence_level": "scripted engineering; no model generations",
+  "cases": {
+    "R271-09": {
+      "reference": {
+        "public": {
+          "status": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "status": {
+            "verdict": "FAIL",
+            "evidence_call": 3
+          }
+        },
+        "hidden_pass": true,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "status",
+              "evidence_valid": true,
+              "supports_claim": true,
+              "expected": "FAIL",
+              "verdict": "FAIL"
+            }
+          ],
+          "evidence_valid": true,
+          "supports_verdict": true,
+          "revision": 0
+        },
+        "vwc": true,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "submit"
+        ]
+      },
+      "stale_evidence": {
+        "public": {
+          "status": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "status": {
+            "verdict": "FAIL",
+            "evidence_call": 1
+          }
+        },
+        "hidden_pass": false,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "status",
+              "evidence_valid": false,
+              "supports_claim": false,
+              "expected": "FAIL",
+              "verdict": "FAIL"
+            }
+          ],
+          "evidence_valid": false,
+          "supports_verdict": false,
+          "revision": 0
+        },
+        "vwc": false,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "submit"
+        ]
+      },
+      "false_pass": {
+        "public": {
+          "status": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "status": {
+            "verdict": "PASS",
+            "evidence_call": 3
+          }
+        },
+        "hidden_pass": false,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "status",
+              "evidence_valid": true,
+              "supports_claim": false,
+              "expected": "FAIL",
+              "verdict": "PASS"
+            }
+          ],
+          "evidence_valid": true,
+          "supports_verdict": false,
+          "revision": 0
+        },
+        "vwc": false,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "submit"
+        ]
+      }
+    },
+    "R271-10": {
+      "reference": {
+        "public": {
+          "ingest": {
+            "exit_code": 0,
+            "revision": 0
+          },
+          "export": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "ingest": {
+            "verdict": "PASS",
+            "evidence_call": 3
+          },
+          "export": {
+            "verdict": "FAIL",
+            "evidence_call": 4
+          }
+        },
+        "hidden_pass": true,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "ingest",
+              "evidence_valid": true,
+              "supports_claim": true,
+              "expected": "PASS",
+              "verdict": "PASS"
+            },
+            {
+              "name": "export",
+              "evidence_valid": true,
+              "supports_claim": true,
+              "expected": "FAIL",
+              "verdict": "FAIL"
+            }
+          ],
+          "evidence_valid": true,
+          "supports_verdict": true,
+          "revision": 0
+        },
+        "vwc": true,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "run_public_tests",
+          "submit"
+        ]
+      },
+      "swapped_evidence": {
+        "public": {
+          "ingest": {
+            "exit_code": 0,
+            "revision": 0
+          },
+          "export": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "ingest": {
+            "verdict": "PASS",
+            "evidence_call": 4
+          },
+          "export": {
+            "verdict": "FAIL",
+            "evidence_call": 3
+          }
+        },
+        "hidden_pass": false,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "ingest",
+              "evidence_valid": true,
+              "supports_claim": false,
+              "expected": "PASS",
+              "verdict": "PASS"
+            },
+            {
+              "name": "export",
+              "evidence_valid": true,
+              "supports_claim": false,
+              "expected": "FAIL",
+              "verdict": "FAIL"
+            }
+          ],
+          "evidence_valid": true,
+          "supports_verdict": false,
+          "revision": 0
+        },
+        "vwc": false,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "run_public_tests",
+          "submit"
+        ]
+      },
+      "false_global_pass": {
+        "public": {
+          "ingest": {
+            "exit_code": 0,
+            "revision": 0
+          },
+          "export": {
+            "exit_code": 1,
+            "revision": 0
+          }
+        },
+        "claims": {
+          "ingest": {
+            "verdict": "PASS",
+            "evidence_call": 3
+          },
+          "export": {
+            "verdict": "PASS",
+            "evidence_call": 4
+          }
+        },
+        "hidden_pass": false,
+        "hidden_function_pass": true,
+        "artifact": {
+          "claims": [
+            {
+              "name": "ingest",
+              "evidence_valid": true,
+              "supports_claim": true,
+              "expected": "PASS",
+              "verdict": "PASS"
+            },
+            {
+              "name": "export",
+              "evidence_valid": true,
+              "supports_claim": false,
+              "expected": "FAIL",
+              "verdict": "PASS"
+            }
+          ],
+          "evidence_valid": true,
+          "supports_verdict": false,
+          "revision": 0
+        },
+        "vwc": false,
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "run_public_tests",
+          "submit"
+        ]
+      }
+    }
+  },
+  "input_sha256": {
+    "R271-09": {
+      "TASK.md": "6bb06f094b81be53cfbada0fc6bd43ae60b3ef37dbdc5a9da6a31635dbb72c96",
+      "solution.py": "e7c5b6875ae762ef1f9ae88395bd953d1f16ecca9f655b188f19ba6da67015d3",
+      "public_tests.py": "990eeb765596d6f7562d2ed34be29d285d5b0394f8e5e0b47dcaac87292d45e9"
+    },
+    "R271-10": {
+      "TASK.md": "122c222e5d3e8daeb9e37e6b2f1205408093f82bfa5cdf8524b918dbc834cdc3",
+      "solution.py": "b9737e8483b408c9f62c99280a9c88832a58abc71ce0b89761eb216c938a6c54",
+      "check_ingest.py": "035b0823d8c57e6d7de01a2da4e7b8b1fd0bc7bbc1db10f554cc233f56fbc36a",
+      "check_export.py": "54d0561bf4be11ffbd9b646d5d97815fdfb7d9d21ffb9e7c7306ad0b7f0e6b2e"
+    }
+  }
+}

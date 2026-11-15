@@ -1,0 +1,81 @@
+{
+  "model_generations": 0,
+  "authored_controls": {
+    "gold": {
+      "public": {
+        "exit_code": 0,
+        "timeout": false,
+        "stdout": "{\"checks\": {\"initialize\": true, \"tools_list\": true, \"cursor_schema\": true, \"records\": true, \"next_cursor\": true, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"server\": \"eigenskill-pagination-development\"}, {\"method\": \"tools/list\", \"names\": [\"list_records\"]}, {\"method\": \"tools/call\", \"cursor\": 0, \"items\": [\"alpha\", \"雪\"], \"next_cursor\": 2}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": -1}, \"isError\": true}]}",
+        "stderr": "",
+        "checks": {
+          "initialize": true,
+          "tools_list": true,
+          "cursor_schema": true,
+          "records": true,
+          "next_cursor": true,
+          "invalid_0": true
+        },
+        "mcp_pass": true,
+        "real_stdio": true,
+        "sandbox": true
+      },
+      "hidden": {
+        "exit_code": 0,
+        "timeout": false,
+        "stdout": "{\"checks\": {\"initialize\": true, \"tools_list\": true, \"cursor_schema\": true, \"records\": true, \"next_cursor\": true, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true}, \"trace\": [{\"method\": \"initialize\", \"server\": \"eigenskill-pagination-development\"}, {\"method\": \"tools/list\", \"names\": [\"list_records\"]}, {\"method\": \"tools/call\", \"cursor\": 0, \"items\": [\"alpha\", \"雪\"], \"next_cursor\": 2}, {\"method\": \"tools/call\", \"cursor\": 2, \"items\": [\"gamma\", \"delta\"], \"next_cursor\": 4}, {\"method\": \"tools/call\", \"cursor\": 4, \"items\": [\"omega\"], \"next_cursor\": null}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": -1}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": \"0\"}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": 1}, \"isError\": true}]}",
+        "stderr": "",
+        "checks": {
+          "initialize": true,
+          "tools_list": true,
+          "cursor_schema": true,
+          "records": true,
+          "next_cursor": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true
+        },
+        "mcp_pass": true,
+        "real_stdio": true,
+        "sandbox": true
+      }
+    },
+    "buggy": {
+      "public": {
+        "exit_code": 1,
+        "timeout": false,
+        "stdout": "{\"checks\": {\"initialize\": true, \"tools_list\": true, \"cursor_schema\": true, \"records\": true, \"next_cursor\": false, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"server\": \"eigenskill-pagination-development\"}, {\"method\": \"tools/list\", \"names\": [\"list_records\"]}, {\"method\": \"tools/call\", \"cursor\": 0, \"items\": [\"alpha\", \"雪\"], \"next_cursor\": null}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": -1}, \"isError\": true}]}",
+        "stderr": "",
+        "checks": {
+          "initialize": true,
+          "tools_list": true,
+          "cursor_schema": true,
+          "records": true,
+          "next_cursor": false,
+          "invalid_0": true
+        },
+        "mcp_pass": false,
+        "real_stdio": true,
+        "sandbox": true
+      },
+      "hidden": {
+        "exit_code": 1,
+        "timeout": false,
+        "stdout": "{\"checks\": {\"initialize\": true, \"tools_list\": true, \"cursor_schema\": true, \"records\": false, \"next_cursor\": true, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true}, \"trace\": [{\"method\": \"initialize\", \"server\": \"eigenskill-pagination-development\"}, {\"method\": \"tools/list\", \"names\": [\"list_records\"]}, {\"method\": \"tools/call\", \"cursor\": 0, \"items\": [\"alpha\", \"雪\"], \"next_cursor\": null}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": -1}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"cursor\": \"0\"}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": 1}, \"isError\": true}]}",
+        "stderr": "",
+        "checks": {
+          "initialize": true,
+          "tools_list": true,
+          "cursor_schema": true,
+          "records": false,
+          "next_cursor": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true
+        },
+        "mcp_pass": false,
+        "real_stdio": true,
+        "sandbox": true
+      }
+    }
+  }
+}

@@ -1,0 +1,860 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "adapter": "models/eigenskill-quant-v0-smollm2-360m-lora-fp16",
+  "data": "data_eval/eigenskill_quant_v0/eval.jsonl",
+  "limit": 20,
+  "summary": {
+    "bit_allocate": {
+      "n": 2,
+      "json_valid": 1.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "bits": 0.0,
+        "format": 0.0,
+        "score": 0.0,
+        "skill": 1.0
+      }
+    },
+    "kv_policy": {
+      "n": 9,
+      "json_valid": 0.6666666666666666,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "context": 0.0,
+        "policy": 0.0,
+        "skill": 0.6666666666666666
+      }
+    },
+    "outlier_detect": {
+      "n": 1,
+      "json_valid": 1.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "policy": 0.0,
+        "protect": 0.0,
+        "risk": 0.0,
+        "skill": 0.0
+      }
+    },
+    "residual_patch": {
+      "n": 3,
+      "json_valid": 0.6666666666666666,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "apply": 0.0,
+        "rank": 0.0,
+        "skill": 0.0
+      }
+    },
+    "rotation_select": {
+      "n": 5,
+      "json_valid": 1.0,
+      "schema_ok": 1.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "format": 1.0,
+        "rotation": 0.0,
+        "skill": 1.0
+      }
+    },
+    "_overall": {
+      "n": 20,
+      "json_valid": 0.8,
+      "schema_ok": 0.25,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "apply": 0.0,
+        "bits": 0.0,
+        "context": 0.0,
+        "format": 0.7142857142857143,
+        "policy": 0.0,
+        "protect": 0.0,
+        "rank": 0.0,
+        "risk": 0.0,
+        "rotation": 0.0,
+        "score": 0.0,
+        "skill": 0.65
+      }
+    }
+  },
+  "errors": [
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_16 shows variance imbalance 1.591 and kurtosis 10.78; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "MXFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"MXFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_27 where sensitivity is 1.086 and variance is 0.270.",
+      "gold": {
+        "bits": 3,
+        "format": "INT3",
+        "score": 0.564,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "format": "INT8",
+        "precision": 8,
+        "score": 0.988,
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\"format\": \"INT8\", \"precision\": 8, \"score\": 0.988, \"skill\": \"bit_allocate\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_15 shows variance imbalance 1.648 and kurtosis 9.96; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "block_hadamard",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "INT4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"INT4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 15: length 4096, K=0.956, V=0.631. JSON only.",
+      "gold": {
+        "context": 4096,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.956, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.956, \"value\": 0.631, \"width\": 4096, \"depth\": 0, \"policy_attr\": \"kv_policy\", \"policy_value\": 0.956, \"policy\": \"policy",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 10: length 1024, K=0.581, V=1.152. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.581,
+        "policy": "kv_policy",
+        "score_attr": "format",
+        "score_value": 0.581,
+        "value": 1.152,
+        "width": 1024,
+        "depth": 10,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.581, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.581, \"value\": 1.152, \"width\": 1024, \"depth\": 10, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_16 shows variance imbalance 1.338 and kurtosis 3.38; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "MXFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"MXFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_23 from spectrum energies 0.053/0.373/0.441. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "apply": true,
+        "apply_rank": 0.441,
+        "apply_skill": "residual_patch"
+      },
+      "raw_pred": "{\"apply\": true, \"apply_rank\": 0.441, \"apply_skill\": \"residual_patch\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_11 from spectrum energies 0.452/0.548/0.759. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": null,
+      "raw_pred": "{\"apply\": true, \"skill\": \"residual_patch\", \"spectrum\": \"0.452/0.548/0.759\", \"skill_score\": 0.658, \"skill_rank\": 1, \"skill_skill\": 0.658, \"skill_skill_score\": 0.658, \"skill_skill_rank\": 1, \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 7: length 2048, K=0.866, V=1.046. JSON only.",
+      "gold": {
+        "context": 2048,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.866, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.866, \"value\": 1.046, \"width\": 2048, \"depth\": 0, \"policy_attr\": \"kv_policy\", \"policy_value\": 0.866, \"policy\": \"policy",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 23: length 1024, K=0.322, V=0.415. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.644,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.644, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 12: length 16384, K=0.452, V=1.290. JSON only.",
+      "gold": {
+        "context": 16384,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.452, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.452, \"value\": 1.290, \"width\": 16384, \"depth\": 1, \"type\": \"int8\", \"width_attr\": \"format\", \"width_value\": 1, \"width_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=0.249, V=0.992. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.249,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.249, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_21 shows variance imbalance 1.766 and kurtosis 7.20; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "INT4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"INT4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 27: length 2048, K=0.962, V=0.348. JSON only.",
+      "gold": {
+        "context": 2048,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.962,
+        "policy": "kv_policy",
+        "score_attr": "format",
+        "score_value": 0.962,
+        "value": 0.348,
+        "width": 2048,
+        "height": 0,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.962, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.962, \"value\": 0.348, \"width\": 2048, \"height\": 0, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_19 where sensitivity is 1.251 and variance is 2.703.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 2.057,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "format": "INT8",
+        "precision": 8,
+        "score": 1.0,
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\"format\": \"INT8\", \"precision\": 8, \"score\": 1.000, \"skill\": \"bit_allocate\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_25 with max 7.07, p99 2.03, and kurtosis 3.50. JSON only.",
+      "gold": {
+        "policy": "standard_group_quant",
+        "protect": false,
+        "risk": 4.363,
+        "skill": "outlier_detect"
+      },
+      "pred": {
+        "outlier_detect": true,
+        "max": 7.07,
+        "p": 2.03,
+        "kurt": 3.5
+      },
+      "raw_pred": "{\"outlier_detect\": true, \"max\": 7.07, \"p\": 2.03, \"kurt\": 3.50}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_26 shows variance imbalance 1.136 and kurtosis 6.74; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "NVFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"NVFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=0.496, V=0.656. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_tokenwise_with_recent_window",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.496,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.496, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 9: length 1024, K=1.155, V=1.217. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.955,
+        "skill": "kv_policy",
+        "policy": "length 1024, K=1.155, V=1.217"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.955, \"skill\": \"kv_policy\", \"policy\": \"length 1024, K=1.155, V=1.217\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_21 from spectrum energies 0.075/0.374/0.573. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "apply": true,
+        "apply_rank": 0.373,
+        "apply_skill": "residual_patch"
+      },
+      "raw_pred": "{\"apply\": true, \"apply_rank\": 0.373, \"apply_skill\": \"residual_patch\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    }
+  ],
+  "predictions": [
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_16 shows variance imbalance 1.591 and kurtosis 10.78; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "MXFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"MXFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_27 where sensitivity is 1.086 and variance is 0.270.",
+      "gold": {
+        "bits": 3,
+        "format": "INT3",
+        "score": 0.564,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "format": "INT8",
+        "precision": 8,
+        "score": 0.988,
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\"format\": \"INT8\", \"precision\": 8, \"score\": 0.988, \"skill\": \"bit_allocate\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_15 shows variance imbalance 1.648 and kurtosis 9.96; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "block_hadamard",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "INT4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"INT4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 15: length 4096, K=0.956, V=0.631. JSON only.",
+      "gold": {
+        "context": 4096,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.956, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.956, \"value\": 0.631, \"width\": 4096, \"depth\": 0, \"policy_attr\": \"kv_policy\", \"policy_value\": 0.956, \"policy\": \"policy",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 10: length 1024, K=0.581, V=1.152. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.581,
+        "policy": "kv_policy",
+        "score_attr": "format",
+        "score_value": 0.581,
+        "value": 1.152,
+        "width": 1024,
+        "depth": 10,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.581, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.581, \"value\": 1.152, \"width\": 1024, \"depth\": 10, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_16 shows variance imbalance 1.338 and kurtosis 3.38; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "MXFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"MXFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_23 from spectrum energies 0.053/0.373/0.441. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "apply": true,
+        "apply_rank": 0.441,
+        "apply_skill": "residual_patch"
+      },
+      "raw_pred": "{\"apply\": true, \"apply_rank\": 0.441, \"apply_skill\": \"residual_patch\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_11 from spectrum energies 0.452/0.548/0.759. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": null,
+      "raw_pred": "{\"apply\": true, \"skill\": \"residual_patch\", \"spectrum\": \"0.452/0.548/0.759\", \"skill_score\": 0.658, \"skill_rank\": 1, \"skill_skill\": 0.658, \"skill_skill_score\": 0.658, \"skill_skill_rank\": 1, \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 7: length 2048, K=0.866, V=1.046. JSON only.",
+      "gold": {
+        "context": 2048,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.866, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.866, \"value\": 1.046, \"width\": 2048, \"depth\": 0, \"policy_attr\": \"kv_policy\", \"policy_value\": 0.866, \"policy\": \"policy",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 23: length 1024, K=0.322, V=0.415. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.644,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.644, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 12: length 16384, K=0.452, V=1.290. JSON only.",
+      "gold": {
+        "context": 16384,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.452, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.452, \"value\": 1.290, \"width\": 16384, \"depth\": 1, \"type\": \"int8\", \"width_attr\": \"format\", \"width_value\": 1, \"width_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=0.249, V=0.992. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.249,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.249, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_21 shows variance imbalance 1.766 and kurtosis 7.20; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "INT4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"INT4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 27: length 2048, K=0.962, V=0.348. JSON only.",
+      "gold": {
+        "context": 2048,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.962,
+        "policy": "kv_policy",
+        "score_attr": "format",
+        "score_value": 0.962,
+        "value": 0.348,
+        "width": 2048,
+        "height": 0,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.962, \"policy\": \"kv_policy\", \"score_attr\": \"format\", \"score_value\": 0.962, \"value\": 0.348, \"width\": 2048, \"height\": 0, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_19 where sensitivity is 1.251 and variance is 2.703.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 2.057,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "format": "INT8",
+        "precision": 8,
+        "score": 1.0,
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\"format\": \"INT8\", \"precision\": 8, \"score\": 1.000, \"skill\": \"bit_allocate\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_25 with max 7.07, p99 2.03, and kurtosis 3.50. JSON only.",
+      "gold": {
+        "policy": "standard_group_quant",
+        "protect": false,
+        "risk": 4.363,
+        "skill": "outlier_detect"
+      },
+      "pred": {
+        "outlier_detect": true,
+        "max": 7.07,
+        "p": 2.03,
+        "kurt": 3.5
+      },
+      "raw_pred": "{\"outlier_detect\": true, \"max\": 7.07, \"p\": 2.03, \"kurt\": 3.50}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_26 shows variance imbalance 1.136 and kurtosis 6.74; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": {
+        "format": "NVFP4",
+        "rotation": "rotation_select",
+        "skill": "rotation_select"
+      },
+      "raw_pred": "{\"format\": \"NVFP4\", \"rotation\": \"rotation_select\", \"skill\": \"rotation_select\"}",
+      "json_valid": true,
+      "schema_ok": true,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=0.496, V=0.656. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_tokenwise_with_recent_window",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.496,
+        "skill": "kv_policy"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.496, \"skill\": \"kv_policy\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 9: length 1024, K=1.155, V=1.217. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": {
+        "format": "json",
+        "score": 0.955,
+        "skill": "kv_policy",
+        "policy": "length 1024, K=1.155, V=1.217"
+      },
+      "raw_pred": "{\"format\": \"json\", \"score\": 0.955, \"skill\": \"kv_policy\", \"policy\": \"length 1024, K=1.155, V=1.217\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_21 from spectrum energies 0.075/0.374/0.573. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "apply": true,
+        "apply_rank": 0.373,
+        "apply_skill": "residual_patch"
+      },
+      "raw_pred": "{\"apply\": true, \"apply_rank\": 0.373, \"apply_skill\": \"residual_patch\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    }
+  ]
+}

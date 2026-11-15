@@ -1,0 +1,1 @@
+Repair runs(values), a run-length encoder for a list of integers. Return list of (value,count) tuples for maximal consecutive equal runs in original order. Equal values separated by other values must remain separate. Empty gives []. Do not mutate input.

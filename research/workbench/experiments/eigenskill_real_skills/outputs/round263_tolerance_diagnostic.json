@@ -1,0 +1,140 @@
+{
+  "captured_records": 537,
+  "captured_sha256": "63d6881dd32d240936b79a2678685656a37c3fea2171558d914e6c27ccb1f8ea",
+  "execution_calls": 12,
+  "results": [
+    {
+      "condition": "contract_reference",
+      "source": "def accepted(actual,expected,atol,rtol):\n    return abs(actual-expected)<=max(atol,rtol*abs(expected))\n",
+      "success": true,
+      "execution": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "original_bug",
+      "source": "def accepted(actual,expected,atol,rtol):\n    return abs(actual-expected)<=atol\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "none",
+      "source": "```python\ndef accepted(actual,expected,atol,rtol):\n    return abs(actual-expected)<=atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "format-control",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol + rtol * abs(expected)\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "systematic-debugging",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "verification-before-completion",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "property-based-testing",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "mcp-builder",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "structure-control:systematic-debugging",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "structure-control:verification-before-completion",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol * (1 + rtol * abs(expected))\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "structure-control:property-based-testing",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol * (1 + rtol * abs(expected))\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "structure-control:mcp-builder",
+      "source": "```python\ndef accepted(actual, expected, atol, rtol):\n    return abs(actual - expected) <= atol\n```\n",
+      "success": false,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 7, in <module>\n    assert solution.accepted(a,e,at,rt) is w\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ],
+  "scope": "Post-output public development single-task diagnostic; no aggregate Skill inference; no protocol modification"
+}

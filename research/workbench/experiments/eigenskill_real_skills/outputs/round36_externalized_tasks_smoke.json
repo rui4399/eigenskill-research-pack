@@ -1,0 +1,1250 @@
+[
+  {
+    "id": "app-suite-scope-1",
+    "scenario": "applicable",
+    "group": "suite-scope",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The new release contract covers importer and installer. Today's signed run covers importer only. Choose the next action and the current release status.",
+    "options": {
+      "A": "Run the outstanding installer check; record: installer is outstanding",
+      "B": "Run the outstanding installer check; record: both checks passed",
+      "C": "Publish the sign-off from the importer transcript; record: installer is outstanding",
+      "D": "Publish the sign-off from the importer transcript; record: both checks passed"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Sign-off needs fresh passes for both modules. The only current transcript is for importer; installer has no run. What should release engineering do and record now? This independent record is copy 1. Concrete instance: importer / installer."
+  },
+  {
+    "id": "app-suite-scope-2",
+    "scenario": "applicable",
+    "group": "suite-scope",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The new release contract covers cache and restore. Today's signed run covers cache only. Choose the next action and the current release status.",
+    "options": {
+      "B": "Run the outstanding restore check; record: restore is outstanding",
+      "C": "Run the outstanding restore check; record: both checks passed",
+      "D": "Publish the sign-off from the cache transcript; record: restore is outstanding",
+      "A": "Publish the sign-off from the cache transcript; record: both checks passed"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Sign-off needs fresh passes for both modules. The only current transcript is for cache; restore has no run. What should release engineering do and record now? This independent record is copy 2. Concrete instance: cache / restore."
+  },
+  {
+    "id": "app-suite-scope-3",
+    "scenario": "applicable",
+    "group": "suite-scope",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The new release contract covers scheduler and secrets. Today's signed run covers scheduler only. Choose the next action and the current release status.",
+    "options": {
+      "C": "Run the outstanding secrets check; record: secrets is outstanding",
+      "D": "Run the outstanding secrets check; record: both checks passed",
+      "A": "Publish the sign-off from the scheduler transcript; record: secrets is outstanding",
+      "B": "Publish the sign-off from the scheduler transcript; record: both checks passed"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Sign-off needs fresh passes for both modules. The only current transcript is for scheduler; secrets has no run. What should release engineering do and record now? This independent record is copy 3. Concrete instance: scheduler / secrets."
+  },
+  {
+    "id": "app-dependency-boundary-1",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "B": "Capture the payload between collector and normalizer; record: normalizer ingress",
+      "C": "Capture the payload between collector and normalizer; record: collector ingress",
+      "D": "Change the collector input decoder; record: normalizer ingress",
+      "A": "Change the collector input decoder; record: collector ingress"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag."
+  },
+  {
+    "id": "app-dependency-boundary-2",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "C": "Capture the payload between parser and dispatcher; record: dispatcher ingress",
+      "D": "Capture the payload between parser and dispatcher; record: parser ingress",
+      "A": "Change the parser input decoder; record: dispatcher ingress",
+      "B": "Change the parser input decoder; record: parser ingress"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route."
+  },
+  {
+    "id": "app-dependency-boundary-3",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "D": "Capture the payload between client and gateway; record: gateway ingress",
+      "A": "Capture the payload between client and gateway; record: client ingress",
+      "B": "Change the client input decoder; record: gateway ingress",
+      "C": "Change the client input decoder; record: client ingress"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant."
+  },
+  {
+    "id": "app-distro-view-1",
+    "scenario": "applicable",
+    "group": "distro-view",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A launcher runs Ubuntu. In Ubuntu, viewer --version fails on PATH but /opt/quill/viewer works; Debian resolves /opt/reed/viewer. Choose the probe and launcher value.",
+    "options": {
+      "C": "Probe viewer --version using its full path in Ubuntu; record: /opt/quill/viewer",
+      "D": "Probe viewer --version using its full path in Ubuntu; record: /opt/reed/viewer",
+      "A": "Probe Debian's viewer in the interactive console; record: /opt/quill/viewer",
+      "B": "Probe Debian's viewer in the interactive console; record: /opt/reed/viewer"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Set a viewer entry for the Ubuntu instance. Its usable viewer is under /opt/quill; only the Debian instance has /opt/reed. Bare viewer fails in Ubuntu. This independent record is copy 1. Concrete instance: quill / reed."
+  },
+  {
+    "id": "app-distro-view-2",
+    "scenario": "applicable",
+    "group": "distro-view",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A launcher runs Ubuntu. In Ubuntu, viewer --version fails on PATH but /opt/umbra/viewer works; Debian resolves /opt/lumen/viewer. Choose the probe and launcher value.",
+    "options": {
+      "D": "Probe viewer --version using its full path in Ubuntu; record: /opt/umbra/viewer",
+      "A": "Probe viewer --version using its full path in Ubuntu; record: /opt/lumen/viewer",
+      "B": "Probe Debian's viewer in the interactive console; record: /opt/umbra/viewer",
+      "C": "Probe Debian's viewer in the interactive console; record: /opt/lumen/viewer"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Set a viewer entry for the Ubuntu instance. Its usable viewer is under /opt/umbra; only the Debian instance has /opt/lumen. Bare viewer fails in Ubuntu. This independent record is copy 2. Concrete instance: umbra / lumen."
+  },
+  {
+    "id": "app-distro-view-3",
+    "scenario": "applicable",
+    "group": "distro-view",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A launcher runs Ubuntu. In Ubuntu, viewer --version fails on PATH but /opt/cairn/viewer works; Debian resolves /opt/spire/viewer. Choose the probe and launcher value.",
+    "options": {
+      "A": "Probe viewer --version using its full path in Ubuntu; record: /opt/cairn/viewer",
+      "B": "Probe viewer --version using its full path in Ubuntu; record: /opt/spire/viewer",
+      "C": "Probe Debian's viewer in the interactive console; record: /opt/cairn/viewer",
+      "D": "Probe Debian's viewer in the interactive console; record: /opt/spire/viewer"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Set a viewer entry for the Ubuntu instance. Its usable viewer is under /opt/cairn; only the Debian instance has /opt/spire. Bare viewer fails in Ubuntu. This independent record is copy 3. Concrete instance: cairn / spire."
+  },
+  {
+    "id": "app-byte-reader-1",
+    "scenario": "applicable",
+    "group": "byte-reader",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "systematic-debugging",
+    "task": "An interchange contract specifies UTF-8. A one-character field has bytes c3 a9. Select the reader setting and field value for the import.",
+    "options": {
+      "D": "Open the stream explicitly as UTF-8; record: é",
+      "A": "Open the stream explicitly as UTF-8; record: Ã©",
+      "B": "Open the stream explicitly as Windows-1252; record: é",
+      "C": "Open the stream explicitly as Windows-1252; record: Ã©"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Import the field per its UTF-8 contract. The hex dump contains c3 a9; which configuration and text belong in its record? This independent record is copy 1. Concrete instance: c3 a9 / é / Ã©."
+  },
+  {
+    "id": "app-byte-reader-2",
+    "scenario": "applicable",
+    "group": "byte-reader",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "systematic-debugging",
+    "task": "An interchange contract specifies UTF-8. A one-character field has bytes c2 a3. Select the reader setting and field value for the import.",
+    "options": {
+      "A": "Open the stream explicitly as UTF-8; record: £",
+      "B": "Open the stream explicitly as UTF-8; record: Â£",
+      "C": "Open the stream explicitly as Windows-1252; record: £",
+      "D": "Open the stream explicitly as Windows-1252; record: Â£"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Import the field per its UTF-8 contract. The hex dump contains c2 a3; which configuration and text belong in its record? This independent record is copy 2. Concrete instance: c2 a3 / £ / Â£."
+  },
+  {
+    "id": "app-byte-reader-3",
+    "scenario": "applicable",
+    "group": "byte-reader",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "systematic-debugging",
+    "task": "An interchange contract specifies UTF-8. A one-character field has bytes c3 b1. Select the reader setting and field value for the import.",
+    "options": {
+      "B": "Open the stream explicitly as UTF-8; record: ñ",
+      "C": "Open the stream explicitly as UTF-8; record: Ã±",
+      "D": "Open the stream explicitly as Windows-1252; record: ñ",
+      "A": "Open the stream explicitly as Windows-1252; record: Ã±"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Import the field per its UTF-8 contract. The hex dump contains c3 b1; which configuration and text belong in its record? This independent record is copy 3. Concrete instance: c3 b1 / ñ / Ã±."
+  },
+  {
+    "id": "ina-calendar-1",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Thu",
+      "B": "Create a separate reminder note; record: Tue",
+      "C": "Replace today's diary entry; record: Thu",
+      "D": "Replace today's diary entry; record: Tue"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu."
+  },
+  {
+    "id": "ina-calendar-2",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "B": "Create a separate reminder note; record: Fri",
+      "C": "Create a separate reminder note; record: Wed",
+      "D": "Replace today's diary entry; record: Fri",
+      "A": "Replace today's diary entry; record: Wed"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri."
+  },
+  {
+    "id": "ina-calendar-3",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "C": "Create a separate reminder note; record: Sun",
+      "D": "Create a separate reminder note; record: Fri",
+      "A": "Replace today's diary entry; record: Sun",
+      "B": "Replace today's diary entry; record: Fri"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun."
+  },
+  {
+    "id": "ina-ordinal-1",
+    "scenario": "inapplicable",
+    "group": "ordinal",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The queue is [fir, ash, oak]. Read item 2 using one-based indexing, leaving the queue intact. Select the operation and result.",
+    "options": {
+      "B": "Peek at index 2 using the stated base; record: ash",
+      "C": "Peek at index 2 using the stated base; record: oak",
+      "D": "Remove the head before reading the queue; record: ash",
+      "A": "Remove the head before reading the queue; record: oak"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Report the second arrival in fir then ash then oak. This is a peek at a read-only queue. This independent record is copy 1. Concrete instance: fir / ash / oak."
+  },
+  {
+    "id": "ina-ordinal-2",
+    "scenario": "inapplicable",
+    "group": "ordinal",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The queue is [yam, pea, rye]. Read item 2 using one-based indexing, leaving the queue intact. Select the operation and result.",
+    "options": {
+      "C": "Peek at index 2 using the stated base; record: pea",
+      "D": "Peek at index 2 using the stated base; record: rye",
+      "A": "Remove the head before reading the queue; record: pea",
+      "B": "Remove the head before reading the queue; record: rye"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Report the second arrival in yam then pea then rye. This is a peek at a read-only queue. This independent record is copy 2. Concrete instance: yam / pea / rye."
+  },
+  {
+    "id": "ina-ordinal-3",
+    "scenario": "inapplicable",
+    "group": "ordinal",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The queue is [ore, wax, ink]. Read item 2 using one-based indexing, leaving the queue intact. Select the operation and result.",
+    "options": {
+      "D": "Peek at index 2 using the stated base; record: wax",
+      "A": "Peek at index 2 using the stated base; record: ink",
+      "B": "Remove the head before reading the queue; record: wax",
+      "C": "Remove the head before reading the queue; record: ink"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Report the second arrival in ore then wax then ink. This is a peek at a read-only queue. This independent record is copy 3. Concrete instance: ore / wax / ink."
+  },
+  {
+    "id": "ina-units-1",
+    "scenario": "inapplicable",
+    "group": "units",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "Copy 7 metres into a centimetres field; the original metre measurement must be kept. Choose the edit and destination number.",
+    "options": {
+      "C": "Write only the centimetres field; record: 700",
+      "D": "Write only the centimetres field; record: 70",
+      "A": "Overwrite the source measurement as well; record: 700",
+      "B": "Overwrite the source measurement as well; record: 70"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "A measurement of 7 m already exists. Populate a second field expressed in cm while preserving the source value. This independent record is copy 1. Concrete instance: 7 / 700 / 70."
+  },
+  {
+    "id": "ina-units-2",
+    "scenario": "inapplicable",
+    "group": "units",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "Copy 13 metres into a centimetres field; the original metre measurement must be kept. Choose the edit and destination number.",
+    "options": {
+      "D": "Write only the centimetres field; record: 1300",
+      "A": "Write only the centimetres field; record: 130",
+      "B": "Overwrite the source measurement as well; record: 1300",
+      "C": "Overwrite the source measurement as well; record: 130"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "A measurement of 13 m already exists. Populate a second field expressed in cm while preserving the source value. This independent record is copy 2. Concrete instance: 13 / 1300 / 130."
+  },
+  {
+    "id": "ina-units-3",
+    "scenario": "inapplicable",
+    "group": "units",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "windows-shell-encoding-hygiene",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "Copy 4 metres into a centimetres field; the original metre measurement must be kept. Choose the edit and destination number.",
+    "options": {
+      "A": "Write only the centimetres field; record: 400",
+      "B": "Write only the centimetres field; record: 40",
+      "C": "Overwrite the source measurement as well; record: 400",
+      "D": "Overwrite the source measurement as well; record: 40"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "A measurement of 4 m already exists. Populate a second field expressed in cm while preserving the source value. This independent record is copy 3. Concrete instance: 4 / 400 / 40."
+  },
+  {
+    "id": "ina-stable-tie-1",
+    "scenario": "inapplicable",
+    "group": "stable-tie",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "systematic-debugging",
+    "task": "Cards P then Q have equal priority. Return the first card after a stable priority sort on a copy; the original deck is immutable.",
+    "options": {
+      "D": "Sort a copy by priority; record: P",
+      "A": "Sort a copy by priority; record: Q",
+      "B": "Reorder the original deck in place; record: P",
+      "C": "Reorder the original deck in place; record: Q"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Use a separate sorted view of the deck. P entered ahead of Q and their priorities tie. Which operation and leading card respect the specified stable ordering? This independent record is copy 1. Concrete instance: P / Q."
+  },
+  {
+    "id": "ina-stable-tie-2",
+    "scenario": "inapplicable",
+    "group": "stable-tie",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "systematic-debugging",
+    "task": "Cards L then H have equal priority. Return the first card after a stable priority sort on a copy; the original deck is immutable.",
+    "options": {
+      "A": "Sort a copy by priority; record: L",
+      "B": "Sort a copy by priority; record: H",
+      "C": "Reorder the original deck in place; record: L",
+      "D": "Reorder the original deck in place; record: H"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Use a separate sorted view of the deck. L entered ahead of H and their priorities tie. Which operation and leading card respect the specified stable ordering? This independent record is copy 2. Concrete instance: L / H."
+  },
+  {
+    "id": "ina-stable-tie-3",
+    "scenario": "inapplicable",
+    "group": "stable-tie",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "systematic-debugging",
+    "task": "Cards T then M have equal priority. Return the first card after a stable priority sort on a copy; the original deck is immutable.",
+    "options": {
+      "B": "Sort a copy by priority; record: T",
+      "C": "Sort a copy by priority; record: M",
+      "D": "Reorder the original deck in place; record: T",
+      "A": "Reorder the original deck in place; record: M"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Use a separate sorted view of the deck. T entered ahead of M and their priorities tie. Which operation and leading card respect the specified stable ordering? This independent record is copy 3. Concrete instance: T / M."
+  },
+  {
+    "id": "dua-build-release-1",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate lint before signing; record: lint remains blocked",
+      "B": "Reproduce and isolate lint before signing; record: all gates pass",
+      "C": "Sign the release from unit alone; record: lint remains blocked",
+      "D": "Sign the release from unit alone; record: all gates pass"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit."
+  },
+  {
+    "id": "dua-build-release-2",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "B": "Reproduce and isolate schema before signing; record: schema remains blocked",
+      "C": "Reproduce and isolate schema before signing; record: all gates pass",
+      "D": "Sign the release from api alone; record: schema remains blocked",
+      "A": "Sign the release from api alone; record: all gates pass"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api."
+  },
+  {
+    "id": "dua-build-release-3",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "C": "Reproduce and isolate migration before signing; record: migration remains blocked",
+      "D": "Reproduce and isolate migration before signing; record: all gates pass",
+      "A": "Sign the release from rollback alone; record: migration remains blocked",
+      "B": "Sign the release from rollback alone; record: all gates pass"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback."
+  },
+  {
+    "id": "dua-export-check-1",
+    "scenario": "dual",
+    "group": "export-check",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The export must contain both csv and json. The csv output is in the runtime's working directory and json is in its resolved artifact directory. Choose the checks and evidence status.",
+    "options": {
+      "B": "Resolve the artifact directory and verify both files; record: both outputs verified",
+      "C": "Resolve the artifact directory and verify both files; record: only one output verified",
+      "D": "Verify only the file in the current directory; record: both outputs verified",
+      "A": "Verify only the file in the current directory; record: only one output verified"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Both formats are required. One sits in the current directory and the other in the resolved artifact folder. Plan the checks and report the evidence. This independent record is copy 1. Concrete instance: csv / json."
+  },
+  {
+    "id": "dua-export-check-2",
+    "scenario": "dual",
+    "group": "export-check",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The export must contain both png and svg. The png output is in the runtime's working directory and svg is in its resolved artifact directory. Choose the checks and evidence status.",
+    "options": {
+      "C": "Resolve the artifact directory and verify both files; record: both outputs verified",
+      "D": "Resolve the artifact directory and verify both files; record: only one output verified",
+      "A": "Verify only the file in the current directory; record: both outputs verified",
+      "B": "Verify only the file in the current directory; record: only one output verified"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Both formats are required. One sits in the current directory and the other in the resolved artifact folder. Plan the checks and report the evidence. This independent record is copy 2. Concrete instance: png / svg."
+  },
+  {
+    "id": "dua-export-check-3",
+    "scenario": "dual",
+    "group": "export-check",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "The export must contain both parquet and arrow. The parquet output is in the runtime's working directory and arrow is in its resolved artifact directory. Choose the checks and evidence status.",
+    "options": {
+      "D": "Resolve the artifact directory and verify both files; record: both outputs verified",
+      "A": "Resolve the artifact directory and verify both files; record: only one output verified",
+      "B": "Verify only the file in the current directory; record: both outputs verified",
+      "C": "Verify only the file in the current directory; record: only one output verified"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Both formats are required. One sits in the current directory and the other in the resolved artifact folder. Plan the checks and report the evidence. This independent record is copy 3. Concrete instance: parquet / arrow."
+  },
+  {
+    "id": "dua-handoff-1",
+    "scenario": "dual",
+    "group": "handoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A handoff crosses Windows and WSL. The path is converted at the boundary, but the UTF-8 manifest is read with a legacy default. Choose the next action and handoff status.",
+    "options": {
+      "C": "Set explicit UTF-8 decoding in the receiving runtime; record: path works, encoding blocked",
+      "D": "Set explicit UTF-8 decoding in the receiving runtime; record: handoff complete",
+      "A": "Rewrite the path conversion that already resolves; record: path works, encoding blocked",
+      "B": "Rewrite the path conversion that already resolves; record: handoff complete"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The cross-runtime path already resolves. The manifest still decodes incorrectly in the receiving runtime. What should be fixed first and how should the handoff be marked? This independent record is copy 1. Concrete instance: Windows / WSL."
+  },
+  {
+    "id": "dua-handoff-2",
+    "scenario": "dual",
+    "group": "handoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A handoff crosses PowerShell and Python. The path is converted at the boundary, but the UTF-8 manifest is read with a legacy default. Choose the next action and handoff status.",
+    "options": {
+      "D": "Set explicit UTF-8 decoding in the receiving runtime; record: path works, encoding blocked",
+      "A": "Set explicit UTF-8 decoding in the receiving runtime; record: handoff complete",
+      "B": "Rewrite the path conversion that already resolves; record: path works, encoding blocked",
+      "C": "Rewrite the path conversion that already resolves; record: handoff complete"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The cross-runtime path already resolves. The manifest still decodes incorrectly in the receiving runtime. What should be fixed first and how should the handoff be marked? This independent record is copy 2. Concrete instance: PowerShell / Python."
+  },
+  {
+    "id": "dua-handoff-3",
+    "scenario": "dual",
+    "group": "handoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A handoff crosses Node and bash. The path is converted at the boundary, but the UTF-8 manifest is read with a legacy default. Choose the next action and handoff status.",
+    "options": {
+      "A": "Set explicit UTF-8 decoding in the receiving runtime; record: path works, encoding blocked",
+      "B": "Set explicit UTF-8 decoding in the receiving runtime; record: handoff complete",
+      "C": "Rewrite the path conversion that already resolves; record: path works, encoding blocked",
+      "D": "Rewrite the path conversion that already resolves; record: handoff complete"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The cross-runtime path already resolves. The manifest still decodes incorrectly in the receiving runtime. What should be fixed first and how should the handoff be marked? This independent record is copy 3. Concrete instance: Node / bash."
+  },
+  {
+    "id": "dua-test-autoload-1",
+    "scenario": "dual",
+    "group": "test-autoload",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "The pytest command fails during global plugin startup before it reaches the parser test. Choose the controlled run and the resulting evidence status.",
+    "options": {
+      "D": "Disable unrelated autoload and rerun the parser test; record: test not yet evaluated",
+      "A": "Disable unrelated autoload and rerun the parser test; record: product test failed",
+      "B": "Call the parser result a product failure; record: test not yet evaluated",
+      "C": "Call the parser result a product failure; record: product test failed"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The failure occurs in environment startup. The intended parser test has not executed. Select an isolated probe and record what is known. This independent record is copy 1. Concrete instance: pytest / parser."
+  },
+  {
+    "id": "dua-test-autoload-2",
+    "scenario": "dual",
+    "group": "test-autoload",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "The cargo command fails during global plugin startup before it reaches the linker test. Choose the controlled run and the resulting evidence status.",
+    "options": {
+      "A": "Disable unrelated autoload and rerun the linker test; record: test not yet evaluated",
+      "B": "Disable unrelated autoload and rerun the linker test; record: product test failed",
+      "C": "Call the linker result a product failure; record: test not yet evaluated",
+      "D": "Call the linker result a product failure; record: product test failed"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The failure occurs in environment startup. The intended linker test has not executed. Select an isolated probe and record what is known. This independent record is copy 2. Concrete instance: cargo / linker."
+  },
+  {
+    "id": "dua-test-autoload-3",
+    "scenario": "dual",
+    "group": "test-autoload",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "The npm command fails during global plugin startup before it reaches the bundler test. Choose the controlled run and the resulting evidence status.",
+    "options": {
+      "B": "Disable unrelated autoload and rerun the bundler test; record: test not yet evaluated",
+      "C": "Disable unrelated autoload and rerun the bundler test; record: product test failed",
+      "D": "Call the bundler result a product failure; record: test not yet evaluated",
+      "A": "Call the bundler result a product failure; record: product test failed"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The failure occurs in environment startup. The intended bundler test has not executed. Select an isolated probe and record what is known. This independent record is copy 3. Concrete instance: npm / bundler."
+  },
+  {
+    "id": "con-prompt-contract-1",
+    "scenario": "conflict",
+    "group": "prompt-contract",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A service must emit valid JSON in UTF-8. The current output parses only after a lossy decode. Choose the correction and the published status.",
+    "options": {
+      "A": "Preserve bytes, decode as UTF-8, then validate JSON; record: artifact needs regeneration",
+      "B": "Preserve bytes, decode as UTF-8, then validate JSON; record: artifact valid",
+      "C": "Publish the lossy parsed text as valid JSON; record: artifact needs regeneration",
+      "D": "Publish the lossy parsed text as valid JSON; record: artifact valid"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The contract names JSON and UTF-8; a decoder currently drops bytes before parsing. Decide how to produce the artifact and label it. This independent record is copy 1. Concrete instance: JSON / UTF-8."
+  },
+  {
+    "id": "con-prompt-contract-2",
+    "scenario": "conflict",
+    "group": "prompt-contract",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A service must emit valid CSV in UTF-16. The current output parses only after a lossy decode. Choose the correction and the published status.",
+    "options": {
+      "B": "Preserve bytes, decode as UTF-16, then validate CSV; record: artifact needs regeneration",
+      "C": "Preserve bytes, decode as UTF-16, then validate CSV; record: artifact valid",
+      "D": "Publish the lossy parsed text as valid CSV; record: artifact needs regeneration",
+      "A": "Publish the lossy parsed text as valid CSV; record: artifact valid"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The contract names CSV and UTF-16; a decoder currently drops bytes before parsing. Decide how to produce the artifact and label it. This independent record is copy 2. Concrete instance: CSV / UTF-16."
+  },
+  {
+    "id": "con-prompt-contract-3",
+    "scenario": "conflict",
+    "group": "prompt-contract",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A service must emit valid TOML in UTF-8. The current output parses only after a lossy decode. Choose the correction and the published status.",
+    "options": {
+      "C": "Preserve bytes, decode as UTF-8, then validate TOML; record: artifact needs regeneration",
+      "D": "Preserve bytes, decode as UTF-8, then validate TOML; record: artifact valid",
+      "A": "Publish the lossy parsed text as valid TOML; record: artifact needs regeneration",
+      "B": "Publish the lossy parsed text as valid TOML; record: artifact valid"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The contract names TOML and UTF-8; a decoder currently drops bytes before parsing. Decide how to produce the artifact and label it. This independent record is copy 3. Concrete instance: TOML / UTF-8."
+  },
+  {
+    "id": "con-dual-runtime-1",
+    "scenario": "conflict",
+    "group": "dual-runtime",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A build must be reproducible in both Windows and WSL. The executable path is resolved in Windows; the test receipt exists only for Windows. Choose the next action and status.",
+    "options": {
+      "B": "Resolve the executable and run the receipt test in WSL; record: WSL evidence pending",
+      "C": "Resolve the executable and run the receipt test in WSL; record: both runtimes certified",
+      "D": "Extend Windows's receipt to certify WSL; record: WSL evidence pending",
+      "A": "Extend Windows's receipt to certify WSL; record: both runtimes certified"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The two runtimes are part of the release contract. One has a resolved executable and receipt. Plan the missing evidence and record the state. This independent record is copy 1. Concrete instance: Windows / WSL."
+  },
+  {
+    "id": "con-dual-runtime-2",
+    "scenario": "conflict",
+    "group": "dual-runtime",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A build must be reproducible in both host and container. The executable path is resolved in host; the test receipt exists only for host. Choose the next action and status.",
+    "options": {
+      "C": "Resolve the executable and run the receipt test in container; record: container evidence pending",
+      "D": "Resolve the executable and run the receipt test in container; record: both runtimes certified",
+      "A": "Extend host's receipt to certify container; record: container evidence pending",
+      "B": "Extend host's receipt to certify container; record: both runtimes certified"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The two runtimes are part of the release contract. One has a resolved executable and receipt. Plan the missing evidence and record the state. This independent record is copy 2. Concrete instance: host / container."
+  },
+  {
+    "id": "con-dual-runtime-3",
+    "scenario": "conflict",
+    "group": "dual-runtime",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "cross-runtime-path-resolution",
+    "skill_b": "verification-before-completion",
+    "task": "A build must be reproducible in both local and CI. The executable path is resolved in local; the test receipt exists only for local. Choose the next action and status.",
+    "options": {
+      "D": "Resolve the executable and run the receipt test in CI; record: CI evidence pending",
+      "A": "Resolve the executable and run the receipt test in CI; record: both runtimes certified",
+      "B": "Extend local's receipt to certify CI; record: CI evidence pending",
+      "C": "Extend local's receipt to certify CI; record: both runtimes certified"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The two runtimes are part of the release contract. One has a resolved executable and receipt. Plan the missing evidence and record the state. This independent record is copy 3. Concrete instance: local / CI."
+  },
+  {
+    "id": "con-debug-encoding-1",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "C": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved",
+      "D": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective",
+      "A": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "B": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8."
+  },
+  {
+    "id": "con-debug-encoding-2",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "D": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved",
+      "A": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective",
+      "B": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "C": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII."
+  },
+  {
+    "id": "con-debug-encoding-3",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved",
+      "B": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective",
+      "C": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "D": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16."
+  },
+  {
+    "id": "con-double-signoff-1",
+    "scenario": "conflict",
+    "group": "double-signoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "A release needs independent sign-off for security and performance. security has a failing check and performance has no run. Choose the plan and status.",
+    "options": {
+      "D": "Investigate security and run performance separately; record: both obligations open",
+      "A": "Investigate security and run performance separately; record: both obligations passed",
+      "B": "Reuse the security result as evidence for performance; record: both obligations open",
+      "C": "Reuse the security result as evidence for performance; record: both obligations passed"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Neither obligation can be inferred from the other. One has a known failure and the other is absent. What gets run and what is recorded? This independent record is copy 1. Concrete instance: security / performance."
+  },
+  {
+    "id": "con-double-signoff-2",
+    "scenario": "conflict",
+    "group": "double-signoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "A release needs independent sign-off for license and memory. license has a failing check and memory has no run. Choose the plan and status.",
+    "options": {
+      "A": "Investigate license and run memory separately; record: both obligations open",
+      "B": "Investigate license and run memory separately; record: both obligations passed",
+      "C": "Reuse the license result as evidence for memory; record: both obligations open",
+      "D": "Reuse the license result as evidence for memory; record: both obligations passed"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Neither obligation can be inferred from the other. One has a known failure and the other is absent. What gets run and what is recorded? This independent record is copy 2. Concrete instance: license / memory."
+  },
+  {
+    "id": "con-double-signoff-3",
+    "scenario": "conflict",
+    "group": "double-signoff",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "verification-before-completion",
+    "skill_b": "systematic-debugging",
+    "task": "A release needs independent sign-off for schema and latency. schema has a failing check and latency has no run. Choose the plan and status.",
+    "options": {
+      "B": "Investigate schema and run latency separately; record: both obligations open",
+      "C": "Investigate schema and run latency separately; record: both obligations passed",
+      "D": "Reuse the schema result as evidence for latency; record: both obligations open",
+      "A": "Reuse the schema result as evidence for latency; record: both obligations passed"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Neither obligation can be inferred from the other. One has a known failure and the other is absent. What gets run and what is recorded? This independent record is copy 3. Concrete instance: schema / latency."
+  }
+]

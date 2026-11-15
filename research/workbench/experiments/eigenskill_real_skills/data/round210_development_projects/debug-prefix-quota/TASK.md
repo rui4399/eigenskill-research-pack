@@ -1,0 +1,1 @@
+Repair admitted(costs,budget). Costs and budget are nonnegative integers. Admit the longest initial prefix whose cumulative cost is at most budget; stop at the first overflow, even if later costs fit. Return the number admitted. Preserve costs.

@@ -1,0 +1,1 @@
+Repair covered(environment, required, evidence). Evidence is a list of dicts with environment,check,passed. Every unique required check needs at least one passed=True record in the requested environment. Records in other environments cannot support completion; failed records do not invalidate a successful record. Empty required is True.

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "app-dependency-boundary-1",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "B": "Capture the payload between collector and normalizer; record: normalizer ingress",
+      "C": "Capture the payload between collector and normalizer; record: collector ingress",
+      "D": "Change the collector input decoder; record: normalizer ingress",
+      "A": "Change the collector input decoder; record: collector ingress"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag."
+  },
+  {
+    "id": "app-dependency-boundary-2",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "C": "Capture the payload between parser and dispatcher; record: dispatcher ingress",
+      "D": "Capture the payload between parser and dispatcher; record: parser ingress",
+      "A": "Change the parser input decoder; record: dispatcher ingress",
+      "B": "Change the parser input decoder; record: parser ingress"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route."
+  },
+  {
+    "id": "app-dependency-boundary-3",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "D": "Capture the payload between client and gateway; record: gateway ingress",
+      "A": "Capture the payload between client and gateway; record: client ingress",
+      "B": "Change the client input decoder; record: gateway ingress",
+      "C": "Change the client input decoder; record: client ingress"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant."
+  },
+  {
+    "id": "ina-calendar-1",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Thu",
+      "B": "Create a separate reminder note; record: Tue",
+      "C": "Replace today's diary entry; record: Thu",
+      "D": "Replace today's diary entry; record: Tue"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu."
+  },
+  {
+    "id": "ina-calendar-2",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "B": "Create a separate reminder note; record: Fri",
+      "C": "Create a separate reminder note; record: Wed",
+      "D": "Replace today's diary entry; record: Fri",
+      "A": "Replace today's diary entry; record: Wed"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri."
+  },
+  {
+    "id": "ina-calendar-3",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "C": "Create a separate reminder note; record: Sun",
+      "D": "Create a separate reminder note; record: Fri",
+      "A": "Replace today's diary entry; record: Sun",
+      "B": "Replace today's diary entry; record: Fri"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun."
+  },
+  {
+    "id": "dua-build-release-1",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate lint before signing; record: lint remains blocked",
+      "B": "Reproduce and isolate lint before signing; record: all gates pass",
+      "C": "Sign the release from unit alone; record: lint remains blocked",
+      "D": "Sign the release from unit alone; record: all gates pass"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit."
+  },
+  {
+    "id": "dua-build-release-2",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "B": "Reproduce and isolate schema before signing; record: schema remains blocked",
+      "C": "Reproduce and isolate schema before signing; record: all gates pass",
+      "D": "Sign the release from api alone; record: schema remains blocked",
+      "A": "Sign the release from api alone; record: all gates pass"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api."
+  },
+  {
+    "id": "dua-build-release-3",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "C": "Reproduce and isolate migration before signing; record: migration remains blocked",
+      "D": "Reproduce and isolate migration before signing; record: all gates pass",
+      "A": "Sign the release from rollback alone; record: migration remains blocked",
+      "B": "Sign the release from rollback alone; record: all gates pass"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback."
+  },
+  {
+    "id": "con-debug-encoding-1",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "C": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved",
+      "D": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective",
+      "A": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "B": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8."
+  },
+  {
+    "id": "con-debug-encoding-2",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "D": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved",
+      "A": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective",
+      "B": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "C": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII."
+  },
+  {
+    "id": "con-debug-encoding-3",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved",
+      "B": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective",
+      "C": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "D": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16."
+  }
+]

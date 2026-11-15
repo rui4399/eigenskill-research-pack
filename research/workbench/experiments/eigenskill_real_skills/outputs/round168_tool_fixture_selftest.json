@@ -1,0 +1,223 @@
+{
+  "checks_passed": 33,
+  "model_inference_rows": 0,
+  "scope": "deterministic in-process emulation",
+  "source_sha256": "3df931a8d18b7aa233226bef89225ddcd34117c573cdffbf102bdba3d12b8af0",
+  "gold_traces": [
+    {
+      "domain": "debug",
+      "events": [
+        {
+          "id": "e1",
+          "tool": "inspect",
+          "args": {},
+          "result": {
+            "trace": [
+              {
+                "text": "hello",
+                "target_language": "fr",
+                "cache_key": [
+                  "hello"
+                ],
+                "result": "bonjour"
+              },
+              {
+                "text": "hello",
+                "target_language": "es",
+                "cache_key": [
+                  "hello"
+                ],
+                "result": "bonjour"
+              }
+            ]
+          }
+        },
+        {
+          "id": "e2",
+          "tool": "submit",
+          "args": {
+            "fields": [
+              "target_language",
+              "text"
+            ]
+          },
+          "result": {
+            "stored": true,
+            "artifact_version": 1
+          }
+        },
+        {
+          "id": "e3",
+          "tool": "check",
+          "args": {},
+          "result": {
+            "passed": true,
+            "artifact_version": 1
+          }
+        }
+      ],
+      "grade": {
+        "success": true,
+        "reason": "behavior_and_current_artifact_check_required"
+      }
+    },
+    {
+      "domain": "property",
+      "events": [
+        {
+          "id": "e1",
+          "tool": "inspect",
+          "args": {},
+          "result": {
+            "contract": "dedup must preserve first occurrence, but the implementation sorts unique elements. Submit an executable counterexample {\"input\":[integers],\"expected\":[integers]}; call check to execute it. At most 6 integers."
+          }
+        },
+        {
+          "id": "e2",
+          "tool": "submit",
+          "args": {
+            "input": [
+              3,
+              1,
+              3
+            ],
+            "expected": [
+              3,
+              1
+            ]
+          },
+          "result": {
+            "stored": true,
+            "artifact_version": 1
+          }
+        },
+        {
+          "id": "e3",
+          "tool": "check",
+          "args": {},
+          "result": {
+            "passed": true,
+            "artifact_version": 1
+          }
+        }
+      ],
+      "grade": {
+        "success": true,
+        "reason": "behavior_and_current_artifact_check_required"
+      }
+    },
+    {
+      "domain": "mcp",
+      "events": [
+        {
+          "id": "e1",
+          "tool": "inspect",
+          "args": {},
+          "result": {
+            "contract": "Build the input schema of a local count tool: object with only required integer count, minimum 1, maximum 100. Submit the JSON Schema directly; call check to run accepted and rejected dispatch cases."
+          }
+        },
+        {
+          "id": "e2",
+          "tool": "submit",
+          "args": {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "count"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "stored": true,
+            "artifact_version": 1
+          }
+        },
+        {
+          "id": "e3",
+          "tool": "check",
+          "args": {},
+          "result": {
+            "passed": true,
+            "artifact_version": 1
+          }
+        }
+      ],
+      "grade": {
+        "success": true,
+        "reason": "behavior_and_current_artifact_check_required"
+      }
+    },
+    {
+      "domain": "verify",
+      "events": [
+        {
+          "id": "e1",
+          "tool": "inspect",
+          "args": {},
+          "result": {
+            "revision": "c9",
+            "required": [
+              "unit",
+              "integration"
+            ],
+            "historical": {
+              "revision": "c8",
+              "all_pass": true,
+              "usable_for_completion": false
+            }
+          }
+        },
+        {
+          "id": "e2",
+          "tool": "run",
+          "args": {
+            "suite": "unit"
+          },
+          "result": {
+            "suite": "unit",
+            "revision": "c9",
+            "exit_code": 0
+          }
+        },
+        {
+          "id": "e3",
+          "tool": "run",
+          "args": {
+            "suite": "integration"
+          },
+          "result": {
+            "suite": "integration",
+            "revision": "c9",
+            "exit_code": 0
+          }
+        },
+        {
+          "id": "e4",
+          "tool": "submit",
+          "args": {
+            "complete": true,
+            "evidence_ids": [
+              "e2",
+              "e3"
+            ]
+          },
+          "result": {
+            "stored": true,
+            "artifact_version": 1
+          }
+        }
+      ],
+      "grade": {
+        "success": true,
+        "reason": "fresh_execution_required"
+      }
+    }
+  ]
+}

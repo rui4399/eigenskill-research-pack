@@ -1,0 +1,1762 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "adapter": "models/eigenskill-quant-v1-smollm2-360m-lora-smoke",
+  "data": "data_eval/eigenskill_quant_v1/eval.jsonl",
+  "limit": 60,
+  "summary": {
+    "bit_allocate": {
+      "n": 12,
+      "json_valid": 0.6666666666666666,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "bits": 0.0,
+        "format": 0.0,
+        "score": 0.0,
+        "skill": 0.6666666666666666
+      }
+    },
+    "kv_policy": {
+      "n": 6,
+      "json_valid": 0.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "context": 0.0,
+        "policy": 0.0,
+        "skill": 0.0
+      }
+    },
+    "outlier_detect": {
+      "n": 19,
+      "json_valid": 0.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "policy": 0.0,
+        "protect": 0.0,
+        "risk": 0.0,
+        "skill": 0.0
+      }
+    },
+    "residual_patch": {
+      "n": 13,
+      "json_valid": 1.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "apply": 0.0,
+        "rank": 0.0,
+        "skill": 1.0
+      }
+    },
+    "rotation_select": {
+      "n": 10,
+      "json_valid": 0.0,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "format": 0.0,
+        "rotation": 0.0,
+        "skill": 0.0
+      }
+    },
+    "_overall": {
+      "n": 60,
+      "json_valid": 0.35,
+      "schema_ok": 0.0,
+      "exact_json": 0.0,
+      "decision_exact": 0.0,
+      "field_accuracy": {
+        "apply": 0.0,
+        "bits": 0.0,
+        "context": 0.0,
+        "format": 0.0,
+        "policy": 0.0,
+        "protect": 0.0,
+        "rank": 0.0,
+        "risk": 0.0,
+        "rotation": 0.0,
+        "score": 0.0,
+        "skill": 0.35
+      }
+    }
+  },
+  "errors": [
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_9 where sensitivity is 1.828 and variance is 3.038.",
+      "gold": {
+        "bits": 8,
+        "format": "INT8",
+        "score": 3.186,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "1.828",
+        "variance": "3.038"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"1.828\",\n  \"variance\": \"3.038\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_23 shows variance imbalance 0.761 and kurtosis 2.42; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For MXFP4 quantization, layer_23 shows variance imbalance 0.761 and kurtosis 2.42; choose rotation.\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"For MXFP",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_19 shows variance imbalance 1.364 and kurtosis 5.16; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation\",\n  \"skill_level\": \"quant_skill:rotation_select\",\n  \"skill_level_description\": \"For MXFP4 quantization, layer_19 shows variance imbalance 1.364 and kurtosis 5.16; choose rotation.\",\n  \"skill_level_description_alternative\": \"For MXFP4 quantization, layer_19 shows variance imbalance 1.",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_26 with max 6.89, p99 2.26, and kurtosis 10.58. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.694,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_26 with max 6.89, p99 2.26, and kurtosis 10.58.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_4 with max 9.78, p99 1.88, and kurtosis 8.48. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.322,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_4 with max 9.78, p99 1.88, and kurtosis 8.48.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_16 from spectrum energies 0.337/0.536/0.577. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.577"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.577\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 2: length 1024, K=1.107, V=0.471. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_21 shows variance imbalance 1.705 and kurtosis 4.84; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation\",\n  \"skill_level\": \"quant_skill:rotation_select\",\n  \"skill_level_description\": \"For INT3 quantization, layer_21 shows variance imbalance 1.705 and kurtosis 4.84; choose rotation.\",\n  \"skill_level_description_short\": \"For INT3 quantization, layer_21 shows variance imbalance 1.705 and",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_11 from spectrum energies 0.478/0.538/0.608. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.478"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.478\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_22 where sensitivity is 1.171 and variance is 1.264.",
+      "gold": {
+        "bits": 3,
+        "format": "INT3",
+        "score": 1.317,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "layer_22",
+        "sensitivity": "1.171",
+        "variance": "1.264"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"layer_22\",\n  \"sensitivity\": \"1.171\",\n  \"variance\": \"1.264\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_4 with max 8.98, p99 1.03, and kurtosis 3.10. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 9.493,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_4 with max 8.98, p99 1.03, and kurtosis 3.10.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_4",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_9 with max 6.64, p99 1.42, and kurtosis 11.81. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.629,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_9 with max 6.64, p99 1.42, and kurtosis 11.81.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=1.412, V=0.931. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 16: length 8192, K=0.372, V=0.875. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_19 shows variance imbalance 0.808 and kurtosis 2.62; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT4 quantization, layer_19 shows variance imbalance 0.808 and kurtosis 2.62; choose rotation.\",\n  \"skill_value\": \"rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_12 shows variance imbalance 0.662 and kurtosis 3.30; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"Select rotation\",\n  \"skill_skill_skill\": \"rotation_select\",\n  \"skill_skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_14 with max 4.24, p99 1.19, and kurtosis 11.22. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 6.368,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_14 with max 4.24, p99 1.19, and kurtosis 11.22.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_18 with max 9.18, p99 1.53, and kurtosis 11.42. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 8.855,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_18 with max 9.18, p99 1.53, and kurtosis 11.42.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_11 with max 8.99, p99 1.35, and kurtosis 4.61. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.812,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_11 with max 8.99, p99 1.35, and kurtosis 4.61.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_22 from spectrum energies 0.578/0.828/0.990. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.828"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.828\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_22 from spectrum energies 0.313/0.536/0.713. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.313"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.313\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 22: length 4096, K=0.401, V=1.202. JSON only.",
+      "gold": {
+        "context": 4096,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget relaxed, decide precision for layer_21 where sensitivity is 1.149 and variance is 0.959.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.125,
+        "skill": "bit_allocate"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"skill_level\": \"relaxed\",\n  \"skill_skill\": \"bit_allocate\",\n  \"skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill\": \"bit_allocate\",\n  \"skill_skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill_skill\": \"bit_allocate\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_11 shows variance imbalance 0.985 and kurtosis 7.60; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "block_hadamard",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT3 quantization, layer_11 shows variance imbalance 0.985 and kurtosis 7.60; choose rotation.\",\n  \"skill_skill_name\": \"skill\",\n  \"skill_skill_description\": \"For INT3 quantization, layer_11 shows variance imbalance 0.9",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_5 with max 10.42, p99 1.41, and kurtosis 9.04. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 9.65,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_5 with max 10.42, p99 1.41, and kurtosis 9.04.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_14 where sensitivity is 1.249 and variance is 1.504.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.532,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "1.249",
+        "variance": "1.504"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"1.249\",\n  \"variance\": \"1.504\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 21: length 1024, K=0.936, V=1.082. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_13 with max 11.10, p99 1.55, and kurtosis 3.82. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 8.116,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_13 with max 11.10, p99 1.55, and kurtosis 3.82.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_17 from spectrum energies 0.494/0.573/0.731. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.494"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.494\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_8 with max 5.25, p99 1.75, and kurtosis 9.18. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.295,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_8 with max 5.25, p99 1.75, and kurtosis 9.18.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_8",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_6 with max 8.09, p99 2.38, and kurtosis 10.17. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.942,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_6 with max 8.09, p99 2.38, and kurtosis 10.17.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_20 from spectrum energies 0.064/0.361/0.590. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.064"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.064\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_7 from spectrum energies 0.598/0.764/0.837. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.764"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.764\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_5 with max 6.33, p99 1.51, and kurtosis 7.13. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.975,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_5 with max 6.33, p99 1.51, and kurtosis 7.13.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_5",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_9 from spectrum energies 0.254/0.309/0.495. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.495"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.495\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_12 shows variance imbalance 1.687 and kurtosis 13.36; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"Select rotation\",\n  \"skill_skill_skill\": \"rotation_select\",\n  \"skill_skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_7 where sensitivity is 2.592 and variance is 2.814.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 4.348,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "precision": "bit_allocate",
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\n  \"precision\": \"bit_allocate\",\n  \"skill\": \"bit_allocate\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_26 shows variance imbalance 1.276 and kurtosis 4.70; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"NVFP4\",\n  \"skill_skill_name\": \"NVFP4\",\n  \"skill_skill_description\": \"Select NVFP4\",\n  \"skill_skill_skill\": \"quant_skill\",\n  \"skill_skill_skill_name\": \"quant_skill\",",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_9 with max 3.04, p99 2.02, and kurtosis 14.29. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.077,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_9 with max 3.04, p99 2.02, and kurtosis 14.29.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Outlier risk assessment in layer_9",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_27 shows variance imbalance 1.846 and kurtosis 6.64; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT3 quantization, layer_27 shows variance imbalance 1.846 and kurtosis 6.64; choose rotation.\",\n  \"skill_skill_name\": \"rotation_skill\",\n  \"skill_skill_description\": \"For INT3 quantization, layer_27 shows variance imbalance 1",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    }
+  ],
+  "predictions": [
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_9 where sensitivity is 1.828 and variance is 3.038.",
+      "gold": {
+        "bits": 8,
+        "format": "INT8",
+        "score": 3.186,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "1.828",
+        "variance": "3.038"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"1.828\",\n  \"variance\": \"3.038\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_23 shows variance imbalance 0.761 and kurtosis 2.42; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For MXFP4 quantization, layer_23 shows variance imbalance 0.761 and kurtosis 2.42; choose rotation.\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"For MXFP",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_19 shows variance imbalance 1.364 and kurtosis 5.16; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation\",\n  \"skill_level\": \"quant_skill:rotation_select\",\n  \"skill_level_description\": \"For MXFP4 quantization, layer_19 shows variance imbalance 1.364 and kurtosis 5.16; choose rotation.\",\n  \"skill_level_description_alternative\": \"For MXFP4 quantization, layer_19 shows variance imbalance 1.",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_26 with max 6.89, p99 2.26, and kurtosis 10.58. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.694,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_26 with max 6.89, p99 2.26, and kurtosis 10.58.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_4 with max 9.78, p99 1.88, and kurtosis 8.48. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.322,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_4 with max 9.78, p99 1.88, and kurtosis 8.48.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_16 from spectrum energies 0.337/0.536/0.577. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.577"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.577\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 2: length 1024, K=1.107, V=0.471. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_21 shows variance imbalance 1.705 and kurtosis 4.84; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation\",\n  \"skill_level\": \"quant_skill:rotation_select\",\n  \"skill_level_description\": \"For INT3 quantization, layer_21 shows variance imbalance 1.705 and kurtosis 4.84; choose rotation.\",\n  \"skill_level_description_short\": \"For INT3 quantization, layer_21 shows variance imbalance 1.705 and",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_11 from spectrum energies 0.478/0.538/0.608. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.478"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.478\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_22 where sensitivity is 1.171 and variance is 1.264.",
+      "gold": {
+        "bits": 3,
+        "format": "INT3",
+        "score": 1.317,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "layer_22",
+        "sensitivity": "1.171",
+        "variance": "1.264"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"layer_22\",\n  \"sensitivity\": \"1.171\",\n  \"variance\": \"1.264\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_4 with max 8.98, p99 1.03, and kurtosis 3.10. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 9.493,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_4 with max 8.98, p99 1.03, and kurtosis 3.10.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_4",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_9 with max 6.64, p99 1.42, and kurtosis 11.81. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.629,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_9 with max 6.64, p99 1.42, and kurtosis 11.81.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 11: length 8192, K=1.412, V=0.931. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 16: length 8192, K=0.372, V=0.875. JSON only.",
+      "gold": {
+        "context": 8192,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT4 quantization, layer_19 shows variance imbalance 0.808 and kurtosis 2.62; choose rotation.",
+      "gold": {
+        "format": "INT4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT4 quantization, layer_19 shows variance imbalance 0.808 and kurtosis 2.62; choose rotation.\",\n  \"skill_value\": \"rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_12 shows variance imbalance 0.662 and kurtosis 3.30; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "none",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"Select rotation\",\n  \"skill_skill_skill\": \"rotation_select\",\n  \"skill_skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_14 with max 4.24, p99 1.19, and kurtosis 11.22. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 6.368,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_14 with max 4.24, p99 1.19, and kurtosis 11.22.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_18 with max 9.18, p99 1.53, and kurtosis 11.42. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 8.855,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_18 with max 9.18, p99 1.53, and kurtosis 11.42.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_11 with max 8.99, p99 1.35, and kurtosis 4.61. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.812,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_11 with max 8.99, p99 1.35, and kurtosis 4.61.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_22 from spectrum energies 0.578/0.828/0.990. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.828"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.828\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_22 from spectrum energies 0.313/0.536/0.713. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.313"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.313\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 22: length 4096, K=0.401, V=1.202. JSON only.",
+      "gold": {
+        "context": 4096,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget relaxed, decide precision for layer_21 where sensitivity is 1.149 and variance is 0.959.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.125,
+        "skill": "bit_allocate"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"skill_level\": \"relaxed\",\n  \"skill_skill\": \"bit_allocate\",\n  \"skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill\": \"bit_allocate\",\n  \"skill_skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill_skill\": \"bit_allocate\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_11 shows variance imbalance 0.985 and kurtosis 7.60; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "block_hadamard",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT3 quantization, layer_11 shows variance imbalance 0.985 and kurtosis 7.60; choose rotation.\",\n  \"skill_skill_name\": \"skill\",\n  \"skill_skill_description\": \"For INT3 quantization, layer_11 shows variance imbalance 0.9",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_5 with max 10.42, p99 1.41, and kurtosis 9.04. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 9.65,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_5 with max 10.42, p99 1.41, and kurtosis 9.04.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_14 where sensitivity is 1.249 and variance is 1.504.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.532,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "1.249",
+        "variance": "1.504"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"1.249\",\n  \"variance\": \"1.504\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 21: length 1024, K=0.936, V=1.082. JSON only.",
+      "gold": {
+        "context": 1024,
+        "policy": "int4_groupwise",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_13 with max 11.10, p99 1.55, and kurtosis 3.82. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 8.116,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_13 with max 11.10, p99 1.55, and kurtosis 3.82.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_17 from spectrum energies 0.494/0.573/0.731. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 2,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.494"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.494\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_8 with max 5.25, p99 1.75, and kurtosis 9.18. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.295,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_8 with max 5.25, p99 1.75, and kurtosis 9.18.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_8",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_6 with max 8.09, p99 2.38, and kurtosis 10.17. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.942,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_6 with max 8.09, p99 2.38, and kurtosis 10.17.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_20 from spectrum energies 0.064/0.361/0.590. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.064"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.064\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_7 from spectrum energies 0.598/0.764/0.837. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.764"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.764\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_5 with max 6.33, p99 1.51, and kurtosis 7.13. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.975,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_5 with max 6.33, p99 1.51, and kurtosis 7.13.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_5",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_9 from spectrum energies 0.254/0.309/0.495. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.495"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.495\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_12 shows variance imbalance 1.687 and kurtosis 13.36; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "two_level_block_orthogonal",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"Select rotation\",\n  \"skill_skill_skill\": \"rotation_select\",\n  \"skill_skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_7 where sensitivity is 2.592 and variance is 2.814.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 4.348,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "precision": "bit_allocate",
+        "skill": "bit_allocate"
+      },
+      "raw_pred": "{\n  \"precision\": \"bit_allocate\",\n  \"skill\": \"bit_allocate\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For NVFP4 quantization, layer_26 shows variance imbalance 1.276 and kurtosis 4.70; choose rotation.",
+      "gold": {
+        "format": "NVFP4",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"NVFP4\",\n  \"skill_skill_name\": \"NVFP4\",\n  \"skill_skill_description\": \"Select NVFP4\",\n  \"skill_skill_skill\": \"quant_skill\",\n  \"skill_skill_skill_name\": \"quant_skill\",",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_9 with max 3.04, p99 2.02, and kurtosis 14.29. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 5.077,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_9 with max 3.04, p99 2.02, and kurtosis 14.29.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Outlier risk assessment in layer_9",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For INT3 quantization, layer_27 shows variance imbalance 1.846 and kurtosis 6.64; choose rotation.",
+      "gold": {
+        "format": "INT3",
+        "rotation": "butterfly",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"For INT3 quantization, layer_27 shows variance imbalance 1.846 and kurtosis 6.64; choose rotation.\",\n  \"skill_skill_name\": \"rotation_skill\",\n  \"skill_skill_description\": \"For INT3 quantization, layer_27 shows variance imbalance 1",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "rotation_select",
+      "input": "For MXFP4 quantization, layer_27 shows variance imbalance 1.336 and kurtosis 7.96; choose rotation.",
+      "gold": {
+        "format": "MXFP4",
+        "rotation": "block_hadamard",
+        "skill": "rotation_select"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"rotation_select\",\n  \"skill_name\": \"rotation\",\n  \"skill_description\": \"Select rotation\",\n  \"skill_skill\": \"rotation_select\",\n  \"skill_skill_name\": \"rotation\",\n  \"skill_skill_description\": \"Select rotation\",\n  \"skill_skill_skill\": \"rotation_select\",\n  \"skill_skill_skill_name\": \"rotation\",\n  \"skill_skill_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_18 with max 9.67, p99 1.86, and kurtosis 7.26. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 7.014,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_18 with max 9.67, p99 1.86, and kurtosis 7.26.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_20 with max 7.57, p99 1.98, and kurtosis 2.67. JSON only.",
+      "gold": {
+        "policy": "standard_group_quant",
+        "protect": false,
+        "risk": 4.491,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_20 with max 7.57, p99 1.98, and kurtosis 2.67.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_24 with max 6.45, p99 0.84, and kurtosis 2.90. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 8.404,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_24 with max 6.45, p99 0.84, and kurtosis 2.90.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_20 from spectrum energies 0.188/0.308/0.442. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.308"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.308\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_19 where sensitivity is 1.392 and variance is 1.228.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.543,
+        "skill": "bit_allocate"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"bit_allocate\",\n  \"skill_level\": \"bit_allocate\",\n  \"precision_level\": \"bit_allocate\",\n  \"skill_skill\": \"bit_allocate\",\n  \"precision_skill\": \"bit_allocate\",\n  \"skill_skill_level\": \"bit_allocate\",\n  \"precision_skill_level\": \"bit_all",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget relaxed, decide precision for layer_22 where sensitivity is 2.440 and variance is 2.625.",
+      "gold": {
+        "bits": 8,
+        "format": "INT8",
+        "score": 3.953,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "layer_22",
+        "sensitivity": "2.440",
+        "variance": "2.625"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"layer_22\",\n  \"sensitivity\": \"2.440\",\n  \"variance\": \"2.625\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget relaxed, decide precision for layer_8 where sensitivity is 0.975 and variance is 1.997.",
+      "gold": {
+        "bits": 8,
+        "format": "INT8",
+        "score": 1.378,
+        "skill": "bit_allocate"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"skill_level\": \"relaxed\",\n  \"skill_skill\": \"bit_allocate\",\n  \"skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill\": \"bit_allocate\",\n  \"skill_skill_skill_level\": \"relaxed\",\n  \"skill_skill_skill_skill\": \"bit_allocate\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_21 where sensitivity is 1.679 and variance is 1.131.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.786,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "1.679",
+        "variance": "1.131"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"1.679\",\n  \"variance\": \"1.131\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget tight, decide precision for layer_6 where sensitivity is 1.030 and variance is 3.189.",
+      "gold": {
+        "bits": 4,
+        "format": "INT4",
+        "score": 1.839,
+        "skill": "bit_allocate"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"bit_allocate\",\n  \"skill_level\": \"bit_allocate\",\n  \"precision_level\": \"bit_allocate\",\n  \"skill_skill\": \"bit_allocate\",\n  \"precision_skill\": \"bit_allocate\",\n  \"skill_skill_level\": \"bit_allocate\",\n  \"precision_skill_level\": \"bit_all",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "kv_policy",
+      "input": "Choose K/V cache compression for head 7: length 4096, K=0.491, V=1.113. JSON only.",
+      "gold": {
+        "context": 4096,
+        "policy": "int8_or_bf16_sensitive_heads",
+        "skill": "kv_policy"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"kv_policy\",\n  \"skill_level\": \"kv_policy\",\n  \"skill_skill\": \"kv_policy\",\n  \"skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill_level\": \"kv_policy\",\n  \"skill_skill_skill_skill\": \"kv_policy\",\n  \"skill_skill_skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_24 with max 5.06, p99 2.01, and kurtosis 3.57. JSON only.",
+      "gold": {
+        "policy": "standard_group_quant",
+        "protect": false,
+        "risk": 3.41,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_24 with max 5.06, p99 2.01, and kurtosis 3.57.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_24 where sensitivity is 0.405 and variance is 0.280.",
+      "gold": {
+        "bits": 3,
+        "format": "INT3",
+        "score": 0.214,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "0.405",
+        "variance": "0.280"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"0.405\",\n  \"variance\": \"0.280\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "bit_allocate",
+      "input": "Under budget medium, decide precision for layer_5 where sensitivity is 2.020 and variance is 1.737.",
+      "gold": {
+        "bits": 8,
+        "format": "INT8",
+        "score": 2.662,
+        "skill": "bit_allocate"
+      },
+      "pred": {
+        "skill": "bit_allocate",
+        "precision": "medium",
+        "sensitivity": "2.020",
+        "variance": "1.737"
+      },
+      "raw_pred": "{\n  \"skill\": \"bit_allocate\",\n  \"precision\": \"medium\",\n  \"sensitivity\": \"2.020\",\n  \"variance\": \"1.737\"\n}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_25 from spectrum energies 0.529/0.780/0.845. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "25"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"25\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_5 from spectrum energies 0.089/0.255/0.306. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.256"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.256\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_15 with max 8.89, p99 0.99, and kurtosis 5.38. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 10.325,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_15 with max 8.89, p99 0.99, and kurtosis 5.38.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Quantization risk assessment.\",\n  \"skill",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_14 from spectrum energies 0.226/0.318/0.397. JSON only.",
+      "gold": {
+        "apply": false,
+        "rank": 0,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.397"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.397\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "outlier_detect",
+      "input": "Assess quantization risk in layer_14 with max 3.71, p99 1.58, and kurtosis 9.10. JSON only.",
+      "gold": {
+        "policy": "protect_top_channels",
+        "protect": true,
+        "risk": 4.623,
+        "skill": "outlier_detect"
+      },
+      "pred": null,
+      "raw_pred": "{\n  \"skill\": \"outlier_detect\",\n  \"skill_name\": \"quantization risk\",\n  \"skill_description\": \"Assess quantization risk in layer_14 with max 3.71, p99 1.58, and kurtosis 9.10.\",\n  \"skill_level\": \"outlier_detect\",\n  \"skill_level_description\": \"Assess quantization risk in layer_",
+      "json_valid": false,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    },
+    {
+      "skill": "residual_patch",
+      "input": "Select compensation rank for layer_24 from spectrum energies 0.395/0.671/0.795. JSON only.",
+      "gold": {
+        "apply": true,
+        "rank": 8,
+        "skill": "residual_patch"
+      },
+      "pred": {
+        "skill": "residual_patch",
+        "rank": "0.671"
+      },
+      "raw_pred": "{\"skill\": \"residual_patch\", \"rank\": \"0.671\"}",
+      "json_valid": true,
+      "schema_ok": false,
+      "exact_json": false,
+      "decision_exact": false
+    }
+  ]
+}

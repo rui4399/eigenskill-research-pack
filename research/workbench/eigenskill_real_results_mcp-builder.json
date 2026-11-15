@@ -1,0 +1,28 @@
+{
+  "model": "/mnt/d/Desktop/量化/EigenSkill-Q/models/eigenskill-smollm2-360m-merged-fp16",
+  "pretrained_model_required": true,
+  "skill_file": "/mnt/c/Users/18042/Documents/Codex/2026-05-12/codex-skills-planning-with-files-ralph/anthropics-skills-src/skills/mcp-builder/SKILL.md",
+  "device": "cuda",
+  "layer": 16,
+  "conditions": {
+    "skill": {
+      "count": 4,
+      "mean_margin": -3.885986328125
+    },
+    "no_skill": {
+      "count": 4,
+      "mean_margin": 5.190673828125
+    },
+    "control": {
+      "count": 4,
+      "mean_margin": 3.10693359375
+    }
+  },
+  "skill_split_half_cosine": 0.9999997615814209,
+  "equal_norm_intervention": {
+    "targeted_delta_margin": 0.102294921875,
+    "random_delta_margin": -0.115966796875,
+    "norm": 1.0
+  },
+  "claim_boundary": "Results are valid only if this run loads the named pretrained checkpoint; no synthetic fallback exists."
+}

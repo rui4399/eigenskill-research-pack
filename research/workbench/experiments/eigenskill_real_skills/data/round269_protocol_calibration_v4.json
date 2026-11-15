@@ -1,0 +1,253 @@
+{
+  "version": "r269-interface-v4",
+  "tasks": [
+    {
+      "domain": "debugging",
+      "difficulty": "easy",
+      "task": "cal269-first_even",
+      "signature": "first_even(xs)",
+      "description": "Return first even integer or None.",
+      "gold": "def first_even(xs):\n    return next((x for x in xs if x%2==0),None)\n",
+      "mutant": "def first_even(xs):\n    return next((x for x in xs if x%2),None)\n",
+      "hidden_tests": "assert solution.first_even([3,4,6])==4\nassert solution.first_even([1,3]) is None"
+    },
+    {
+      "domain": "debugging",
+      "difficulty": "easy",
+      "task": "cal269-safe_index",
+      "signature": "safe_index(xs,i)",
+      "description": "Return xs[i] if i is a valid nonnegative index, else None.",
+      "gold": "def safe_index(xs,i):\n    return xs[i] if 0<=i<len(xs) else None\n",
+      "mutant": "def safe_index(xs,i):\n    return xs[i] if i<len(xs) else None\n",
+      "hidden_tests": "assert solution.safe_index([8],-1) is None\nassert solution.safe_index([8],0)==8"
+    },
+    {
+      "domain": "debugging",
+      "difficulty": "medium",
+      "task": "cal269-first_change",
+      "signature": "first_change(xs)",
+      "description": "Return index of first adjacent change, or None if there is no change.",
+      "gold": "def first_change(xs):\n    return next((i for i in range(1,len(xs)) if xs[i]!=xs[i-1]),None)\n",
+      "mutant": "def first_change(xs):\n    return next((i for i in range(1,len(xs)) if xs[i]==xs[i-1]),None)\n",
+      "hidden_tests": "assert solution.first_change([1,1,2,2])==2\nassert solution.first_change([1]) is None"
+    },
+    {
+      "domain": "debugging",
+      "difficulty": "medium",
+      "task": "cal269-clamped_slice",
+      "signature": "clamped_slice(xs,a,b)",
+      "description": "Return xs[max(0,a):max(0,b)] except if b<a return empty list.",
+      "gold": "def clamped_slice(xs,a,b):\n    return [] if b<a else xs[max(0,a):max(0,b)]\n",
+      "mutant": "def clamped_slice(xs,a,b):\n    return xs[a:b]\n",
+      "hidden_tests": "assert solution.clamped_slice([1,2,3],-2,2)==[1,2]\nassert solution.clamped_slice([1,2,3],2,1)==[]"
+    },
+    {
+      "domain": "debugging",
+      "difficulty": "hard",
+      "task": "cal269-longest_run",
+      "signature": "longest_run(xs)",
+      "description": "Return the length of the longest contiguous run of equal integers; empty list gives 0.",
+      "gold": "def longest_run(xs):\n    best=0; cur=0; previous=None\n    for x in xs:\n        cur=cur+1 if cur and x==previous else 1\n        best=max(best,cur); previous=x\n    return best\n",
+      "mutant": "def longest_run(xs):\n    return max((xs.count(x) for x in xs),default=0)\n",
+      "hidden_tests": "assert solution.longest_run([1,2,1,1])==2\nassert solution.longest_run([])==0"
+    },
+    {
+      "domain": "debugging",
+      "difficulty": "hard",
+      "task": "cal269-merge_spans",
+      "signature": "merge_spans(spans)",
+      "description": "Input sorted inclusive integer intervals [start,end]. Merge intervals that overlap or touch at adjacent integers. Return list of tuples.",
+      "gold": "def merge_spans(spans):\n    out=[]\n    for a,b in spans:\n        if out and a<=out[-1][1]+1: out[-1]=(out[-1][0],max(out[-1][1],b))\n        else: out.append((a,b))\n    return out\n",
+      "mutant": "def merge_spans(spans):\n    return list(spans)\n",
+      "hidden_tests": "assert solution.merge_spans([(1,2),(3,4),(8,9)])==[(1,4),(8,9)]\nassert solution.merge_spans([])==[]"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "easy",
+      "task": "cal269-all_pass",
+      "signature": "all_pass(statuses)",
+      "description": "Return True iff nonempty list contains only PASS strings.",
+      "gold": "def all_pass(statuses):\n    return bool(statuses) and all(s==\"PASS\" for s in statuses)\n",
+      "mutant": "def all_pass(statuses):\n    return all(s==\"PASS\" for s in statuses)\n",
+      "hidden_tests": "assert solution.all_pass([]) is False\nassert solution.all_pass([\"PASS\"]) is True\nassert solution.all_pass([\"FAIL\"]) is False"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "easy",
+      "task": "cal269-exact_version",
+      "signature": "exact_version(expected,observed)",
+      "description": "Return True iff both nonempty strings match exactly, including case.",
+      "gold": "def exact_version(expected,observed):\n    return bool(expected) and bool(observed) and expected==observed\n",
+      "mutant": "def exact_version(expected,observed):\n    return expected.lower()==observed.lower()\n",
+      "hidden_tests": "assert solution.exact_version(\"A\",\"a\") is False\nassert solution.exact_version(\"A\",\"A\") is True\nassert solution.exact_version(\"\",\"\") is False"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "medium",
+      "task": "cal269-latest_pass",
+      "signature": "latest_pass(reports)",
+      "description": "Reports are (version integer, status string). Return True iff report with largest version is PASS. Empty reports return False.",
+      "gold": "def latest_pass(reports):\n    return bool(reports) and max(reports,key=lambda r:r[0])[1]==\"PASS\"\n",
+      "mutant": "def latest_pass(reports):\n    return any(s==\"PASS\" for _,s in reports)\n",
+      "hidden_tests": "assert solution.latest_pass([(1,\"PASS\"),(2,\"FAIL\")]) is False\nassert solution.latest_pass([(1,\"FAIL\"),(2,\"PASS\")]) is True\nassert solution.latest_pass([]) is False"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "medium",
+      "task": "cal269-required_pass",
+      "signature": "required_pass(required,reports)",
+      "description": "Return True iff each required ID has PASS in reports mapping; extra IDs allowed.",
+      "gold": "def required_pass(required,reports):\n    return all(reports.get(k)==\"PASS\" for k in required)\n",
+      "mutant": "def required_pass(required,reports):\n    return all(k in reports for k in required)\n",
+      "hidden_tests": "assert solution.required_pass([\"x\"],{\"x\":\"PASS\",\"y\":\"FAIL\"}) is True\nassert solution.required_pass([\"x\"],{\"x\":\"FAIL\"}) is False"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "hard",
+      "task": "cal269-ordered_approval",
+      "signature": "ordered_approval(events)",
+      "description": "Events are (stage,time) tuples; require latest build before latest test before latest approve. Missing stage rejects.",
+      "gold": "def ordered_approval(events):\n    pos={}\n    for stage,t in events: pos[stage]=max(t,pos.get(stage,t))\n    return all(s in pos for s in (\"build\",\"test\",\"approve\")) and pos[\"build\"]<pos[\"test\"]<pos[\"approve\"]\n",
+      "mutant": "def ordered_approval(events):\n    return all(s in [x[0] for x in events] for s in (\"build\",\"test\",\"approve\"))\n",
+      "hidden_tests": "assert solution.ordered_approval([(\"build\",1),(\"test\",2),(\"approve\",3)]) is True\nassert solution.ordered_approval([(\"build\",1),(\"test\",2),(\"approve\",3),(\"build\",4)]) is False"
+    },
+    {
+      "domain": "verification",
+      "difficulty": "hard",
+      "task": "cal269-fresh_distinct",
+      "signature": "fresh_distinct(records,now,ttl,k)",
+      "description": "Records are (voter,timestamp,approved). Return True iff at least k distinct approved voters have timestamp between now-ttl and now inclusive.",
+      "gold": "def fresh_distinct(records,now,ttl,k):\n    return len({v for v,t,ok in records if ok and now-ttl<=t<=now})>=k\n",
+      "mutant": "def fresh_distinct(records,now,ttl,k):\n    return sum(ok for v,t,ok in records)>=k\n",
+      "hidden_tests": "assert solution.fresh_distinct([(\"a\",9,True),(\"a\",9,True)],10,3,2) is False\nassert solution.fresh_distinct([(\"a\",9,True),(\"b\",10,True)],10,3,2) is True"
+    },
+    {
+      "domain": "property",
+      "difficulty": "easy",
+      "task": "cal269-reverse_copy",
+      "signature": "reverse_copy(xs)",
+      "description": "Return a reversed new list, without mutating xs.",
+      "gold": "def reverse_copy(xs):\n    return list(reversed(xs))\n",
+      "mutant": "def reverse_copy(xs):\n    return xs.reverse()\n",
+      "hidden_tests": "a=[1,2]; assert solution.reverse_copy(a)==[2,1] and a==[1,2]\nassert solution.reverse_copy([])==[]"
+    },
+    {
+      "domain": "property",
+      "difficulty": "easy",
+      "task": "cal269-is_prefix",
+      "signature": "is_prefix(a,b)",
+      "description": "Return True iff list a is prefix of list b.",
+      "gold": "def is_prefix(a,b):\n    return b[:len(a)]==a\n",
+      "mutant": "def is_prefix(a,b):\n    return all(x in b for x in a)\n",
+      "hidden_tests": "assert solution.is_prefix([1],[1,2]) is True\nassert solution.is_prefix([2],[1,2]) is False"
+    },
+    {
+      "domain": "property",
+      "difficulty": "medium",
+      "task": "cal269-rotate_left",
+      "signature": "rotate_left(xs,k)",
+      "description": "Return new list rotated left by k places; k is nonnegative. Empty list returns [].",
+      "gold": "def rotate_left(xs,k):\n    return xs[k%len(xs):]+xs[:k%len(xs)] if xs else []\n",
+      "mutant": "def rotate_left(xs,k):\n    return xs[k:]+xs[:k]\n",
+      "hidden_tests": "assert solution.rotate_left([1,2,3],4)==[2,3,1]\nassert solution.rotate_left([],4)==[]"
+    },
+    {
+      "domain": "property",
+      "difficulty": "medium",
+      "task": "cal269-stable_unique",
+      "signature": "stable_unique(xs)",
+      "description": "Remove duplicate integers retaining FIRST occurrence and original order.",
+      "gold": "def stable_unique(xs):\n    return list(dict.fromkeys(xs))\n",
+      "mutant": "def stable_unique(xs):\n    return sorted(set(xs))\n",
+      "hidden_tests": "assert solution.stable_unique([3,1,3,2])==[3,1,2]\nassert solution.stable_unique([])==[]"
+    },
+    {
+      "domain": "property",
+      "difficulty": "hard",
+      "task": "cal269-last_unique",
+      "signature": "last_unique(xs)",
+      "description": "Retain LAST occurrence of each integer, in order of last occurrences.",
+      "gold": "def last_unique(xs):\n    return [x for i,x in enumerate(xs) if x not in xs[i+1:]]\n",
+      "mutant": "def last_unique(xs):\n    return list(dict.fromkeys(xs))\n",
+      "hidden_tests": "assert solution.last_unique([1,2,1,3,2])==[1,3,2]\nassert solution.last_unique([])==[]"
+    },
+    {
+      "domain": "property",
+      "difficulty": "hard",
+      "task": "cal269-multiset_remove",
+      "signature": "multiset_remove(a,b)",
+      "description": "For each value of b, remove its earliest remaining occurrence from list a if present; preserve order.",
+      "gold": "def multiset_remove(a,b):\n    out=list(a)\n    for x in b:\n        if x in out: out.remove(x)\n    return out\n",
+      "mutant": "def multiset_remove(a,b):\n    return [x for x in a if x not in b]\n",
+      "hidden_tests": "assert solution.multiset_remove([1,2,1,3],[1])==[2,1,3]\nassert solution.multiset_remove([1],[2])==[1]"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "easy",
+      "task": "cal269-has_capability",
+      "signature": "has_capability(caps,name)",
+      "description": "Return True iff name is a key in caps dict, even if its value is empty.",
+      "gold": "def has_capability(caps,name):\n    return name in caps\n",
+      "mutant": "def has_capability(caps,name):\n    return bool(caps.get(name))\n",
+      "hidden_tests": "assert solution.has_capability({\"tools\":{}},\"tools\") is True\nassert solution.has_capability({},\"tools\") is False"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "easy",
+      "task": "cal269-reply_id",
+      "signature": "reply_id(reply)",
+      "description": "Return value of id key, or None if missing.",
+      "gold": "def reply_id(reply):\n    return reply.get(\"id\")\n",
+      "mutant": "def reply_id(reply):\n    return reply[\"id\"]\n",
+      "hidden_tests": "assert solution.reply_id({}) is None\nassert solution.reply_id({\"id\":0})==0"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "medium",
+      "task": "cal269-text_content",
+      "signature": "text_content(blocks)",
+      "description": "Return list of text values for blocks whose type is exactly text; ignore other blocks.",
+      "gold": "def text_content(blocks):\n    return [b[\"text\"] for b in blocks if b.get(\"type\")==\"text\"]\n",
+      "mutant": "def text_content(blocks):\n    return [b[\"text\"] for b in blocks]\n",
+      "hidden_tests": "assert solution.text_content([{\"type\":\"image\"},{\"type\":\"text\",\"text\":\"ok\"}])==[\"ok\"]\nassert solution.text_content([])==[]"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "medium",
+      "task": "cal269-retryable",
+      "signature": "retryable(code,attempt,limit)",
+      "description": "Retry iff code equals -32001 or -32002 and attempt is strictly below limit.",
+      "gold": "def retryable(code,attempt,limit):\n    return code in (-32001,-32002) and attempt<limit\n",
+      "mutant": "def retryable(code,attempt,limit):\n    return code in (-32001,-32002)\n",
+      "hidden_tests": "assert solution.retryable(-32001,2,2) is False\nassert solution.retryable(-32002,1,2) is True"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "hard",
+      "task": "cal269-align_replies",
+      "signature": "align_replies(ids,replies)",
+      "description": "IDs are unique; replies are dicts id,result in arbitrary order. Return results aligned to ids; missing maps to None, duplicate reply IDs use last.",
+      "gold": "def align_replies(ids,replies):\n    mapping={r[\"id\"]:r[\"result\"] for r in replies}\n    return [mapping.get(i) for i in ids]\n",
+      "mutant": "def align_replies(ids,replies):\n    return [r[\"result\"] for r in replies]\n",
+      "hidden_tests": "assert solution.align_replies([1,2],[{\"id\":2,\"result\":\"b\"},{\"id\":1,\"result\":\"a\"}])==[\"a\",\"b\"]\nassert solution.align_replies([1],[{\"id\":1,\"result\":1},{\"id\":1,\"result\":2}])==[2]"
+    },
+    {
+      "domain": "mcp",
+      "difficulty": "hard",
+      "task": "cal269-page_cycle",
+      "signature": "page_cycle(pages)",
+      "description": "Pages are (cursor,next_cursor) pairs. Return True iff following next_cursor from None reaches None without repeating any non-None cursor; missing next page fails.",
+      "gold": "def page_cycle(pages):\n    mapping=dict(pages); cursor=None; seen=set()\n    if cursor not in mapping: return False\n    while True:\n        nxt=mapping[cursor]\n        if nxt is None: return True\n        if nxt in seen or nxt not in mapping: return False\n        seen.add(nxt); cursor=nxt\n",
+      "mutant": "def page_cycle(pages):\n    return True\n",
+      "hidden_tests": "assert solution.page_cycle([(None,\"a\"),(\"a\",None)]) is True\nassert solution.page_cycle([(None,\"a\"),(\"a\",\"a\")]) is False"
+    }
+  ],
+  "interfaces": {
+    "strict": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.",
+    "canonical": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected."
+  },
+  "scope": "24 new authored development calibration tasks; not independently reviewed; no Skill efficacy test",
+  "independent_review": false,
+  "protocol_sha256": "7cd7f302f4b4577c48ba306f8edec33aba2e301872fbd3a9501066e6c6a848a8",
+  "max_new_tokens": 768
+}

@@ -1,0 +1,1 @@
+Repair can_acquire(now,owner,expires,requester). owner is None for no lock. Otherwise the lock can be acquired if now>=expires, or renewed by the same requester before expiration. Different requesters cannot acquire an unexpired lock. Time values are integers.

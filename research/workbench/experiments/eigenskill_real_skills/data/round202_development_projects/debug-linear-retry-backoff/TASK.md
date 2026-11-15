@@ -1,0 +1,1 @@
+Repair retry_delay(attempt,base,cap,jitter). attempt is a nonnegative integer and base, cap, jitter are nonnegative numbers. Compute min(cap, base * 2**attempt) + jitter. The cap applies before adding jitter. No rounding.

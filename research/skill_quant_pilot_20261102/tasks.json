@@ -1,0 +1,100 @@
+[
+  {
+    "id": "F1-0",
+    "family": "F1",
+    "prompt": "Return only JSON with keys name (string), count (integer), enabled (boolean). Remove other keys. Repair: {\"name\": \"oak\", \"count\": \"7\", \"enabled\": \"true\", \"debug\": \"remove\"}",
+    "expected": {
+      "name": "oak",
+      "count": 7,
+      "enabled": true
+    }
+  },
+  {
+    "id": "F2-0",
+    "family": "F2",
+    "prompt": "Parcel A provisional mass was 2.5 kg. Final correction: 1.2 kg, recorded on 3 March 2026. Parcel B weighs 9 kg. Return only JSON with mass_g (integer) and date (YYYY-MM-DD) for final parcel A.",
+    "expected": {
+      "mass_g": 1200,
+      "date": "2026-03-03"
+    }
+  },
+  {
+    "id": "F3-0",
+    "family": "F3",
+    "prompt": "Use tools to sum amount for active records and submit total. Tools: list_records args {}; submit args {total: integer}. Each action must be JSON with tool and args keys.",
+    "rows": [
+      {
+        "id": "a",
+        "active": true,
+        "amount": 4
+      },
+      {
+        "id": "b",
+        "active": false,
+        "amount": 99
+      },
+      {
+        "id": "c",
+        "active": true,
+        "amount": 9
+      }
+    ],
+    "expected": 13
+  },
+  {
+    "id": "F4-0",
+    "family": "F4",
+    "prompt": "Fetch all pages, retry transient errors, sum values once per unique id, then submit total. Tools: fetch args {cursor: string}, initial cursor start; submit args {total: integer}. Each action must be JSON with tool and args keys.",
+    "expected": 12,
+    "offset": 0
+  },
+  {
+    "id": "F1-1",
+    "family": "F1",
+    "prompt": "Return only JSON with keys name (string), count (integer), enabled (boolean). Remove other keys. Repair: {\"name\": \"pine\", \"count\": \"8\", \"enabled\": \"false\", \"debug\": \"remove\"}",
+    "expected": {
+      "name": "pine",
+      "count": 8,
+      "enabled": false
+    }
+  },
+  {
+    "id": "F2-1",
+    "family": "F2",
+    "prompt": "Parcel A provisional mass was 2.5 kg. Final correction: 1.3 kg, recorded on 4 March 2026. Parcel B weighs 9 kg. Return only JSON with mass_g (integer) and date (YYYY-MM-DD) for final parcel A.",
+    "expected": {
+      "mass_g": 1300,
+      "date": "2026-03-04"
+    }
+  },
+  {
+    "id": "F3-1",
+    "family": "F3",
+    "prompt": "Use tools to sum amount for active records and submit total. Tools: list_records args {}; submit args {total: integer}. Each action must be JSON with tool and args keys.",
+    "rows": [
+      {
+        "id": "a",
+        "active": true,
+        "amount": 5
+      },
+      {
+        "id": "b",
+        "active": false,
+        "amount": 99
+      },
+      {
+        "id": "c",
+        "active": true,
+        "amount": 10
+      }
+    ],
+    "expected": 15
+  },
+  {
+    "id": "F4-1",
+    "family": "F4",
+    "prompt": "Fetch all pages, retry transient errors, sum values once per unique id, then submit total. Tools: fetch args {cursor: string}, initial cursor start; submit args {total: integer}. Each action must be JSON with tool and args keys.",
+    "expected": 14,
+    "offset": 1
+  }
+]

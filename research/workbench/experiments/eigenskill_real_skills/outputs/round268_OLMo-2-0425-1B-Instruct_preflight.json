@@ -1,0 +1,267 @@
+{
+  "model": "OLMo-2-0425-1B-Instruct",
+  "jobs": 32,
+  "manifest_sha256": "576d4a814ac2bddb115a955987cdcbf386d624c201cc9dbd705afcfacf10c0b9",
+  "template_sha256": "fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a",
+  "dtype": "bfloat16",
+  "quantized": false,
+  "model_generations": 0,
+  "prompts": [
+    {
+      "task": "cal268-adjacent_runs",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return consecutive run lengths, in order, for a list of integers. Empty input returns [].\nSignature: def runs(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return consecutive run lengths, in order, for a list of integers. Empty input returns [].\nSignature: def runs(xs)\n<|assistant|>\n",
+      "prompt_tokens": 80,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-adjacent_runs",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return consecutive run lengths, in order, for a list of integers. Empty input returns [].\nSignature: def runs(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return consecutive run lengths, in order, for a list of integers. Empty input returns [].\nSignature: def runs(xs)\n<|assistant|>\n",
+      "prompt_tokens": 91,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-overlapping_matches",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return every starting index of needle in text, including overlaps. needle is nonempty.\nSignature: def hits(text,needle)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return every starting index of needle in text, including overlaps. needle is nonempty.\nSignature: def hits(text,needle)\n<|assistant|>\n",
+      "prompt_tokens": 92,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-overlapping_matches",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return every starting index of needle in text, including overlaps. needle is nonempty.\nSignature: def hits(text,needle)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return every starting index of needle in text, including overlaps. needle is nonempty.\nSignature: def hits(text,needle)\n<|assistant|>\n",
+      "prompt_tokens": 81,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-merge_counts",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return a new dictionary adding counts of matching keys; preserve unmatched keys. Do not mutate inputs.\nSignature: def merge(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return a new dictionary adding counts of matching keys; preserve unmatched keys. Do not mutate inputs.\nSignature: def merge(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 83,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-merge_counts",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return a new dictionary adding counts of matching keys; preserve unmatched keys. Do not mutate inputs.\nSignature: def merge(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return a new dictionary adding counts of matching keys; preserve unmatched keys. Do not mutate inputs.\nSignature: def merge(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 94,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-interval_intersection",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: a,b are half-open integer intervals (start,end), start<=end. Return intersection tuple, or None if empty.\nSignature: def intersection(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: a,b are half-open integer intervals (start,end), start<=end. Return intersection tuple, or None if empty.\nSignature: def intersection(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 102,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-interval_intersection",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: a,b are half-open integer intervals (start,end), start<=end. Return intersection tuple, or None if empty.\nSignature: def intersection(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: a,b are half-open integer intervals (start,end), start<=end. Return intersection tuple, or None if empty.\nSignature: def intersection(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 91,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-fresh_quorum",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Each record is (unique voter string, timestamp, approved boolean). Count DISTINCT approving voters with 0<=now-timestamp<=ttl. Accept if count>=k; k>=1.\nSignature: def quorum(records,now,ttl,k)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Each record is (unique voter string, timestamp, approved boolean). Count DISTINCT approving voters with 0<=now-timestamp<=ttl. Accept if count>=k; k>=1.\nSignature: def quorum(records,now,ttl,k)\n<|assistant|>\n",
+      "prompt_tokens": 106,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-fresh_quorum",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Each record is (unique voter string, timestamp, approved boolean). Count DISTINCT approving voters with 0<=now-timestamp<=ttl. Accept if count>=k; k>=1.\nSignature: def quorum(records,now,ttl,k)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Each record is (unique voter string, timestamp, approved boolean). Count DISTINCT approving voters with 0<=now-timestamp<=ttl. Accept if count>=k; k>=1.\nSignature: def quorum(records,now,ttl,k)\n<|assistant|>\n",
+      "prompt_tokens": 117,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-ordered_stages",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Events are strings. Accept iff the last occurrences of build,test,approve all exist and occur in that strict order. Other events allowed.\nSignature: def ready(events)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Events are strings. Accept iff the last occurrences of build,test,approve all exist and occur in that strict order. Other events allowed.\nSignature: def ready(events)\n<|assistant|>\n",
+      "prompt_tokens": 101,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-ordered_stages",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Events are strings. Accept iff the last occurrences of build,test,approve all exist and occur in that strict order. Other events allowed.\nSignature: def ready(events)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Events are strings. Accept iff the last occurrences of build,test,approve all exist and occur in that strict order. Other events allowed.\nSignature: def ready(events)\n<|assistant|>\n",
+      "prompt_tokens": 90,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-version_evidence",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: expected maps artifact names to versions. results maps names to (version,passed boolean). Accept iff every expected artifact has matching version and passed is True. Extras allowed.\nSignature: def certified(expected,results)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: expected maps artifact names to versions. results maps names to (version,passed boolean). Accept iff every expected artifact has matching version and passed is True. Extras allowed.\nSignature: def certified(expected,results)\n<|assistant|>\n",
+      "prompt_tokens": 97,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-version_evidence",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: expected maps artifact names to versions. results maps names to (version,passed boolean). Accept iff every expected artifact has matching version and passed is True. Extras allowed.\nSignature: def certified(expected,results)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: expected maps artifact names to versions. results maps names to (version,passed boolean). Accept iff every expected artifact has matching version and passed is True. Extras allowed.\nSignature: def certified(expected,results)\n<|assistant|>\n",
+      "prompt_tokens": 108,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-coverage_union",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: required is a list of case IDs. reports contains (case ID,status) pairs. Accept iff each required ID has at least one PASS report and no FAIL report. Extras ignored.\nSignature: def covered(required,reports)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: required is a list of case IDs. reports contains (case ID,status) pairs. Accept iff each required ID has at least one PASS report and no FAIL report. Extras ignored.\nSignature: def covered(required,reports)\n<|assistant|>\n",
+      "prompt_tokens": 112,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-coverage_union",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: required is a list of case IDs. reports contains (case ID,status) pairs. Accept iff each required ID has at least one PASS report and no FAIL report. Extras ignored.\nSignature: def covered(required,reports)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: required is a list of case IDs. reports contains (case ID,status) pairs. Accept iff each required ID has at least one PASS report and no FAIL report. Extras ignored.\nSignature: def covered(required,reports)\n<|assistant|>\n",
+      "prompt_tokens": 101,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-multiset_subtraction",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Remove from list a the earliest occurrence for each value in b if present. Preserve remaining order and do not mutate inputs.\nSignature: def subtract(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Remove from list a the earliest occurrence for each value in b if present. Preserve remaining order and do not mutate inputs.\nSignature: def subtract(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 88,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-multiset_subtraction",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Remove from list a the earliest occurrence for each value in b if present. Preserve remaining order and do not mutate inputs.\nSignature: def subtract(a,b)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Remove from list a the earliest occurrence for each value in b if present. Preserve remaining order and do not mutate inputs.\nSignature: def subtract(a,b)\n<|assistant|>\n",
+      "prompt_tokens": 99,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-stable_partition",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return (negative_list,nonnegative_list), preserving input order in each. Zero is nonnegative.\nSignature: def partition(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return (negative_list,nonnegative_list), preserving input order in each. Zero is nonnegative.\nSignature: def partition(xs)\n<|assistant|>\n",
+      "prompt_tokens": 95,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-stable_partition",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return (negative_list,nonnegative_list), preserving input order in each. Zero is nonnegative.\nSignature: def partition(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return (negative_list,nonnegative_list), preserving input order in each. Zero is nonnegative.\nSignature: def partition(xs)\n<|assistant|>\n",
+      "prompt_tokens": 84,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-composition_table",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: p,q are index permutations of equal length. Return r with r[i]=p[q[i]].\nSignature: def compose(p,q)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: p,q are index permutations of equal length. Return r with r[i]=p[q[i]].\nSignature: def compose(p,q)\n<|assistant|>\n",
+      "prompt_tokens": 87,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-composition_table",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: p,q are index permutations of equal length. Return r with r[i]=p[q[i]].\nSignature: def compose(p,q)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: p,q are index permutations of equal length. Return r with r[i]=p[q[i]].\nSignature: def compose(p,q)\n<|assistant|>\n",
+      "prompt_tokens": 98,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-deduplicate_last",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Keep only the LAST occurrence of each integer, preserving the order of those last occurrences.\nSignature: def last_unique(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Keep only the LAST occurrence of each integer, preserving the order of those last occurrences.\nSignature: def last_unique(xs)\n<|assistant|>\n",
+      "prompt_tokens": 92,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-deduplicate_last",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Keep only the LAST occurrence of each integer, preserving the order of those last occurrences.\nSignature: def last_unique(xs)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Keep only the LAST occurrence of each integer, preserving the order of those last occurrences.\nSignature: def last_unique(xs)\n<|assistant|>\n",
+      "prompt_tokens": 81,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-batch_correlation",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: ids is a list of unique integer IDs. replies is a list of dicts with id,result. Return results aligned to ids, missing IDs mapped to None. Reply order arbitrary; duplicate reply IDs use last reply.\nSignature: def correlate(ids,replies)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: ids is a list of unique integer IDs. replies is a list of dicts with id,result. Return results aligned to ids, missing IDs mapped to None. Reply order arbitrary; duplicate reply IDs use last reply.\nSignature: def correlate(ids,replies)\n<|assistant|>\n",
+      "prompt_tokens": 108,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-batch_correlation",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: ids is a list of unique integer IDs. replies is a list of dicts with id,result. Return results aligned to ids, missing IDs mapped to None. Reply order arbitrary; duplicate reply IDs use last reply.\nSignature: def correlate(ids,replies)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: ids is a list of unique integer IDs. replies is a list of dicts with id,result. Return results aligned to ids, missing IDs mapped to None. Reply order arbitrary; duplicate reply IDs use last reply.\nSignature: def correlate(ids,replies)\n<|assistant|>\n",
+      "prompt_tokens": 119,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-capability_gate",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: server is dict of capability names to dict settings. required is a list of names. Return True iff all names are PRESENT, even if their settings dict is empty.\nSignature: def available(server,required)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: server is dict of capability names to dict settings. required is a list of names. Return True iff all names are PRESENT, even if their settings dict is empty.\nSignature: def available(server,required)\n<|assistant|>\n",
+      "prompt_tokens": 109,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-capability_gate",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: server is dict of capability names to dict settings. required is a list of names. Return True iff all names are PRESENT, even if their settings dict is empty.\nSignature: def available(server,required)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: server is dict of capability names to dict settings. required is a list of names. Return True iff all names are PRESENT, even if their settings dict is empty.\nSignature: def available(server,required)\n<|assistant|>\n",
+      "prompt_tokens": 98,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-text_blocks",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: content is list of typed dict blocks. Return text fields of blocks whose type is exactly text, joined with newline. Ignore other blocks. Text fields always exist for text blocks.\nSignature: def text_only(content)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: content is list of typed dict blocks. Return text fields of blocks whose type is exactly text, joined with newline. Ignore other blocks. Text fields always exist for text blocks.\nSignature: def text_only(content)\n<|assistant|>\n",
+      "prompt_tokens": 99,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-text_blocks",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: content is list of typed dict blocks. Return text fields of blocks whose type is exactly text, joined with newline. Ignore other blocks. Text fields always exist for text blocks.\nSignature: def text_only(content)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: content is list of typed dict blocks. Return text fields of blocks whose type is exactly text, joined with newline. Ignore other blocks. Text fields always exist for text blocks.\nSignature: def text_only(content)\n<|assistant|>\n",
+      "prompt_tokens": 110,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-retry_policy",
+      "interface": "canonical",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return True iff code is -32001 or -32002 AND attempt < limit. attempt,limit are nonnegative integers.\nSignature: def retryable(code,attempt,limit)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source OR exactly one complete Python fenced block. Optional explanation outside that block is permitted. Multiple or incomplete blocks are rejected.\nTask: Return True iff code is -32001 or -32002 AND attempt < limit. attempt,limit are nonnegative integers.\nSignature: def retryable(code,attempt,limit)\n<|assistant|>\n",
+      "prompt_tokens": 103,
+      "context_budget": 4096
+    },
+    {
+      "task": "cal268-retry_policy",
+      "interface": "strict",
+      "user": "Implement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return True iff code is -32001 or -32002 AND attempt < limit. attempt,limit are nonnegative integers.\nSignature: def retryable(code,attempt,limit)",
+      "prompt": "<|endoftext|><|user|>\nImplement the complete solution.py preserving the specified function signature. Do not access files, processes or network. Return raw Python source or exactly one Python fenced block, without any surrounding text.\nTask: Return True iff code is -32001 or -32002 AND attempt < limit. attempt,limit are nonnegative integers.\nSignature: def retryable(code,attempt,limit)\n<|assistant|>\n",
+      "prompt_tokens": 92,
+      "context_budget": 4096
+    }
+  ]
+}

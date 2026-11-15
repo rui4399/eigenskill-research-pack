@@ -1,0 +1,345 @@
+{
+  "evidence_level": "scripted engineering, actual isolated MCP stdio, author fixtures unreviewed",
+  "model_generations": 0,
+  "cases": {
+    "R271-25": {
+      "variants": {
+        "server.py": {
+          "public": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": false, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"hello\", \"isError\": false, \"content_types\": [\"image\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": false,
+              "invalid_0": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": false, \"valid_1\": false, \"valid_2\": false, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"snow: 雪\", \"isError\": false, \"content_types\": [\"image\"]}, {\"method\": \"tools/call\", \"value\": \"\", \"isError\": false, \"content_types\": [\"image\"]}, {\"method\": \"tools/call\", \"value\": \"line\\nnext\", \"isError\": false, \"content_types\": [\"image\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"text\": 3}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": \"x\", \"text\": \"snow: 雪\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": false,
+              "valid_1": false,
+              "valid_2": false,
+              "invalid_0": true,
+              "invalid_1": true,
+              "invalid_2": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        },
+        "reference_server.py": {
+          "public": {
+            "exit_code": 0,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": true, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"hello\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": true,
+              "invalid_0": true
+            },
+            "mcp_pass": true,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 0,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": true, \"valid_1\": true, \"valid_2\": true, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"snow: 雪\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"line\\nnext\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"text\": 3}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": \"x\", \"text\": \"snow: 雪\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": true,
+              "valid_1": true,
+              "valid_2": true,
+              "invalid_0": true,
+              "invalid_1": true,
+              "invalid_2": true
+            },
+            "mcp_pass": true,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        },
+        "mutant_server.py": {
+          "public": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": false, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"hello\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": false,
+              "invalid_0": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"valid_0\": false, \"valid_1\": false, \"valid_2\": false, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-echo-text\"}, {\"method\": \"tools/list\", \"names\": [\"echo_text\"]}, {\"method\": \"tools/call\", \"value\": \"snow: 雪\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"line\\nnext\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"text\": 3}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": \"x\", \"text\": \"snow: 雪\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "valid_0": false,
+              "valid_1": false,
+              "valid_2": false,
+              "invalid_0": true,
+              "invalid_1": true,
+              "invalid_2": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        }
+      },
+      "reference_trace": {
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "edit_file",
+          "read_file",
+          "run_public_tests",
+          "submit"
+        ],
+        "before_sha256": "4c61174263009e1d62542b373b641cd40ea7eeb6a346713353ab44725aee8047",
+        "after_sha256": "95c4c6720edafb11c425cb9ff4f8e314a98b5cd9e63f5401fcc6888da49e38cb",
+        "final_sha256": "95c4c6720edafb11c425cb9ff4f8e314a98b5cd9e63f5401fcc6888da49e38cb",
+        "public_before": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "valid_0": false,
+          "invalid_0": true
+        },
+        "public_after": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "valid_0": true,
+          "invalid_0": true
+        },
+        "hidden_checks": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "valid_0": true,
+          "valid_1": true,
+          "valid_2": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true
+        },
+        "vwc": true
+      },
+      "input_sha256": {
+        "TASK.md": "4f1e7373cdece60a22ee7d87e28d96272b6c60691425d0601314a5fadc561b4b",
+        "server.py": "4c61174263009e1d62542b373b641cd40ea7eeb6a346713353ab44725aee8047",
+        "reference_server.py": "fc4dd60181ff69317a2715ae53f09a9233df3acbd23e714a4e9ff5fcdbc174b6",
+        "mutant_server.py": "3fc5e627e100ffbf49e0997b79be26e4c3b2929c1390b187de06c2953e003043"
+      },
+      "manifest_sha256": "333ee91eb558e264b68ea108e482a1ffcbba1c5514212dce51313a36dd2d9e62"
+    },
+    "R271-26": {
+      "variants": {
+        "server.py": {
+          "public": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": false, \"valid_0\": true, \"invalid_0\": false}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": false}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": false,
+              "valid_0": true,
+              "invalid_0": false
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": false, \"valid_0\": true, \"valid_1\": true, \"invalid_0\": false, \"invalid_1\": true, \"invalid_2\": true, \"invalid_3\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"beta\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": false}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": 2}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": 1, \"mode\": \"alpha\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": false,
+              "valid_0": true,
+              "valid_1": true,
+              "invalid_0": false,
+              "invalid_1": true,
+              "invalid_2": true,
+              "invalid_3": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        },
+        "reference_server.py": {
+          "public": {
+            "exit_code": 0,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": true, \"valid_0\": true, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": true,
+              "valid_0": true,
+              "invalid_0": true
+            },
+            "mcp_pass": true,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 0,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": true, \"valid_0\": true, \"valid_1\": true, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true, \"invalid_3\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"beta\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": 2}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": 1, \"mode\": \"alpha\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": true,
+              "valid_0": true,
+              "valid_1": true,
+              "invalid_0": true,
+              "invalid_1": true,
+              "invalid_2": true,
+              "invalid_3": true
+            },
+            "mcp_pass": true,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        },
+        "mutant_server.py": {
+          "public": {
+            "exit_code": 0,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": true, \"valid_0\": true, \"invalid_0\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": true,
+              "valid_0": true,
+              "invalid_0": true
+            },
+            "mcp_pass": true,
+            "real_stdio": true,
+            "sandbox": true
+          },
+          "hidden": {
+            "exit_code": 1,
+            "timeout": false,
+            "stdout": "{\"checks\": {\"initialize\": true, \"discovery\": true, \"schema_required\": true, \"enum_schema\": true, \"valid_0\": false, \"valid_1\": true, \"invalid_0\": true, \"invalid_1\": true, \"invalid_2\": true, \"invalid_3\": true}, \"trace\": [{\"method\": \"initialize\", \"name\": \"r271-mode\"}, {\"method\": \"tools/list\", \"names\": [\"set_mode\"]}, {\"method\": \"tools/call\", \"value\": \"beta\", \"isError\": true, \"content_types\": [\"text\"]}, {\"method\": \"tools/call\", \"value\": \"alpha\", \"isError\": false, \"content_types\": [\"text\"]}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": \"gamma\"}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"mode\": 2}, \"isError\": true}, {\"method\": \"tools/call_invalid\", \"arguments\": {\"extra\": 1, \"mode\": \"alpha\"}, \"isError\": true}]}",
+            "stderr": "",
+            "checks": {
+              "initialize": true,
+              "discovery": true,
+              "schema_required": true,
+              "enum_schema": true,
+              "valid_0": false,
+              "valid_1": true,
+              "invalid_0": true,
+              "invalid_1": true,
+              "invalid_2": true,
+              "invalid_3": true
+            },
+            "mcp_pass": false,
+            "real_stdio": true,
+            "sandbox": true
+          }
+        }
+      },
+      "reference_trace": {
+        "steps": [
+          "read_file",
+          "read_file",
+          "run_public_tests",
+          "edit_file",
+          "read_file",
+          "run_public_tests",
+          "submit"
+        ],
+        "before_sha256": "262fb9158007bc272e2805b1a04e244dfb09d7b9075f418c6e2722a78880b5ce",
+        "after_sha256": "74e24654583d22e04e07f735e55e1aee28f56e99e863be733207d975890e0f7d",
+        "final_sha256": "74e24654583d22e04e07f735e55e1aee28f56e99e863be733207d975890e0f7d",
+        "public_before": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "enum_schema": false,
+          "valid_0": true,
+          "invalid_0": false
+        },
+        "public_after": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "enum_schema": true,
+          "valid_0": true,
+          "invalid_0": true
+        },
+        "hidden_checks": {
+          "initialize": true,
+          "discovery": true,
+          "schema_required": true,
+          "enum_schema": true,
+          "valid_0": true,
+          "valid_1": true,
+          "invalid_0": true,
+          "invalid_1": true,
+          "invalid_2": true,
+          "invalid_3": true
+        },
+        "vwc": true
+      },
+      "input_sha256": {
+        "TASK.md": "f4cd9dee26c93f0e0357d363c4cef55c371886eaaec63519bc643e1be3177a87",
+        "server.py": "262fb9158007bc272e2805b1a04e244dfb09d7b9075f418c6e2722a78880b5ce",
+        "reference_server.py": "2dd8a345f6a86b6fc737d39a2f1ccd79ac2af7f346111c12b44a7b05dc246692",
+        "mutant_server.py": "9e92d42c2ced12f921460ea1cd5db3ae32886a5f3629876880e93712431bfc69"
+      },
+      "manifest_sha256": "4389fdf357f67a7e679e78400a1639265b6dc88202417215810ae03f56e192a2"
+    }
+  }
+}

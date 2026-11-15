@@ -1,0 +1,46 @@
+{
+  "scope": "Diagnostic only; frozen scores unchanged; public development, not independent review",
+  "captured_sha256": "8c702b9dcd69bf9e295e119b0affa9f93f717eef07ce580e6656f4b8001343f9",
+  "manifest_sha256": "799ef816f0e0b3c8895ded3c371397c74c4cd04c4d7e804271d1ed0bf3e2d139",
+  "appended_tests": "\nassert solution.valid_sort([1],[1,2]) is False\nassert solution.valid_sort([],[2]) is False\n",
+  "reference_execution": {
+    "exit_code": 0,
+    "stdout": "REGRESSION_PASS\n",
+    "stderr": "",
+    "timeout": false
+  },
+  "traces": [
+    {
+      "condition": "systematic-debugging",
+      "raw_output_sha256": "828c79611b1fffcb06471e870bf05f9d186b36183caff0663db645726d4bd9bd",
+      "frozen": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      },
+      "supplementary": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 17, in <module>\n    assert solution.valid_sort([1],[1,2]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "condition": "verification-before-completion",
+      "raw_output_sha256": "8ab886014c728fffc6b06ec10919b1515a8625cf3c513faae3d4f5bc10e2ec29",
+      "frozen": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      },
+      "supplementary": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    }
+  ]
+}

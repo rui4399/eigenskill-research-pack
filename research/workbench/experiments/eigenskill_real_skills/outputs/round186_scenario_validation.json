@@ -1,0 +1,159 @@
+{
+  "new_scenes": 4,
+  "model_generations": 0,
+  "validation_executions": 12,
+  "inventory": [
+    {
+      "task": "debug-bounded-queue",
+      "domain": "debugging",
+      "cluster": "queue-backpressure-atomicity",
+      "split": "development",
+      "independent_review": false
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "domain": "verification",
+      "cluster": "independent-review-quorum",
+      "split": "development",
+      "independent_review": false
+    },
+    {
+      "task": "property-bag-conservation",
+      "domain": "property",
+      "cluster": "multiset-partition-conservation",
+      "split": "development",
+      "independent_review": false
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "domain": "mcp",
+      "cluster": "structured-content-text-parity",
+      "split": "development",
+      "independent_review": false
+    }
+  ],
+  "traces": [
+    {
+      "task": "debug-bounded-queue",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.enqueue(q,'c',2) is False and q==['a','b']\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-bounded-queue",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "debug-bounded-queue",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert solution.enqueue(q,'c',2) is False and q==['a','b']\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.approved('a','v2',[('a','v2','approve'),('b','v2','approve')]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "verify-distinct-approvals",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 12, in <module>\n    assert solution.approved('a','v2',v) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.conserved([1,1,2],[1],[2,2]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "property-bag-conservation",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 8, in <module>\n    assert solution.conserved([1,1,2],[1],[2,2]) is False\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "buggy",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert got=={'structuredContent':p,'content':[{'type':'text','text':json.dumps(p,ensure_ascii=False,sort_keys=True)}]}\nAssertionError\n",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "gold",
+      "result": {
+        "exit_code": 0,
+        "stdout": "REGRESSION_PASS\n",
+        "stderr": "",
+        "timeout": false
+      }
+    },
+    {
+      "task": "mcp-structured-json-parity",
+      "variant": "mutant",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 10, in <module>\n    assert got=={'structuredContent':p,'content':[{'type':'text','text':json.dumps(p,ensure_ascii=False,sort_keys=True)}]}\nAssertionError\n",
+        "timeout": false
+      }
+    }
+  ],
+  "scope": "author-written functional components; not full workflows or independent benchmarks",
+  "runner_sha256": "4e65ce8599f6d8e8032a89713212b6fbf8e31b6615bfdbe2024f7c887d94977c"
+}

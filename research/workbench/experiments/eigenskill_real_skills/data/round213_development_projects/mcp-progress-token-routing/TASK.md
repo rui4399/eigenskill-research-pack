@@ -1,0 +1,1 @@
+Repair route(expected,notice). expected is a string or exact integer progress token. notice is a dict with token and progress. Return progress only if token equals expected AND has the same exact type. Otherwise return None. A missing token never matches. Preserve notice. This is a local progress router, not a complete MCP validator.

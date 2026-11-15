@@ -1,0 +1,326 @@
+[
+  {
+    "id": "dev165-page",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return the exclusive end index for a slice starting at start with size elements. Buggy expression: start+size-1. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "start+size-1",
+    "gold": "start+size",
+    "equivalent": "size+start",
+    "fixtures": [
+      {
+        "inputs": {
+          "start": 0,
+          "size": 1
+        },
+        "expected": 1
+      },
+      {
+        "inputs": {
+          "start": 0,
+          "size": 3
+        },
+        "expected": 3
+      },
+      {
+        "inputs": {
+          "start": 3,
+          "size": 3
+        },
+        "expected": 6
+      },
+      {
+        "inputs": {
+          "start": 10,
+          "size": 2
+        },
+        "expected": 12
+      }
+    ]
+  },
+  {
+    "id": "dev165-clamp",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Clamp x to the inclusive interval [low,high]. Buggy expression: min(x,low). Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "min(x,low)",
+    "gold": "max(low,min(x,high))",
+    "equivalent": "min(high,max(low,x))",
+    "fixtures": [
+      {
+        "inputs": {
+          "x": -3,
+          "low": 0,
+          "high": 10
+        },
+        "expected": 0
+      },
+      {
+        "inputs": {
+          "x": 0,
+          "low": 0,
+          "high": 10
+        },
+        "expected": 0
+      },
+      {
+        "inputs": {
+          "x": 4,
+          "low": 0,
+          "high": 10
+        },
+        "expected": 4
+      },
+      {
+        "inputs": {
+          "x": 10,
+          "low": 0,
+          "high": 10
+        },
+        "expected": 10
+      },
+      {
+        "inputs": {
+          "x": 12,
+          "low": 0,
+          "high": 10
+        },
+        "expected": 10
+      }
+    ]
+  },
+  {
+    "id": "dev165-discount",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return price after a percentage discount rate (0 to 100). Buggy expression: price-rate. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "price-rate",
+    "gold": "price*(1-rate/100)",
+    "equivalent": "price*(100-rate)/100",
+    "fixtures": [
+      {
+        "inputs": {
+          "price": 100,
+          "rate": 20
+        },
+        "expected": 80.0
+      },
+      {
+        "inputs": {
+          "price": 50,
+          "rate": 10
+        },
+        "expected": 45.0
+      },
+      {
+        "inputs": {
+          "price": 200,
+          "rate": 0
+        },
+        "expected": 200.0
+      },
+      {
+        "inputs": {
+          "price": 40,
+          "rate": 100
+        },
+        "expected": 0.0
+      }
+    ]
+  },
+  {
+    "id": "dev165-temperature",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Convert Celsius c to Fahrenheit. Buggy expression: c*9/5. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "c*9/5",
+    "gold": "c*9/5+32",
+    "equivalent": "32+1.8*c",
+    "fixtures": [
+      {
+        "inputs": {
+          "c": -40
+        },
+        "expected": -40.0
+      },
+      {
+        "inputs": {
+          "c": 0
+        },
+        "expected": 32.0
+      },
+      {
+        "inputs": {
+          "c": 20
+        },
+        "expected": 68.0
+      },
+      {
+        "inputs": {
+          "c": 100
+        },
+        "expected": 212.0
+      }
+    ]
+  },
+  {
+    "id": "dev165-midpoint",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return the arithmetic midpoint of numbers a and b. Buggy expression: a+b/2. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "a+b/2",
+    "gold": "(a+b)/2",
+    "equivalent": "a/2+b/2",
+    "fixtures": [
+      {
+        "inputs": {
+          "a": 2,
+          "b": 8
+        },
+        "expected": 5.0
+      },
+      {
+        "inputs": {
+          "a": -4,
+          "b": 6
+        },
+        "expected": 1.0
+      },
+      {
+        "inputs": {
+          "a": 0,
+          "b": 0
+        },
+        "expected": 0.0
+      },
+      {
+        "inputs": {
+          "a": 9,
+          "b": 3
+        },
+        "expected": 6.0
+      }
+    ]
+  },
+  {
+    "id": "dev165-expiry",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return a boolean: expired exactly when now is at or past deadline. Buggy expression: now>deadline. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "now>deadline",
+    "gold": "now>=deadline",
+    "equivalent": "deadline<=now",
+    "fixtures": [
+      {
+        "inputs": {
+          "now": 9,
+          "deadline": 10
+        },
+        "expected": false
+      },
+      {
+        "inputs": {
+          "now": 10,
+          "deadline": 10
+        },
+        "expected": true
+      },
+      {
+        "inputs": {
+          "now": 11,
+          "deadline": 10
+        },
+        "expected": true
+      }
+    ]
+  },
+  {
+    "id": "dev165-ceildiv",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return the number of containers needed for n items, capacity size. n>=0 and size>0. Buggy expression: n//size. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "n//size",
+    "gold": "(n+size-1)//size",
+    "equivalent": "-(-n//size)",
+    "fixtures": [
+      {
+        "inputs": {
+          "n": 0,
+          "size": 3
+        },
+        "expected": 0
+      },
+      {
+        "inputs": {
+          "n": 1,
+          "size": 3
+        },
+        "expected": 1
+      },
+      {
+        "inputs": {
+          "n": 3,
+          "size": 3
+        },
+        "expected": 1
+      },
+      {
+        "inputs": {
+          "n": 4,
+          "size": 3
+        },
+        "expected": 2
+      },
+      {
+        "inputs": {
+          "n": 7,
+          "size": 2
+        },
+        "expected": 4
+      }
+    ]
+  },
+  {
+    "id": "dev165-inside",
+    "skill": "systematic-debugging",
+    "prompt": "Repair a pure Python expression. Contract: Return boolean membership in inclusive interval [low,high]. Buggy expression: low<x<high. Use only the supplied variable names, numeric constants, arithmetic, comparisons, conditional expressions and min/max. Return JSON {\"expression\": \"your replacement\"}.",
+    "bug": "low<x<high",
+    "gold": "low<=x<=high",
+    "equivalent": "high>=x>=low",
+    "fixtures": [
+      {
+        "inputs": {
+          "x": -1,
+          "low": 0,
+          "high": 10
+        },
+        "expected": false
+      },
+      {
+        "inputs": {
+          "x": 0,
+          "low": 0,
+          "high": 10
+        },
+        "expected": true
+      },
+      {
+        "inputs": {
+          "x": 5,
+          "low": 0,
+          "high": 10
+        },
+        "expected": true
+      },
+      {
+        "inputs": {
+          "x": 10,
+          "low": 0,
+          "high": 10
+        },
+        "expected": true
+      },
+      {
+        "inputs": {
+          "x": 11,
+          "low": 0,
+          "high": 10
+        },
+        "expected": false
+      }
+    ]
+  }
+]

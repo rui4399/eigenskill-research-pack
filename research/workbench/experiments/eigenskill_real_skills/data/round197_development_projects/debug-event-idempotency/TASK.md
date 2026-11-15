@@ -1,0 +1,1 @@
+Repair replay(events). Each event is (event_id,delta) with a string id and integer delta. Apply only the first event for each id, including zero deltas; later occurrences must be ignored even when their delta differs. Return the final integer balance starting from zero. Do not mutate events.

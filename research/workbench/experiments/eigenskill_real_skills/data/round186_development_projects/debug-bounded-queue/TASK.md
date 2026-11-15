@@ -1,0 +1,1 @@
+Repair enqueue(queue,item,capacity). queue is a list, capacity is a nonnegative integer. If len(queue)>=capacity, return False without modifying queue. Otherwise append exactly item and return True. Preserve existing order and the identity of queue.

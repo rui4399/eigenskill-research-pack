@@ -1,0 +1,1 @@
+Implement valid_args(args). Accept exactly a dict containing required query (nonempty string) and optional limit (integer 1..100, default 10). Reject unknown keys, booleans as limit, non-dicts, and missing query. Return bool without raising.

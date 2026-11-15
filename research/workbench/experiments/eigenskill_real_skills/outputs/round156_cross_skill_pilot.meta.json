@@ -1,0 +1,73 @@
+{
+  "model": "Qwen3.5-0.8B",
+  "dtype": "bf16",
+  "layer_index": 22,
+  "groups": {
+    "systematic-debugging": {
+      "source": [
+        "broken-pipe",
+        "build-release",
+        "calendar",
+        "debug-encoding",
+        "dependency-boundary"
+      ],
+      "calibration": [
+        "independent-factors",
+        "last-good"
+      ],
+      "test": [
+        "migration-gate",
+        "minimal-repro",
+        "range-inclusion",
+        "repro-log"
+      ]
+    },
+    "verification-before-completion": {
+      "source": [
+        "artifact-identity",
+        "artifact-pair",
+        "checksum-rule",
+        "completion",
+        "double-signoff"
+      ],
+      "calibration": [
+        "export-check",
+        "inverted-exit"
+      ],
+      "test": [
+        "ordinal",
+        "prompt-contract",
+        "rounding",
+        "suite-scope",
+        "test-autoload"
+      ]
+    }
+  },
+  "source_counts": {
+    "systematic-debugging": 15,
+    "verification-before-completion": 15
+  },
+  "calibration_counts": {
+    "systematic-debugging": 6,
+    "verification-before-completion": 6
+  },
+  "test_counts": {
+    "systematic-debugging": 12,
+    "verification-before-completion": 15
+  },
+  "calibration": {
+    "0.01": -0.02083333333333337,
+    "0.03": 0.0,
+    "0.06": -0.02083333333333337,
+    "0.1": -0.02083333333333337
+  },
+  "locked_epsilon": 0.03,
+  "raw_norms": {
+    "systematic-debugging": 3.0603995323181152,
+    "verification-before-completion": 2.1014883518218994,
+    "common": 2.1453421115875244
+  },
+  "random_seed": 15620261108,
+  "dataset_sha256": "b3a23c5f2af8cdd3784cee638e318c3fca1a371a9f3f1e9b51bcc379b3ad370d",
+  "protocol": "true physical row rotation, semantic answer mapping, equal target-relative injection norm"
+}

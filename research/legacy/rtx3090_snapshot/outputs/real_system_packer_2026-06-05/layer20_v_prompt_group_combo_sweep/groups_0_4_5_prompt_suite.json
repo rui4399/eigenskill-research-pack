@@ -1,0 +1,234 @@
+{
+  "date": "2026-06-05T23:35:14Z",
+  "model": "Qwen/Qwen3-0.6B",
+  "device": "cuda",
+  "dtype": "float16",
+  "package_summary": "/mnt/c/Users/18042/Documents/Codex/2026-06-01/chatgpt-context-request-algorithm-system-co/github_publish/eigenskill-research-pack/outputs/real_system_packer_2026-06-05/layer20_v_prompt_group_combo_sweep/groups_0_4_5_8bit_package/pack_summary.json",
+  "layers": [
+    1,
+    7,
+    20
+  ],
+  "suffixes": [
+    "q_proj",
+    "k_proj",
+    "v_proj"
+  ],
+  "dense_roles": [],
+  "max_new_tokens": 32,
+  "sync_mode": "end",
+  "prompts": [
+    "Explain mixed-precision quantization in one concise paragraph.",
+    "Give a short JSON object with fields task, risk, and next_step for model quantization.",
+    "Solve briefly: if an INT4 row stores 1024 weights, how many packed bytes are needed?",
+    "Write a compact C++ function signature for a mixed INT4/INT8 GEMV kernel.",
+    "List two reasons calibration data can make quantization unstable.",
+    "In one sentence, explain why replacing QKV projections can change generated text."
+  ],
+  "rows": [
+    {
+      "id": 0,
+      "prompt": "Explain mixed-precision quantization in one concise paragraph.",
+      "baseline": {
+        "prompt_tokens": 12,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.06558102900000051,
+        "elapsed_seconds": 1.298642605000012,
+        "tokens_per_second": 24.641113634185523,
+        "generated_text": " Also, explain the difference between mixed-precision and single-precision. | Also, explain the difference between mixed-precision and floating-point. | Also, explain"
+      },
+      "fused": {
+        "prompt_tokens": 12,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.7185955819999919,
+        "elapsed_seconds": 2.20053485599999,
+        "tokens_per_second": 14.541919166946448,
+        "generated_text": " Also, explain why it is important to use mixed-precision in machine learning models, and provide an example of a model that uses mixed-precision. Additionally,"
+      },
+      "comparison": {
+        "exact_match": false,
+        "baseline_chars": 166,
+        "fused_chars": 160,
+        "common_prefix_chars": 15,
+        "common_prefix_ratio": 0.09036144578313253,
+        "char_edit_distance": 104,
+        "char_edit_similarity": 0.37349397590361444
+      }
+    },
+    {
+      "id": 1,
+      "prompt": "Give a short JSON object with fields task, risk, and next_step for model quantization.",
+      "baseline": {
+        "prompt_tokens": 19,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.03568179999999188,
+        "elapsed_seconds": 1.1735580900000002,
+        "tokens_per_second": 27.267504073871617,
+        "generated_text": " The task is to implement a model quantization strategy that reduces the model's computational complexity. The model is a simple neural network with 1000 nodes"
+      },
+      "fused": {
+        "prompt_tokens": 19,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.3167269730000015,
+        "elapsed_seconds": 1.5270846399999982,
+        "tokens_per_second": 20.954961605795496,
+        "generated_text": " The task is to implement a model quantization strategy that reduces the model's computational complexity. The model is a CNN with 1000 layers. The"
+      },
+      "comparison": {
+        "exact_match": false,
+        "baseline_chars": 159,
+        "fused_chars": 147,
+        "common_prefix_chars": 122,
+        "common_prefix_ratio": 0.7672955974842768,
+        "char_edit_distance": 30,
+        "char_edit_similarity": 0.8113207547169812
+      }
+    },
+    {
+      "id": 2,
+      "prompt": "Solve briefly: if an INT4 row stores 1024 weights, how many packed bytes are needed?",
+      "baseline": {
+        "prompt_tokens": 24,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.09037172799999382,
+        "elapsed_seconds": 1.1132179640000004,
+        "tokens_per_second": 28.74549372615046,
+        "generated_text": " (Assume that the row is a 4-bit wide row, and that the row is a 4-bit wide row, and that the row is a"
+      },
+      "fused": {
+        "prompt_tokens": 24,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.32651924500000007,
+        "elapsed_seconds": 1.4849064719999916,
+        "tokens_per_second": 21.55017881826579,
+        "generated_text": " (Assume that the row is a 4-bit wide row, and that the row is a 4-bit wide row, and that the row is a"
+      },
+      "comparison": {
+        "exact_match": true,
+        "baseline_chars": 102,
+        "fused_chars": 102,
+        "common_prefix_chars": 102,
+        "common_prefix_ratio": 1.0,
+        "char_edit_distance": 0,
+        "char_edit_similarity": 1.0
+      }
+    },
+    {
+      "id": 3,
+      "prompt": "Write a compact C++ function signature for a mixed INT4/INT8 GEMV kernel.",
+      "baseline": {
+        "prompt_tokens": 20,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.03125795299999368,
+        "elapsed_seconds": 1.2230206179999925,
+        "tokens_per_second": 26.164726521397203,
+        "generated_text": " The function should be able to handle both INT4 and INT8 data types, and should be able to handle both 16 and 32-bit data"
+      },
+      "fused": {
+        "prompt_tokens": 20,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.3131224130000021,
+        "elapsed_seconds": 1.7409729720000087,
+        "tokens_per_second": 18.380526587520073,
+        "generated_text": " The function should be able to handle both 4-byte and 8-byte integers. The function should be able to handle both 4-byte and 8-byte"
+      },
+      "comparison": {
+        "exact_match": false,
+        "baseline_chars": 122,
+        "fused_chars": 132,
+        "common_prefix_chars": 44,
+        "common_prefix_ratio": 0.36065573770491804,
+        "char_edit_distance": 44,
+        "char_edit_similarity": 0.6666666666666667
+      }
+    },
+    {
+      "id": 4,
+      "prompt": "List two reasons calibration data can make quantization unstable.",
+      "baseline": {
+        "prompt_tokens": 11,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.036152285000000006,
+        "elapsed_seconds": 1.3532812109999952,
+        "tokens_per_second": 23.646230908913516,
+        "generated_text": " Explain each reason.\nAnswer:\nThe main idea is that **calibration data** can affect the **quantization process** by introducing **inconsistencies**"
+      },
+      "fused": {
+        "prompt_tokens": 11,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.3414312160000037,
+        "elapsed_seconds": 1.654216543000004,
+        "tokens_per_second": 19.344504886867114,
+        "generated_text": " Explain each reason.\nAnswer:\nThe main idea is that **calibration data** can affect the **quantization process** by introducing **inconsistencies**"
+      },
+      "comparison": {
+        "exact_match": true,
+        "baseline_chars": 147,
+        "fused_chars": 147,
+        "common_prefix_chars": 147,
+        "common_prefix_ratio": 1.0,
+        "char_edit_distance": 0,
+        "char_edit_similarity": 1.0
+      }
+    },
+    {
+      "id": 5,
+      "prompt": "In one sentence, explain why replacing QKV projections can change generated text.",
+      "baseline": {
+        "prompt_tokens": 15,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.03533202500000243,
+        "elapsed_seconds": 1.0341457460000072,
+        "tokens_per_second": 30.94341404369107,
+        "generated_text": " QKV is a key part of the transformer architecture. The key part is the attention mechanism. The attention mechanism is a way of finding the most relevant parts of"
+      },
+      "fused": {
+        "prompt_tokens": 15,
+        "generated_tokens_text_retokenized": 32,
+        "ttft_seconds": 0.31468611799999735,
+        "elapsed_seconds": 1.6592601779999967,
+        "tokens_per_second": 19.285703607116922,
+        "generated_text": " QKV is a key part of the transformer architecture. The key part is the projection of the input to the hidden state. The projection is done by multiplying the"
+      },
+      "comparison": {
+        "exact_match": false,
+        "baseline_chars": 163,
+        "fused_chars": 158,
+        "common_prefix_chars": 72,
+        "common_prefix_ratio": 0.44171779141104295,
+        "char_edit_distance": 69,
+        "char_edit_similarity": 0.5766871165644172
+      }
+    }
+  ],
+  "aggregate": {
+    "prompts": 6,
+    "exact_matches": 2,
+    "exact_match_rate": 0.3333333333333333,
+    "mean_char_edit_similarity": 0.7380280856419466,
+    "median_char_edit_similarity": 0.738993710691824,
+    "mean_common_prefix_ratio": 0.6100050953972284,
+    "median_common_prefix_ratio": 0.6045066944476598,
+    "mean_baseline_tokens_per_second": 26.901413818034897,
+    "mean_fused_tokens_per_second": 19.00963244541864,
+    "mean_speedup_fused_vs_baseline": 0.7066406462501404,
+    "median_baseline_ttft_seconds": 0.035917042499995944,
+    "median_fused_ttft_seconds": 0.3216231090000008
+  },
+  "replacement_raw_fp32_bytes": 50331648,
+  "replacement_package_bytes": 12550720,
+  "replacement_compression_vs_fp32": 4.010259809795772,
+  "replacement_dense_role_calls": 0,
+  "replacement_wrapper_calls": 1728,
+  "replacement_fused_compute_calls": 576,
+  "replacement_cache_hits": 1152,
+  "replacement_cache_misses": 576,
+  "replacement_cuda_event_ms": {
+    "sum": 2469.818657921627,
+    "mean": 4.287879614447269,
+    "median": 0.16492799669504166,
+    "p90": 0.2640960067510605,
+    "max": 383.7499084472656
+  },
+  "peak_gpu_memory_mib": 1164.23681640625
+}

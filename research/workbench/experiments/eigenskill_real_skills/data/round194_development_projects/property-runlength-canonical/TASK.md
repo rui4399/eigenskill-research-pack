@@ -1,0 +1,1 @@
+Repair canonical(items,runs). items is a list of strings, runs a list of (value,count) pairs. Return True iff counts are positive integers (bool excluded), expanding the runs equals items in order, and adjacent runs never have the same value. Empty items requires empty runs. Do not mutate inputs.

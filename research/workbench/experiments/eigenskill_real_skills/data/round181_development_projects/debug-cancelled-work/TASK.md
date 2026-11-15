@@ -1,0 +1,1 @@
+Repair active_jobs(events). Events are chronological (job_id,state) pairs; states are queued,running,done,cancelled. Return sorted IDs whose latest state is queued or running. Completed and cancelled jobs must not consume worker capacity. IDs are strings.

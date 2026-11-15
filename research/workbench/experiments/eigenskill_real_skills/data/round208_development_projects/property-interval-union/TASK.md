@@ -1,0 +1,1 @@
+Repair merge_intervals(intervals). Input is a list of integer (start,end) tuples with start<=end. Return a sorted list of tuples for their canonical closed-interval union, merging overlaps and shared endpoints, but not merely adjacent integer endpoints such as (1,2),(3,4). Do not mutate input. Empty input gives [].

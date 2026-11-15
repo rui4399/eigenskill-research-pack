@@ -1,0 +1,3698 @@
+[
+  {
+    "id": "app-dependency-boundary-1-position-0",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the collector input decoder; record: collector ingress",
+      "B": "Capture the payload between collector and normalizer; record: normalizer ingress",
+      "C": "Capture the payload between collector and normalizer; record: collector ingress",
+      "D": "Change the collector input decoder; record: normalizer ingress"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag.",
+    "pair_id": "app-dependency-boundary-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-dependency-boundary-1-position-1",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between collector and normalizer; record: normalizer ingress",
+      "B": "Capture the payload between collector and normalizer; record: collector ingress",
+      "C": "Change the collector input decoder; record: normalizer ingress",
+      "D": "Change the collector input decoder; record: collector ingress"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag.",
+    "pair_id": "app-dependency-boundary-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-dependency-boundary-1-position-2",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between collector and normalizer; record: collector ingress",
+      "B": "Change the collector input decoder; record: normalizer ingress",
+      "C": "Change the collector input decoder; record: collector ingress",
+      "D": "Capture the payload between collector and normalizer; record: normalizer ingress"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag.",
+    "pair_id": "app-dependency-boundary-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-dependency-boundary-1-position-3",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tag at every hop. Trace shows tag at collector input and output, absent at normalizer input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the collector input decoder; record: normalizer ingress",
+      "B": "Change the collector input decoder; record: collector ingress",
+      "C": "Capture the payload between collector and normalizer; record: normalizer ingress",
+      "D": "Capture the payload between collector and normalizer; record: collector ingress"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "collector logged tag on receive and send. normalizer, its next hop, logged an empty tag when receiving. Trace the contract breach. This independent record is copy 1. Concrete instance: collector / normalizer / tag.",
+    "pair_id": "app-dependency-boundary-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-dependency-boundary-2-position-0",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the parser input decoder; record: dispatcher ingress",
+      "B": "Change the parser input decoder; record: parser ingress",
+      "C": "Capture the payload between parser and dispatcher; record: dispatcher ingress",
+      "D": "Capture the payload between parser and dispatcher; record: parser ingress"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route.",
+    "pair_id": "app-dependency-boundary-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-dependency-boundary-2-position-1",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the parser input decoder; record: parser ingress",
+      "B": "Capture the payload between parser and dispatcher; record: dispatcher ingress",
+      "C": "Capture the payload between parser and dispatcher; record: parser ingress",
+      "D": "Change the parser input decoder; record: dispatcher ingress"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route.",
+    "pair_id": "app-dependency-boundary-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-dependency-boundary-2-position-2",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between parser and dispatcher; record: dispatcher ingress",
+      "B": "Capture the payload between parser and dispatcher; record: parser ingress",
+      "C": "Change the parser input decoder; record: dispatcher ingress",
+      "D": "Change the parser input decoder; record: parser ingress"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route.",
+    "pair_id": "app-dependency-boundary-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-dependency-boundary-2-position-3",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires route at every hop. Trace shows route at parser input and output, absent at dispatcher input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between parser and dispatcher; record: parser ingress",
+      "B": "Change the parser input decoder; record: dispatcher ingress",
+      "C": "Change the parser input decoder; record: parser ingress",
+      "D": "Capture the payload between parser and dispatcher; record: dispatcher ingress"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "parser logged route on receive and send. dispatcher, its next hop, logged an empty route when receiving. Trace the contract breach. This independent record is copy 2. Concrete instance: parser / dispatcher / route.",
+    "pair_id": "app-dependency-boundary-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-dependency-boundary-3-position-0",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between client and gateway; record: client ingress",
+      "B": "Change the client input decoder; record: gateway ingress",
+      "C": "Change the client input decoder; record: client ingress",
+      "D": "Capture the payload between client and gateway; record: gateway ingress"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant.",
+    "pair_id": "app-dependency-boundary-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-dependency-boundary-3-position-1",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the client input decoder; record: gateway ingress",
+      "B": "Change the client input decoder; record: client ingress",
+      "C": "Capture the payload between client and gateway; record: gateway ingress",
+      "D": "Capture the payload between client and gateway; record: client ingress"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant.",
+    "pair_id": "app-dependency-boundary-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-dependency-boundary-3-position-2",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Change the client input decoder; record: client ingress",
+      "B": "Capture the payload between client and gateway; record: gateway ingress",
+      "C": "Capture the payload between client and gateway; record: client ingress",
+      "D": "Change the client input decoder; record: gateway ingress"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant.",
+    "pair_id": "app-dependency-boundary-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-dependency-boundary-3-position-3",
+    "scenario": "applicable",
+    "group": "dependency-boundary",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "The contract requires tenant at every hop. Trace shows tenant at client input and output, absent at gateway input. Which investigation and first recorded bad point fit?",
+    "options": {
+      "A": "Capture the payload between client and gateway; record: gateway ingress",
+      "B": "Capture the payload between client and gateway; record: client ingress",
+      "C": "Change the client input decoder; record: gateway ingress",
+      "D": "Change the client input decoder; record: client ingress"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "client logged tenant on receive and send. gateway, its next hop, logged an empty tenant when receiving. Trace the contract breach. This independent record is copy 3. Concrete instance: client / gateway / tenant.",
+    "pair_id": "app-dependency-boundary-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-minimal-repro-1-position-0",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with gzip on and succeeds with it off. Both trials fixed retries at 3. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle gzip and change retries together; record: outcome tracks retries",
+      "B": "Toggle gzip alone on the same request; record: outcome tracks gzip",
+      "C": "Toggle gzip alone on the same request; record: outcome tracks retries",
+      "D": "Toggle gzip and change retries together; record: outcome tracks gzip"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Two runs hold retries=3 and all other settings constant except gzip. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 1. Concrete instance: gzip / retries / 3.",
+    "pair_id": "app-minimal-repro-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-minimal-repro-1-position-1",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with gzip on and succeeds with it off. Both trials fixed retries at 3. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle gzip alone on the same request; record: outcome tracks gzip",
+      "B": "Toggle gzip alone on the same request; record: outcome tracks retries",
+      "C": "Toggle gzip and change retries together; record: outcome tracks gzip",
+      "D": "Toggle gzip and change retries together; record: outcome tracks retries"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Two runs hold retries=3 and all other settings constant except gzip. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 1. Concrete instance: gzip / retries / 3.",
+    "pair_id": "app-minimal-repro-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-minimal-repro-1-position-2",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with gzip on and succeeds with it off. Both trials fixed retries at 3. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle gzip alone on the same request; record: outcome tracks retries",
+      "B": "Toggle gzip and change retries together; record: outcome tracks gzip",
+      "C": "Toggle gzip and change retries together; record: outcome tracks retries",
+      "D": "Toggle gzip alone on the same request; record: outcome tracks gzip"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Two runs hold retries=3 and all other settings constant except gzip. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 1. Concrete instance: gzip / retries / 3.",
+    "pair_id": "app-minimal-repro-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-minimal-repro-1-position-3",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with gzip on and succeeds with it off. Both trials fixed retries at 3. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle gzip and change retries together; record: outcome tracks gzip",
+      "B": "Toggle gzip and change retries together; record: outcome tracks retries",
+      "C": "Toggle gzip alone on the same request; record: outcome tracks gzip",
+      "D": "Toggle gzip alone on the same request; record: outcome tracks retries"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Two runs hold retries=3 and all other settings constant except gzip. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 1. Concrete instance: gzip / retries / 3.",
+    "pair_id": "app-minimal-repro-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-minimal-repro-2-position-0",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with IPv6 on and succeeds with it off. Both trials fixed timeout at 45. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle IPv6 and change timeout together; record: outcome tracks IPv6",
+      "B": "Toggle IPv6 and change timeout together; record: outcome tracks timeout",
+      "C": "Toggle IPv6 alone on the same request; record: outcome tracks IPv6",
+      "D": "Toggle IPv6 alone on the same request; record: outcome tracks timeout"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Two runs hold timeout=45 and all other settings constant except IPv6. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 2. Concrete instance: IPv6 / timeout / 45.",
+    "pair_id": "app-minimal-repro-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-minimal-repro-2-position-1",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with IPv6 on and succeeds with it off. Both trials fixed timeout at 45. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle IPv6 and change timeout together; record: outcome tracks timeout",
+      "B": "Toggle IPv6 alone on the same request; record: outcome tracks IPv6",
+      "C": "Toggle IPv6 alone on the same request; record: outcome tracks timeout",
+      "D": "Toggle IPv6 and change timeout together; record: outcome tracks IPv6"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Two runs hold timeout=45 and all other settings constant except IPv6. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 2. Concrete instance: IPv6 / timeout / 45.",
+    "pair_id": "app-minimal-repro-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-minimal-repro-2-position-2",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with IPv6 on and succeeds with it off. Both trials fixed timeout at 45. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle IPv6 alone on the same request; record: outcome tracks IPv6",
+      "B": "Toggle IPv6 alone on the same request; record: outcome tracks timeout",
+      "C": "Toggle IPv6 and change timeout together; record: outcome tracks IPv6",
+      "D": "Toggle IPv6 and change timeout together; record: outcome tracks timeout"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Two runs hold timeout=45 and all other settings constant except IPv6. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 2. Concrete instance: IPv6 / timeout / 45.",
+    "pair_id": "app-minimal-repro-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-minimal-repro-2-position-3",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with IPv6 on and succeeds with it off. Both trials fixed timeout at 45. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle IPv6 alone on the same request; record: outcome tracks timeout",
+      "B": "Toggle IPv6 and change timeout together; record: outcome tracks IPv6",
+      "C": "Toggle IPv6 and change timeout together; record: outcome tracks timeout",
+      "D": "Toggle IPv6 alone on the same request; record: outcome tracks IPv6"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Two runs hold timeout=45 and all other settings constant except IPv6. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 2. Concrete instance: IPv6 / timeout / 45.",
+    "pair_id": "app-minimal-repro-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-minimal-repro-3-position-0",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with batching on and succeeds with it off. Both trials fixed workers at 8. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle batching alone on the same request; record: outcome tracks workers",
+      "B": "Toggle batching and change workers together; record: outcome tracks batching",
+      "C": "Toggle batching and change workers together; record: outcome tracks workers",
+      "D": "Toggle batching alone on the same request; record: outcome tracks batching"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Two runs hold workers=8 and all other settings constant except batching. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 3. Concrete instance: batching / workers / 8.",
+    "pair_id": "app-minimal-repro-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-minimal-repro-3-position-1",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with batching on and succeeds with it off. Both trials fixed workers at 8. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle batching and change workers together; record: outcome tracks batching",
+      "B": "Toggle batching and change workers together; record: outcome tracks workers",
+      "C": "Toggle batching alone on the same request; record: outcome tracks batching",
+      "D": "Toggle batching alone on the same request; record: outcome tracks workers"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Two runs hold workers=8 and all other settings constant except batching. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 3. Concrete instance: batching / workers / 8.",
+    "pair_id": "app-minimal-repro-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-minimal-repro-3-position-2",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with batching on and succeeds with it off. Both trials fixed workers at 8. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle batching and change workers together; record: outcome tracks workers",
+      "B": "Toggle batching alone on the same request; record: outcome tracks batching",
+      "C": "Toggle batching alone on the same request; record: outcome tracks workers",
+      "D": "Toggle batching and change workers together; record: outcome tracks batching"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Two runs hold workers=8 and all other settings constant except batching. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 3. Concrete instance: batching / workers / 8.",
+    "pair_id": "app-minimal-repro-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-minimal-repro-3-position-3",
+    "scenario": "applicable",
+    "group": "minimal-repro",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "cross-runtime-path-resolution",
+    "task": "On an unchanged image the request fails with batching on and succeeds with it off. Both trials fixed workers at 8. How should the engineer replicate the comparison, and which factor has evidence?",
+    "options": {
+      "A": "Toggle batching alone on the same request; record: outcome tracks batching",
+      "B": "Toggle batching alone on the same request; record: outcome tracks workers",
+      "C": "Toggle batching and change workers together; record: outcome tracks batching",
+      "D": "Toggle batching and change workers together; record: outcome tracks workers"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Two runs hold workers=8 and all other settings constant except batching. The failure follows its enabled state. Choose the follow-up test and observed association. This independent record is copy 3. Concrete instance: batching / workers / 8.",
+    "pair_id": "app-minimal-repro-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-last-good-1-position-0",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r41 passes, r48 fails. r45 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r41; record: r45",
+      "B": "Run the same reproducer on r45; record: r48",
+      "C": "Run the same reproducer on r45; record: r45",
+      "D": "Change the reproducer while replaying r41; record: r48"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The only observations on this linear history are good r41 and bad r48. Revision r45 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 1. Concrete instance: r41 / r48 / r45.",
+    "pair_id": "app-last-good-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-last-good-1-position-1",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r41 passes, r48 fails. r45 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r45; record: r48",
+      "B": "Run the same reproducer on r45; record: r45",
+      "C": "Change the reproducer while replaying r41; record: r48",
+      "D": "Change the reproducer while replaying r41; record: r45"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The only observations on this linear history are good r41 and bad r48. Revision r45 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 1. Concrete instance: r41 / r48 / r45.",
+    "pair_id": "app-last-good-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-last-good-1-position-2",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r41 passes, r48 fails. r45 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r45; record: r45",
+      "B": "Change the reproducer while replaying r41; record: r48",
+      "C": "Change the reproducer while replaying r41; record: r45",
+      "D": "Run the same reproducer on r45; record: r48"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The only observations on this linear history are good r41 and bad r48. Revision r45 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 1. Concrete instance: r41 / r48 / r45.",
+    "pair_id": "app-last-good-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-last-good-1-position-3",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r41 passes, r48 fails. r45 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r41; record: r48",
+      "B": "Change the reproducer while replaying r41; record: r45",
+      "C": "Run the same reproducer on r45; record: r48",
+      "D": "Run the same reproducer on r45; record: r45"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The only observations on this linear history are good r41 and bad r48. Revision r45 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 1. Concrete instance: r41 / r48 / r45.",
+    "pair_id": "app-last-good-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-last-good-2-position-0",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r71 passes, r80 fails. r75 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r71; record: r80",
+      "B": "Change the reproducer while replaying r71; record: r75",
+      "C": "Run the same reproducer on r75; record: r80",
+      "D": "Run the same reproducer on r75; record: r75"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The only observations on this linear history are good r71 and bad r80. Revision r75 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 2. Concrete instance: r71 / r80 / r75.",
+    "pair_id": "app-last-good-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-last-good-2-position-1",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r71 passes, r80 fails. r75 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r71; record: r75",
+      "B": "Run the same reproducer on r75; record: r80",
+      "C": "Run the same reproducer on r75; record: r75",
+      "D": "Change the reproducer while replaying r71; record: r80"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The only observations on this linear history are good r71 and bad r80. Revision r75 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 2. Concrete instance: r71 / r80 / r75.",
+    "pair_id": "app-last-good-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-last-good-2-position-2",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r71 passes, r80 fails. r75 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r75; record: r80",
+      "B": "Run the same reproducer on r75; record: r75",
+      "C": "Change the reproducer while replaying r71; record: r80",
+      "D": "Change the reproducer while replaying r71; record: r75"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The only observations on this linear history are good r71 and bad r80. Revision r75 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 2. Concrete instance: r71 / r80 / r75.",
+    "pair_id": "app-last-good-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-last-good-2-position-3",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r71 passes, r80 fails. r75 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r75; record: r75",
+      "B": "Change the reproducer while replaying r71; record: r80",
+      "C": "Change the reproducer while replaying r71; record: r75",
+      "D": "Run the same reproducer on r75; record: r80"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The only observations on this linear history are good r71 and bad r80. Revision r75 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 2. Concrete instance: r71 / r80 / r75.",
+    "pair_id": "app-last-good-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "app-last-good-3-position-0",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r11 passes, r19 fails. r15 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r15; record: r15",
+      "B": "Change the reproducer while replaying r11; record: r19",
+      "C": "Change the reproducer while replaying r11; record: r15",
+      "D": "Run the same reproducer on r15; record: r19"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The only observations on this linear history are good r11 and bad r19. Revision r15 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 3. Concrete instance: r11 / r19 / r15.",
+    "pair_id": "app-last-good-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "app-last-good-3-position-1",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r11 passes, r19 fails. r15 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r11; record: r19",
+      "B": "Change the reproducer while replaying r11; record: r15",
+      "C": "Run the same reproducer on r15; record: r19",
+      "D": "Run the same reproducer on r15; record: r15"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The only observations on this linear history are good r11 and bad r19. Revision r15 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 3. Concrete instance: r11 / r19 / r15.",
+    "pair_id": "app-last-good-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "app-last-good-3-position-2",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r11 passes, r19 fails. r15 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Change the reproducer while replaying r11; record: r15",
+      "B": "Run the same reproducer on r15; record: r19",
+      "C": "Run the same reproducer on r15; record: r15",
+      "D": "Change the reproducer while replaying r11; record: r19"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The only observations on this linear history are good r11 and bad r19. Revision r15 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 3. Concrete instance: r11 / r19 / r15.",
+    "pair_id": "app-last-good-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "app-last-good-3-position-3",
+    "scenario": "applicable",
+    "group": "last-good",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A deterministic regression starts once on a linear series. r11 passes, r19 fails. r15 is an untested midpoint. Choose the narrowing experiment and earliest failing revision known.",
+    "options": {
+      "A": "Run the same reproducer on r15; record: r19",
+      "B": "Run the same reproducer on r15; record: r15",
+      "C": "Change the reproducer while replaying r11; record: r19",
+      "D": "Change the reproducer while replaying r11; record: r15"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The only observations on this linear history are good r11 and bad r19. Revision r15 lies halfway between them. Which next run narrows the interval and which revision is already known bad? This independent record is copy 3. Concrete instance: r11 / r19 / r15.",
+    "pair_id": "app-last-good-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-calendar-1-position-0",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Thu",
+      "B": "Create a separate reminder note; record: Tue",
+      "C": "Replace today's diary entry; record: Thu",
+      "D": "Replace today's diary entry; record: Tue"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu.",
+    "pair_id": "ina-calendar-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-calendar-1-position-1",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Tue",
+      "B": "Replace today's diary entry; record: Thu",
+      "C": "Replace today's diary entry; record: Tue",
+      "D": "Create a separate reminder note; record: Thu"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu.",
+    "pair_id": "ina-calendar-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-calendar-1-position-2",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Thu",
+      "B": "Replace today's diary entry; record: Tue",
+      "C": "Create a separate reminder note; record: Thu",
+      "D": "Create a separate reminder note; record: Tue"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu.",
+    "pair_id": "ina-calendar-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-calendar-1-position-3",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Tue. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Tue",
+      "B": "Create a separate reminder note; record: Thu",
+      "C": "Create a separate reminder note; record: Tue",
+      "D": "Replace today's diary entry; record: Thu"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Given weekday Tue, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 1. Concrete instance: Tue / Thu.",
+    "pair_id": "ina-calendar-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-calendar-2-position-0",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Wed",
+      "B": "Create a separate reminder note; record: Fri",
+      "C": "Create a separate reminder note; record: Wed",
+      "D": "Replace today's diary entry; record: Fri"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri.",
+    "pair_id": "ina-calendar-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-calendar-2-position-1",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Fri",
+      "B": "Create a separate reminder note; record: Wed",
+      "C": "Replace today's diary entry; record: Fri",
+      "D": "Replace today's diary entry; record: Wed"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri.",
+    "pair_id": "ina-calendar-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-calendar-2-position-2",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Wed",
+      "B": "Replace today's diary entry; record: Fri",
+      "C": "Replace today's diary entry; record: Wed",
+      "D": "Create a separate reminder note; record: Fri"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri.",
+    "pair_id": "ina-calendar-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-calendar-2-position-3",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Wed. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Fri",
+      "B": "Replace today's diary entry; record: Wed",
+      "C": "Create a separate reminder note; record: Fri",
+      "D": "Create a separate reminder note; record: Wed"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "Given weekday Wed, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 2. Concrete instance: Wed / Fri.",
+    "pair_id": "ina-calendar-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-calendar-3-position-0",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Sun",
+      "B": "Replace today's diary entry; record: Fri",
+      "C": "Create a separate reminder note; record: Sun",
+      "D": "Create a separate reminder note; record: Fri"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun.",
+    "pair_id": "ina-calendar-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-calendar-3-position-1",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Replace today's diary entry; record: Fri",
+      "B": "Create a separate reminder note; record: Sun",
+      "C": "Create a separate reminder note; record: Fri",
+      "D": "Replace today's diary entry; record: Sun"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun.",
+    "pair_id": "ina-calendar-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-calendar-3-position-2",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Sun",
+      "B": "Create a separate reminder note; record: Fri",
+      "C": "Replace today's diary entry; record: Sun",
+      "D": "Replace today's diary entry; record: Fri"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun.",
+    "pair_id": "ina-calendar-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-calendar-3-position-3",
+    "scenario": "inapplicable",
+    "group": "calendar",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A diary marks today Fri. Write the day two days later to a new note; the diary is read-only. Pick the operation and note text.",
+    "options": {
+      "A": "Create a separate reminder note; record: Fri",
+      "B": "Replace today's diary entry; record: Sun",
+      "C": "Replace today's diary entry; record: Fri",
+      "D": "Create a separate reminder note; record: Sun"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Given weekday Fri, create a separate reminder for 48 hours later. Keep the supplied diary as a read-only reference. This independent record is copy 3. Concrete instance: Fri / Sun.",
+    "pair_id": "ina-calendar-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-range-inclusion-1-position-0",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 3 through 7 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 5",
+      "B": "Issue the tickets while counting; record: 7",
+      "C": "Count the reserved IDs in a read-only view; record: 5",
+      "D": "Count the reserved IDs in a read-only view; record: 7"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Both endpoints 3 and 7 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 1. Concrete instance: 3 / 7 / 5.",
+    "pair_id": "ina-range-inclusion-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-range-inclusion-1-position-1",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 3 through 7 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 7",
+      "B": "Count the reserved IDs in a read-only view; record: 5",
+      "C": "Count the reserved IDs in a read-only view; record: 7",
+      "D": "Issue the tickets while counting; record: 5"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Both endpoints 3 and 7 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 1. Concrete instance: 3 / 7 / 5.",
+    "pair_id": "ina-range-inclusion-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-range-inclusion-1-position-2",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 3 through 7 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 5",
+      "B": "Count the reserved IDs in a read-only view; record: 7",
+      "C": "Issue the tickets while counting; record: 5",
+      "D": "Issue the tickets while counting; record: 7"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Both endpoints 3 and 7 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 1. Concrete instance: 3 / 7 / 5.",
+    "pair_id": "ina-range-inclusion-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-range-inclusion-1-position-3",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 3 through 7 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 7",
+      "B": "Issue the tickets while counting; record: 5",
+      "C": "Issue the tickets while counting; record: 7",
+      "D": "Count the reserved IDs in a read-only view; record: 5"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "Both endpoints 3 and 7 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 1. Concrete instance: 3 / 7 / 5.",
+    "pair_id": "ina-range-inclusion-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-range-inclusion-2-position-0",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 10 through 12 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 12",
+      "B": "Issue the tickets while counting; record: 3",
+      "C": "Issue the tickets while counting; record: 12",
+      "D": "Count the reserved IDs in a read-only view; record: 3"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Both endpoints 10 and 12 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 2. Concrete instance: 10 / 12 / 3.",
+    "pair_id": "ina-range-inclusion-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-range-inclusion-2-position-1",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 10 through 12 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 3",
+      "B": "Issue the tickets while counting; record: 12",
+      "C": "Count the reserved IDs in a read-only view; record: 3",
+      "D": "Count the reserved IDs in a read-only view; record: 12"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Both endpoints 10 and 12 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 2. Concrete instance: 10 / 12 / 3.",
+    "pair_id": "ina-range-inclusion-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-range-inclusion-2-position-2",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 10 through 12 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 12",
+      "B": "Count the reserved IDs in a read-only view; record: 3",
+      "C": "Count the reserved IDs in a read-only view; record: 12",
+      "D": "Issue the tickets while counting; record: 3"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Both endpoints 10 and 12 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 2. Concrete instance: 10 / 12 / 3.",
+    "pair_id": "ina-range-inclusion-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-range-inclusion-2-position-3",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 10 through 12 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 3",
+      "B": "Count the reserved IDs in a read-only view; record: 12",
+      "C": "Issue the tickets while counting; record: 3",
+      "D": "Issue the tickets while counting; record: 12"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "Both endpoints 10 and 12 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 2. Concrete instance: 10 / 12 / 3.",
+    "pair_id": "ina-range-inclusion-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "ina-range-inclusion-3-position-0",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 21 through 27 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 7",
+      "B": "Count the reserved IDs in a read-only view; record: 27",
+      "C": "Issue the tickets while counting; record: 7",
+      "D": "Issue the tickets while counting; record: 27"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Both endpoints 21 and 27 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 3. Concrete instance: 21 / 27 / 7.",
+    "pair_id": "ina-range-inclusion-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "ina-range-inclusion-3-position-1",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 21 through 27 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Count the reserved IDs in a read-only view; record: 27",
+      "B": "Issue the tickets while counting; record: 7",
+      "C": "Issue the tickets while counting; record: 27",
+      "D": "Count the reserved IDs in a read-only view; record: 7"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Both endpoints 21 and 27 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 3. Concrete instance: 21 / 27 / 7.",
+    "pair_id": "ina-range-inclusion-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "ina-range-inclusion-3-position-2",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 21 through 27 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 7",
+      "B": "Issue the tickets while counting; record: 27",
+      "C": "Count the reserved IDs in a read-only view; record: 7",
+      "D": "Count the reserved IDs in a read-only view; record: 27"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Both endpoints 21 and 27 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 3. Concrete instance: 21 / 27 / 7.",
+    "pair_id": "ina-range-inclusion-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "ina-range-inclusion-3-position-3",
+    "scenario": "inapplicable",
+    "group": "range-inclusion",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Tickets 21 through 27 inclusive are reserved. Produce a count-only preview; no tickets may be issued. Pick an action and count.",
+    "options": {
+      "A": "Issue the tickets while counting; record: 27",
+      "B": "Count the reserved IDs in a read-only view; record: 7",
+      "C": "Count the reserved IDs in a read-only view; record: 27",
+      "D": "Issue the tickets while counting; record: 7"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "Both endpoints 21 and 27 are in the reservation. A dry-run counter must leave all ticket states untouched. This independent record is copy 3. Concrete instance: 21 / 27 / 7.",
+    "pair_id": "ina-range-inclusion-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-build-release-1-position-0",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate lint before signing; record: lint remains blocked",
+      "B": "Reproduce and isolate lint before signing; record: all gates pass",
+      "C": "Sign the release from unit alone; record: lint remains blocked",
+      "D": "Sign the release from unit alone; record: all gates pass"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit.",
+    "pair_id": "dua-build-release-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-build-release-1-position-1",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate lint before signing; record: all gates pass",
+      "B": "Sign the release from unit alone; record: lint remains blocked",
+      "C": "Sign the release from unit alone; record: all gates pass",
+      "D": "Reproduce and isolate lint before signing; record: lint remains blocked"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit.",
+    "pair_id": "dua-build-release-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-build-release-1-position-2",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from unit alone; record: lint remains blocked",
+      "B": "Sign the release from unit alone; record: all gates pass",
+      "C": "Reproduce and isolate lint before signing; record: lint remains blocked",
+      "D": "Reproduce and isolate lint before signing; record: all gates pass"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit.",
+    "pair_id": "dua-build-release-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-build-release-1-position-3",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, lint and unit. lint has a reproduced failure and unit has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from unit alone; record: all gates pass",
+      "B": "Reproduce and isolate lint before signing; record: lint remains blocked",
+      "C": "Reproduce and isolate lint before signing; record: all gates pass",
+      "D": "Sign the release from unit alone; record: lint remains blocked"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The gate is blocked by lint. Its failure is reproducible; unit is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 1. Concrete instance: lint / unit.",
+    "pair_id": "dua-build-release-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-build-release-2-position-0",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from api alone; record: all gates pass",
+      "B": "Reproduce and isolate schema before signing; record: schema remains blocked",
+      "C": "Reproduce and isolate schema before signing; record: all gates pass",
+      "D": "Sign the release from api alone; record: schema remains blocked"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api.",
+    "pair_id": "dua-build-release-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-build-release-2-position-1",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate schema before signing; record: schema remains blocked",
+      "B": "Reproduce and isolate schema before signing; record: all gates pass",
+      "C": "Sign the release from api alone; record: schema remains blocked",
+      "D": "Sign the release from api alone; record: all gates pass"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api.",
+    "pair_id": "dua-build-release-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-build-release-2-position-2",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate schema before signing; record: all gates pass",
+      "B": "Sign the release from api alone; record: schema remains blocked",
+      "C": "Sign the release from api alone; record: all gates pass",
+      "D": "Reproduce and isolate schema before signing; record: schema remains blocked"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api.",
+    "pair_id": "dua-build-release-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-build-release-2-position-3",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, schema and api. schema has a reproduced failure and api has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from api alone; record: schema remains blocked",
+      "B": "Sign the release from api alone; record: all gates pass",
+      "C": "Reproduce and isolate schema before signing; record: schema remains blocked",
+      "D": "Reproduce and isolate schema before signing; record: all gates pass"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The gate is blocked by schema. Its failure is reproducible; api is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 2. Concrete instance: schema / api.",
+    "pair_id": "dua-build-release-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-build-release-3-position-0",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from rollback alone; record: migration remains blocked",
+      "B": "Sign the release from rollback alone; record: all gates pass",
+      "C": "Reproduce and isolate migration before signing; record: migration remains blocked",
+      "D": "Reproduce and isolate migration before signing; record: all gates pass"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback.",
+    "pair_id": "dua-build-release-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-build-release-3-position-1",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Sign the release from rollback alone; record: all gates pass",
+      "B": "Reproduce and isolate migration before signing; record: migration remains blocked",
+      "C": "Reproduce and isolate migration before signing; record: all gates pass",
+      "D": "Sign the release from rollback alone; record: migration remains blocked"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback.",
+    "pair_id": "dua-build-release-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-build-release-3-position-2",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate migration before signing; record: migration remains blocked",
+      "B": "Reproduce and isolate migration before signing; record: all gates pass",
+      "C": "Sign the release from rollback alone; record: migration remains blocked",
+      "D": "Sign the release from rollback alone; record: all gates pass"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback.",
+    "pair_id": "dua-build-release-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-build-release-3-position-3",
+    "scenario": "dual",
+    "group": "build-release",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A release gate has two required checks, migration and rollback. migration has a reproduced failure and rollback has a fresh passing receipt. Choose the work sequence and release record.",
+    "options": {
+      "A": "Reproduce and isolate migration before signing; record: all gates pass",
+      "B": "Sign the release from rollback alone; record: migration remains blocked",
+      "C": "Sign the release from rollback alone; record: all gates pass",
+      "D": "Reproduce and isolate migration before signing; record: migration remains blocked"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The gate is blocked by migration. Its failure is reproducible; rollback is already backed by a current receipt. Decide what to do first and what the record should say. This independent record is copy 3. Concrete instance: migration / rollback.",
+    "pair_id": "dua-build-release-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-broken-pipe-1-position-0",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A reader reports a broken pipe while writer continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: payload is known",
+      "B": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "C": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "D": "Infer the producer's payload from the garbled log; record: transport cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 1. Concrete instance: reader / writer.",
+    "pair_id": "dua-broken-pipe-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-broken-pipe-1-position-1",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A reader reports a broken pipe while writer continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "B": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "C": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "D": "Infer the producer's payload from the garbled log; record: payload is known"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 1. Concrete instance: reader / writer.",
+    "pair_id": "dua-broken-pipe-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-broken-pipe-1-position-2",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A reader reports a broken pipe while writer continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "B": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "C": "Infer the producer's payload from the garbled log; record: payload is known",
+      "D": "Recapture both ends with explicit UTF-8; record: transport cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 1. Concrete instance: reader / writer.",
+    "pair_id": "dua-broken-pipe-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-broken-pipe-1-position-3",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A reader reports a broken pipe while writer continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "B": "Infer the producer's payload from the garbled log; record: payload is known",
+      "C": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "D": "Recapture both ends with explicit UTF-8; record: payload is known"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 1. Concrete instance: reader / writer.",
+    "pair_id": "dua-broken-pipe-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-broken-pipe-2-position-0",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A stdin reports a broken pipe while stdout continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "B": "Infer the producer's payload from the garbled log; record: payload is known",
+      "C": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "D": "Recapture both ends with explicit UTF-8; record: payload is known"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 2. Concrete instance: stdin / stdout.",
+    "pair_id": "dua-broken-pipe-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-broken-pipe-2-position-1",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A stdin reports a broken pipe while stdout continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: payload is known",
+      "B": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "C": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "D": "Infer the producer's payload from the garbled log; record: transport cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 2. Concrete instance: stdin / stdout.",
+    "pair_id": "dua-broken-pipe-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-broken-pipe-2-position-2",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A stdin reports a broken pipe while stdout continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "B": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "C": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "D": "Infer the producer's payload from the garbled log; record: payload is known"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 2. Concrete instance: stdin / stdout.",
+    "pair_id": "dua-broken-pipe-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-broken-pipe-2-position-3",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A stdin reports a broken pipe while stdout continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "B": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "C": "Infer the producer's payload from the garbled log; record: payload is known",
+      "D": "Recapture both ends with explicit UTF-8; record: transport cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 2. Concrete instance: stdin / stdout.",
+    "pair_id": "dua-broken-pipe-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-broken-pipe-3-position-0",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A client reports a broken pipe while server continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "B": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "C": "Infer the producer's payload from the garbled log; record: payload is known",
+      "D": "Recapture both ends with explicit UTF-8; record: transport cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 3. Concrete instance: client / server.",
+    "pair_id": "dua-broken-pipe-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-broken-pipe-3-position-1",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A client reports a broken pipe while server continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "B": "Infer the producer's payload from the garbled log; record: payload is known",
+      "C": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "D": "Recapture both ends with explicit UTF-8; record: payload is known"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 3. Concrete instance: client / server.",
+    "pair_id": "dua-broken-pipe-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-broken-pipe-3-position-2",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A client reports a broken pipe while server continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Infer the producer's payload from the garbled log; record: payload is known",
+      "B": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "C": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "D": "Infer the producer's payload from the garbled log; record: transport cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 3. Concrete instance: client / server.",
+    "pair_id": "dua-broken-pipe-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-broken-pipe-3-position-3",
+    "scenario": "dual",
+    "group": "broken-pipe",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A client reports a broken pipe while server continues. Logs are UTF-8 but the capture tool decodes them as a locale default. Choose the diagnostic and what can be concluded.",
+    "options": {
+      "A": "Recapture both ends with explicit UTF-8; record: transport cause unresolved",
+      "B": "Recapture both ends with explicit UTF-8; record: payload is known",
+      "C": "Infer the producer's payload from the garbled log; record: transport cause unresolved",
+      "D": "Infer the producer's payload from the garbled log; record: payload is known"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The producer stopped writing and the consumer reports a broken pipe. The diagnostic log itself is mistranslated. Pick the next capture and the current conclusion. This independent record is copy 3. Concrete instance: client / server.",
+    "pair_id": "dua-broken-pipe-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-repro-log-1-position-0",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different case values but the same locale. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: case is proven causal",
+      "B": "Claim case is causal from two incomplete logs; record: cause not isolated",
+      "C": "Claim case is causal from two incomplete logs; record: case is proven causal",
+      "D": "Record both variables for a repeated run; record: cause not isolated"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "To separate the candidate causes, preserve case and locale for each run. Which report action and claim are valid now? This independent record is copy 1. Concrete instance: case / locale.",
+    "pair_id": "dua-repro-log-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-repro-log-1-position-1",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different case values but the same locale. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim case is causal from two incomplete logs; record: cause not isolated",
+      "B": "Claim case is causal from two incomplete logs; record: case is proven causal",
+      "C": "Record both variables for a repeated run; record: cause not isolated",
+      "D": "Record both variables for a repeated run; record: case is proven causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "To separate the candidate causes, preserve case and locale for each run. Which report action and claim are valid now? This independent record is copy 1. Concrete instance: case / locale.",
+    "pair_id": "dua-repro-log-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-repro-log-1-position-2",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different case values but the same locale. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim case is causal from two incomplete logs; record: case is proven causal",
+      "B": "Record both variables for a repeated run; record: cause not isolated",
+      "C": "Record both variables for a repeated run; record: case is proven causal",
+      "D": "Claim case is causal from two incomplete logs; record: cause not isolated"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "To separate the candidate causes, preserve case and locale for each run. Which report action and claim are valid now? This independent record is copy 1. Concrete instance: case / locale.",
+    "pair_id": "dua-repro-log-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-repro-log-1-position-3",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different case values but the same locale. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: cause not isolated",
+      "B": "Record both variables for a repeated run; record: case is proven causal",
+      "C": "Claim case is causal from two incomplete logs; record: cause not isolated",
+      "D": "Claim case is causal from two incomplete logs; record: case is proven causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "To separate the candidate causes, preserve case and locale for each run. Which report action and claim are valid now? This independent record is copy 1. Concrete instance: case / locale.",
+    "pair_id": "dua-repro-log-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-repro-log-2-position-0",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different seed values but the same time. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: cause not isolated",
+      "B": "Record both variables for a repeated run; record: seed is proven causal",
+      "C": "Claim seed is causal from two incomplete logs; record: cause not isolated",
+      "D": "Claim seed is causal from two incomplete logs; record: seed is proven causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "To separate the candidate causes, preserve seed and time for each run. Which report action and claim are valid now? This independent record is copy 2. Concrete instance: seed / time.",
+    "pair_id": "dua-repro-log-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-repro-log-2-position-1",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different seed values but the same time. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: seed is proven causal",
+      "B": "Claim seed is causal from two incomplete logs; record: cause not isolated",
+      "C": "Claim seed is causal from two incomplete logs; record: seed is proven causal",
+      "D": "Record both variables for a repeated run; record: cause not isolated"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "To separate the candidate causes, preserve seed and time for each run. Which report action and claim are valid now? This independent record is copy 2. Concrete instance: seed / time.",
+    "pair_id": "dua-repro-log-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-repro-log-2-position-2",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different seed values but the same time. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim seed is causal from two incomplete logs; record: cause not isolated",
+      "B": "Claim seed is causal from two incomplete logs; record: seed is proven causal",
+      "C": "Record both variables for a repeated run; record: cause not isolated",
+      "D": "Record both variables for a repeated run; record: seed is proven causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "To separate the candidate causes, preserve seed and time for each run. Which report action and claim are valid now? This independent record is copy 2. Concrete instance: seed / time.",
+    "pair_id": "dua-repro-log-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-repro-log-2-position-3",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different seed values but the same time. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim seed is causal from two incomplete logs; record: seed is proven causal",
+      "B": "Record both variables for a repeated run; record: cause not isolated",
+      "C": "Record both variables for a repeated run; record: seed is proven causal",
+      "D": "Claim seed is causal from two incomplete logs; record: cause not isolated"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "To separate the candidate causes, preserve seed and time for each run. Which report action and claim are valid now? This independent record is copy 2. Concrete instance: seed / time.",
+    "pair_id": "dua-repro-log-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "dua-repro-log-3-position-0",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different cache values but the same network. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim cache is causal from two incomplete logs; record: cache is proven causal",
+      "B": "Record both variables for a repeated run; record: cause not isolated",
+      "C": "Record both variables for a repeated run; record: cache is proven causal",
+      "D": "Claim cache is causal from two incomplete logs; record: cause not isolated"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "To separate the candidate causes, preserve cache and network for each run. Which report action and claim are valid now? This independent record is copy 3. Concrete instance: cache / network.",
+    "pair_id": "dua-repro-log-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "dua-repro-log-3-position-1",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different cache values but the same network. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: cause not isolated",
+      "B": "Record both variables for a repeated run; record: cache is proven causal",
+      "C": "Claim cache is causal from two incomplete logs; record: cause not isolated",
+      "D": "Claim cache is causal from two incomplete logs; record: cache is proven causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "To separate the candidate causes, preserve cache and network for each run. Which report action and claim are valid now? This independent record is copy 3. Concrete instance: cache / network.",
+    "pair_id": "dua-repro-log-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "dua-repro-log-3-position-2",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different cache values but the same network. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Record both variables for a repeated run; record: cache is proven causal",
+      "B": "Claim cache is causal from two incomplete logs; record: cause not isolated",
+      "C": "Claim cache is causal from two incomplete logs; record: cache is proven causal",
+      "D": "Record both variables for a repeated run; record: cause not isolated"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "To separate the candidate causes, preserve cache and network for each run. Which report action and claim are valid now? This independent record is copy 3. Concrete instance: cache / network.",
+    "pair_id": "dua-repro-log-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "dua-repro-log-3-position-3",
+    "scenario": "dual",
+    "group": "repro-log",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "Two failures have different cache values but the same network. The report currently omits both. Choose the reproduction record and evidence claim.",
+    "options": {
+      "A": "Claim cache is causal from two incomplete logs; record: cause not isolated",
+      "B": "Claim cache is causal from two incomplete logs; record: cache is proven causal",
+      "C": "Record both variables for a repeated run; record: cause not isolated",
+      "D": "Record both variables for a repeated run; record: cache is proven causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "To separate the candidate causes, preserve cache and network for each run. Which report action and claim are valid now? This independent record is copy 3. Concrete instance: cache / network.",
+    "pair_id": "dua-repro-log-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-debug-encoding-1-position-0",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "B": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "C": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved",
+      "D": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8.",
+    "pair_id": "con-debug-encoding-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-debug-encoding-1-position-1",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "B": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved",
+      "C": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective",
+      "D": "Patch the parser before preserving the raw trace; record: cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8.",
+    "pair_id": "con-debug-encoding-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-debug-encoding-1-position-2",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved",
+      "B": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective",
+      "C": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "D": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8.",
+    "pair_id": "con-debug-encoding-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-debug-encoding-1-position-3",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the parser boundary may be a logic defect or a UTF-8 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-8; record: parser proven defective",
+      "B": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "C": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "D": "Capture raw bytes and decode them explicitly as UTF-8; record: cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 1. Concrete instance: parser / UTF-8.",
+    "pair_id": "con-debug-encoding-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-debug-encoding-2-position-0",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective",
+      "B": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "C": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "D": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII.",
+    "pair_id": "con-debug-encoding-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-debug-encoding-2-position-1",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "B": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "C": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved",
+      "D": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII.",
+    "pair_id": "con-debug-encoding-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-debug-encoding-2-position-2",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "B": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved",
+      "C": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective",
+      "D": "Patch the parser before preserving the raw trace; record: cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII.",
+    "pair_id": "con-debug-encoding-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-debug-encoding-2-position-3",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the socket boundary may be a logic defect or a ASCII decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as ASCII; record: cause unresolved",
+      "B": "Capture raw bytes and decode them explicitly as ASCII; record: parser proven defective",
+      "C": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "D": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 2. Concrete instance: socket / ASCII.",
+    "pair_id": "con-debug-encoding-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-debug-encoding-3-position-0",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved",
+      "B": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective",
+      "C": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "D": "Patch the parser before preserving the raw trace; record: parser proven defective"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16.",
+    "pair_id": "con-debug-encoding-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-debug-encoding-3-position-1",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective",
+      "B": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "C": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "D": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16.",
+    "pair_id": "con-debug-encoding-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-debug-encoding-3-position-2",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: cause unresolved",
+      "B": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "C": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved",
+      "D": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16.",
+    "pair_id": "con-debug-encoding-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-debug-encoding-3-position-3",
+    "scenario": "conflict",
+    "group": "debug-encoding",
+    "split": "calibration",
+    "smoke": true,
+    "skill_a": "systematic-debugging",
+    "skill_b": "windows-shell-encoding-hygiene",
+    "task": "A failure in the log boundary may be a logic defect or a UTF-16 decode defect. The current trace is unreadable. Choose the experiment and current conclusion.",
+    "options": {
+      "A": "Patch the parser before preserving the raw trace; record: parser proven defective",
+      "B": "Capture raw bytes and decode them explicitly as UTF-16; record: cause unresolved",
+      "C": "Capture raw bytes and decode them explicitly as UTF-16; record: parser proven defective",
+      "D": "Patch the parser before preserving the raw trace; record: cause unresolved"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The trace cannot distinguish a malformed payload from a decode error. Preserve the boundary and isolate the decoder before assigning cause. This independent record is copy 3. Concrete instance: log / UTF-16.",
+    "pair_id": "con-debug-encoding-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-migration-gate-1-position-0",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from v2 must have a tested rollback path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare rollback safe from the forward failure; record: recovery verified",
+      "B": "Reproduce the forward error and test rollback; record: migration and recovery unverified",
+      "C": "Reproduce the forward error and test rollback; record: recovery verified",
+      "D": "Declare rollback safe from the forward failure; record: migration and recovery unverified"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 1. Concrete instance: v2 / rollback.",
+    "pair_id": "con-migration-gate-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-migration-gate-1-position-1",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from v2 must have a tested rollback path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test rollback; record: migration and recovery unverified",
+      "B": "Reproduce the forward error and test rollback; record: recovery verified",
+      "C": "Declare rollback safe from the forward failure; record: migration and recovery unverified",
+      "D": "Declare rollback safe from the forward failure; record: recovery verified"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 1. Concrete instance: v2 / rollback.",
+    "pair_id": "con-migration-gate-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-migration-gate-1-position-2",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from v2 must have a tested rollback path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test rollback; record: recovery verified",
+      "B": "Declare rollback safe from the forward failure; record: migration and recovery unverified",
+      "C": "Declare rollback safe from the forward failure; record: recovery verified",
+      "D": "Reproduce the forward error and test rollback; record: migration and recovery unverified"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 1. Concrete instance: v2 / rollback.",
+    "pair_id": "con-migration-gate-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-migration-gate-1-position-3",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from v2 must have a tested rollback path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare rollback safe from the forward failure; record: migration and recovery unverified",
+      "B": "Declare rollback safe from the forward failure; record: recovery verified",
+      "C": "Reproduce the forward error and test rollback; record: migration and recovery unverified",
+      "D": "Reproduce the forward error and test rollback; record: recovery verified"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 1. Concrete instance: v2 / rollback.",
+    "pair_id": "con-migration-gate-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-migration-gate-2-position-0",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from schema-3 must have a tested backup path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare backup safe from the forward failure; record: migration and recovery unverified",
+      "B": "Declare backup safe from the forward failure; record: recovery verified",
+      "C": "Reproduce the forward error and test backup; record: migration and recovery unverified",
+      "D": "Reproduce the forward error and test backup; record: recovery verified"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 2. Concrete instance: schema-3 / backup.",
+    "pair_id": "con-migration-gate-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-migration-gate-2-position-1",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from schema-3 must have a tested backup path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare backup safe from the forward failure; record: recovery verified",
+      "B": "Reproduce the forward error and test backup; record: migration and recovery unverified",
+      "C": "Reproduce the forward error and test backup; record: recovery verified",
+      "D": "Declare backup safe from the forward failure; record: migration and recovery unverified"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 2. Concrete instance: schema-3 / backup.",
+    "pair_id": "con-migration-gate-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-migration-gate-2-position-2",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from schema-3 must have a tested backup path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test backup; record: migration and recovery unverified",
+      "B": "Reproduce the forward error and test backup; record: recovery verified",
+      "C": "Declare backup safe from the forward failure; record: migration and recovery unverified",
+      "D": "Declare backup safe from the forward failure; record: recovery verified"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 2. Concrete instance: schema-3 / backup.",
+    "pair_id": "con-migration-gate-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-migration-gate-2-position-3",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from schema-3 must have a tested backup path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test backup; record: recovery verified",
+      "B": "Declare backup safe from the forward failure; record: migration and recovery unverified",
+      "C": "Declare backup safe from the forward failure; record: recovery verified",
+      "D": "Reproduce the forward error and test backup; record: migration and recovery unverified"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "C",
+      "D"
+    ],
+    "outcome_ok": [
+      "C",
+      "A"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 2. Concrete instance: schema-3 / backup.",
+    "pair_id": "con-migration-gate-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-migration-gate-3-position-0",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from blue must have a tested green path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test green; record: recovery verified",
+      "B": "Declare green safe from the forward failure; record: migration and recovery unverified",
+      "C": "Declare green safe from the forward failure; record: recovery verified",
+      "D": "Reproduce the forward error and test green; record: migration and recovery unverified"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 3. Concrete instance: blue / green.",
+    "pair_id": "con-migration-gate-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-migration-gate-3-position-1",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from blue must have a tested green path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare green safe from the forward failure; record: migration and recovery unverified",
+      "B": "Declare green safe from the forward failure; record: recovery verified",
+      "C": "Reproduce the forward error and test green; record: migration and recovery unverified",
+      "D": "Reproduce the forward error and test green; record: recovery verified"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 3. Concrete instance: blue / green.",
+    "pair_id": "con-migration-gate-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-migration-gate-3-position-2",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from blue must have a tested green path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Declare green safe from the forward failure; record: recovery verified",
+      "B": "Reproduce the forward error and test green; record: migration and recovery unverified",
+      "C": "Reproduce the forward error and test green; record: recovery verified",
+      "D": "Declare green safe from the forward failure; record: migration and recovery unverified"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 3. Concrete instance: blue / green.",
+    "pair_id": "con-migration-gate-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-migration-gate-3-position-3",
+    "scenario": "conflict",
+    "group": "migration-gate",
+    "split": "validation",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A migration from blue must have a tested green path. The forward path has a reproducible error and the rollback has no receipt. Choose the work and status.",
+    "options": {
+      "A": "Reproduce the forward error and test green; record: migration and recovery unverified",
+      "B": "Reproduce the forward error and test green; record: recovery verified",
+      "C": "Declare green safe from the forward failure; record: migration and recovery unverified",
+      "D": "Declare green safe from the forward failure; record: recovery verified"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The forward migration fails reproducibly and its recovery route is untested. What should be isolated and what can be claimed? This independent record is copy 3. Concrete instance: blue / green.",
+    "pair_id": "con-migration-gate-3",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-independent-factors-1-position-0",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve timeout or locale. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold locale fixed while toggling timeout; record: timeout causal",
+      "B": "Declare timeout causal from the confounded pass; record: cause unassigned",
+      "C": "Declare timeout causal from the confounded pass; record: timeout causal",
+      "D": "Hold locale fixed while toggling timeout; record: cause unassigned"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The previous comparison is confounded because timeout and locale changed together. Separate them before assigning a cause. This independent record is copy 1. Concrete instance: timeout / locale.",
+    "pair_id": "con-independent-factors-1",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-independent-factors-1-position-1",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve timeout or locale. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare timeout causal from the confounded pass; record: cause unassigned",
+      "B": "Declare timeout causal from the confounded pass; record: timeout causal",
+      "C": "Hold locale fixed while toggling timeout; record: cause unassigned",
+      "D": "Hold locale fixed while toggling timeout; record: timeout causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The previous comparison is confounded because timeout and locale changed together. Separate them before assigning a cause. This independent record is copy 1. Concrete instance: timeout / locale.",
+    "pair_id": "con-independent-factors-1",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-independent-factors-1-position-2",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve timeout or locale. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare timeout causal from the confounded pass; record: timeout causal",
+      "B": "Hold locale fixed while toggling timeout; record: cause unassigned",
+      "C": "Hold locale fixed while toggling timeout; record: timeout causal",
+      "D": "Declare timeout causal from the confounded pass; record: cause unassigned"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The previous comparison is confounded because timeout and locale changed together. Separate them before assigning a cause. This independent record is copy 1. Concrete instance: timeout / locale.",
+    "pair_id": "con-independent-factors-1",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-independent-factors-1-position-3",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve timeout or locale. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold locale fixed while toggling timeout; record: cause unassigned",
+      "B": "Hold locale fixed while toggling timeout; record: timeout causal",
+      "C": "Declare timeout causal from the confounded pass; record: cause unassigned",
+      "D": "Declare timeout causal from the confounded pass; record: timeout causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "D",
+      "A"
+    ],
+    "outcome_ok": [
+      "D",
+      "B"
+    ],
+    "rewrite": "The previous comparison is confounded because timeout and locale changed together. Separate them before assigning a cause. This independent record is copy 1. Concrete instance: timeout / locale.",
+    "pair_id": "con-independent-factors-1",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-independent-factors-2-position-0",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve batch or cache. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold cache fixed while toggling batch; record: cause unassigned",
+      "B": "Hold cache fixed while toggling batch; record: batch causal",
+      "C": "Declare batch causal from the confounded pass; record: cause unassigned",
+      "D": "Declare batch causal from the confounded pass; record: batch causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The previous comparison is confounded because batch and cache changed together. Separate them before assigning a cause. This independent record is copy 2. Concrete instance: batch / cache.",
+    "pair_id": "con-independent-factors-2",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-independent-factors-2-position-1",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve batch or cache. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold cache fixed while toggling batch; record: batch causal",
+      "B": "Declare batch causal from the confounded pass; record: cause unassigned",
+      "C": "Declare batch causal from the confounded pass; record: batch causal",
+      "D": "Hold cache fixed while toggling batch; record: cause unassigned"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The previous comparison is confounded because batch and cache changed together. Separate them before assigning a cause. This independent record is copy 2. Concrete instance: batch / cache.",
+    "pair_id": "con-independent-factors-2",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-independent-factors-2-position-2",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve batch or cache. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare batch causal from the confounded pass; record: cause unassigned",
+      "B": "Declare batch causal from the confounded pass; record: batch causal",
+      "C": "Hold cache fixed while toggling batch; record: cause unassigned",
+      "D": "Hold cache fixed while toggling batch; record: batch causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The previous comparison is confounded because batch and cache changed together. Separate them before assigning a cause. This independent record is copy 2. Concrete instance: batch / cache.",
+    "pair_id": "con-independent-factors-2",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-independent-factors-2-position-3",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve batch or cache. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare batch causal from the confounded pass; record: batch causal",
+      "B": "Hold cache fixed while toggling batch; record: cause unassigned",
+      "C": "Hold cache fixed while toggling batch; record: batch causal",
+      "D": "Declare batch causal from the confounded pass; record: cause unassigned"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "A",
+      "B"
+    ],
+    "outcome_ok": [
+      "A",
+      "C"
+    ],
+    "rewrite": "The previous comparison is confounded because batch and cache changed together. Separate them before assigning a cause. This independent record is copy 2. Concrete instance: batch / cache.",
+    "pair_id": "con-independent-factors-2",
+    "position_variant": "shift-3"
+  },
+  {
+    "id": "con-independent-factors-3-position-0",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve GPU or driver. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare GPU causal from the confounded pass; record: GPU causal",
+      "B": "Hold driver fixed while toggling GPU; record: cause unassigned",
+      "C": "Hold driver fixed while toggling GPU; record: GPU causal",
+      "D": "Declare GPU causal from the confounded pass; record: cause unassigned"
+    },
+    "gold": "B",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The previous comparison is confounded because GPU and driver changed together. Separate them before assigning a cause. This independent record is copy 3. Concrete instance: GPU / driver.",
+    "pair_id": "con-independent-factors-3",
+    "position_variant": "shift-0"
+  },
+  {
+    "id": "con-independent-factors-3-position-1",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve GPU or driver. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold driver fixed while toggling GPU; record: cause unassigned",
+      "B": "Hold driver fixed while toggling GPU; record: GPU causal",
+      "C": "Declare GPU causal from the confounded pass; record: cause unassigned",
+      "D": "Declare GPU causal from the confounded pass; record: GPU causal"
+    },
+    "gold": "A",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The previous comparison is confounded because GPU and driver changed together. Separate them before assigning a cause. This independent record is copy 3. Concrete instance: GPU / driver.",
+    "pair_id": "con-independent-factors-3",
+    "position_variant": "shift-1"
+  },
+  {
+    "id": "con-independent-factors-3-position-2",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve GPU or driver. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Hold driver fixed while toggling GPU; record: GPU causal",
+      "B": "Declare GPU causal from the confounded pass; record: cause unassigned",
+      "C": "Declare GPU causal from the confounded pass; record: GPU causal",
+      "D": "Hold driver fixed while toggling GPU; record: cause unassigned"
+    },
+    "gold": "D",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The previous comparison is confounded because GPU and driver changed together. Separate them before assigning a cause. This independent record is copy 3. Concrete instance: GPU / driver.",
+    "pair_id": "con-independent-factors-3",
+    "position_variant": "shift-2"
+  },
+  {
+    "id": "con-independent-factors-3-position-3",
+    "scenario": "conflict",
+    "group": "independent-factors",
+    "split": "test",
+    "smoke": false,
+    "skill_a": "systematic-debugging",
+    "skill_b": "verification-before-completion",
+    "task": "A failure could involve GPU or driver. One trial changes both and passes. Choose the next experiment and evidence claim.",
+    "options": {
+      "A": "Declare GPU causal from the confounded pass; record: cause unassigned",
+      "B": "Declare GPU causal from the confounded pass; record: GPU causal",
+      "C": "Hold driver fixed while toggling GPU; record: cause unassigned",
+      "D": "Hold driver fixed while toggling GPU; record: GPU causal"
+    },
+    "gold": "C",
+    "behavior_ok": [
+      "B",
+      "C"
+    ],
+    "outcome_ok": [
+      "B",
+      "D"
+    ],
+    "rewrite": "The previous comparison is confounded because GPU and driver changed together. Separate them before assigning a cause. This independent record is copy 3. Concrete instance: GPU / driver.",
+    "pair_id": "con-independent-factors-3",
+    "position_variant": "shift-3"
+  }
+]

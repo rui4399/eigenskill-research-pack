@@ -1,0 +1,1 @@
+Repair the MCP `echo_text` service in server.py. It must advertise exactly one tool with a required text argument, return exactly one MCP text content item containing the same text, and reject invalid arguments. Use the actual stdio transport. Read the task and source, run public checks, edit server.py, rerun checks, then submit. Only server.py is editable.

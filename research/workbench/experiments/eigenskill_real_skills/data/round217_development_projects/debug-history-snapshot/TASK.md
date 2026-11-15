@@ -1,0 +1,1 @@
+Repair remember(history,current). current maps strings to lists of integers. Append an independent snapshot of current to history in place and return None. Later mutation of current, its lists, or the snapshot must not affect the other. Preserve existing history entries and preserve current.

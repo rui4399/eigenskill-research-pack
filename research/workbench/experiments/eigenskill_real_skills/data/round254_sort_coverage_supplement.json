@@ -1,0 +1,11 @@
+{
+  "version": "sort-coverage-r254",
+  "parent_manifest_sha256": "799ef816f0e0b3c8895ded3c371397c74c4cd04c4d7e804271d1ed0bf3e2d139",
+  "task": "property-sort-oracle",
+  "appended_tests": "\nfrom itertools import product\noriginals=[list(s) for n in range(3) for s in product([-1,0,1],repeat=n)]\nresults=[list(s) for n in range(4) for s in product([-1,0,1,2],repeat=n)]\nfor original in originals:\n    for result in results:\n        saved_original=list(original); saved_result=list(result)\n        expected=result==sorted(original)\n        assert solution.valid_sort(original,result) is expected\n        assert original==saved_original and result==saved_result\n",
+  "appended_tests_sha256": "6fc864d496fa8974a5a4ebd03457a628adb529d5b4969f40d2ec4d09f4d75765",
+  "finite_pairs": 1105,
+  "developed_after_observing_outputs": true,
+  "changes_generation_prompt": false,
+  "scope": "Post-hoc public development coverage diagnostic, not an independent evaluation or new live acceptance"
+}

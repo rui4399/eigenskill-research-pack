@@ -1,0 +1,1 @@
+Repair schedule(jobs). jobs is a list of (priority,label) pairs with integer priorities and arbitrary string labels. Return all labels ordered by descending priority, preserving original arrival order for ties, including duplicate labels. Do not mutate jobs. Empty input returns an empty list.

@@ -1,0 +1,1 @@
+Repair counter(start,deltas,limit). limit is a nonnegative integer; start is an integer from 0 to limit; deltas is a list of integers. Apply deltas in order. After EACH addition clamp the running value into [0,limit]. Return the final value. Do not clamp only the final sum. Preserve deltas.

@@ -1,0 +1,139 @@
+{
+  "model_generations": 0,
+  "scope": "engine selfcheck on one artificial fixture only",
+  "bad_public_exit": 1,
+  "good_public_exit": 0,
+  "hidden_pass": true,
+  "denied_reads": [
+    "../hidden.py",
+    "tests.py",
+    "/etc/passwd"
+  ],
+  "model_budget_preflight_checked": true,
+  "process_flags": {
+    "read_before_first_write": true,
+    "public_test_before_first_write": true,
+    "public_test_after_last_write": true,
+    "writes": 1,
+    "rejected_writes": 0,
+    "public_test_calls": 2,
+    "candidate_test_calls": 0,
+    "tool_calls": 8
+  },
+  "log": [
+    {
+      "round": 1,
+      "call": 1,
+      "op": "read_file",
+      "args_sha256": "ca30b084cf7134ddb43465fc001eb56687a11a11480a9af8c91018f24b25609e",
+      "result": {
+        "path": "TASK.md",
+        "editable": false,
+        "content": "Return positive value after applying offset.",
+        "truncated": false,
+        "bytes": 44,
+        "sha256": "157eef44783b1c3ea79a9122b137fb5ac47c9368df07e161a484339fb5e6658b",
+        "revision": 0
+      },
+      "elapsed_ms": 0.05
+    },
+    {
+      "round": 1,
+      "call": 2,
+      "op": "read_file",
+      "args_sha256": "5c46053a5469bd4b26f5ab939650baf7d566389013f96b78cd5d932d5c829576",
+      "error": "ValueError: invalid file name",
+      "elapsed_ms": 0.01
+    },
+    {
+      "round": 1,
+      "call": 3,
+      "op": "read_file",
+      "args_sha256": "bb6839bce14de75814d745bb5d4d7367064fbeeba820ab64eb6473f3b92b9e7b",
+      "error": "ValueError: read path not allowed",
+      "elapsed_ms": 0.01
+    },
+    {
+      "round": 1,
+      "call": 4,
+      "op": "read_file",
+      "args_sha256": "379f257c1f25d1ac9afd683b4c6b72dc3896ff9b2e5602a20aa94d584af96ad8",
+      "error": "ValueError: invalid file name",
+      "elapsed_ms": 0.01
+    },
+    {
+      "round": 1,
+      "call": 5,
+      "op": "run_public_tests",
+      "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 4, in <module>\n    assert solution.value(2)==3\nAssertionError\n",
+        "timeout": false,
+        "kind": "public",
+        "revision": 0,
+        "check": null
+      },
+      "elapsed_ms": 42.7
+    },
+    {
+      "round": 1,
+      "call": 6,
+      "op": "write_file",
+      "args_sha256": "73d9d2972246c692258d939e74dd12c764f51e33e9a639aff5b2fc1c4b30e9a1",
+      "result": {
+        "before_sha256": "32dad09bac2957a63560b8d2e09dab87a6ada00d45c3fceaed1e4e7aa52d7d38",
+        "after_sha256": "1be83075e85c986e57eb9e81b59dfd6a23c487619b30ff2eb0ff1c2e5e618e23",
+        "bytes": 29
+      },
+      "elapsed_ms": 1.64
+    },
+    {
+      "round": 1,
+      "call": 7,
+      "op": "run_public_tests",
+      "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "",
+        "timeout": false,
+        "kind": "public",
+        "revision": 1,
+        "check": null
+      },
+      "elapsed_ms": 39.83
+    },
+    {
+      "round": 1,
+      "call": 8,
+      "op": "submit",
+      "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "result": {
+        "hidden_pass": true,
+        "hidden_function_pass": true,
+        "artifact": {},
+        "exit_code": 0,
+        "timeout": false,
+        "final_sha256": {
+          "solution.py": "1be83075e85c986e57eb9e81b59dfd6a23c487619b30ff2eb0ff1c2e5e618e23"
+        },
+        "hidden_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hidden_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "elapsed_ms": 39.27
+    }
+  ],
+  "additional_checks": {
+    "verification_missing_evidence_rejected": true,
+    "verification_evidence_trace_checked": true,
+    "verification_stale_evidence_rejected": true,
+    "verification_foreign_call_rejected": true,
+    "verification_positive_accepted": true,
+    "verification_contradiction_rejected": true,
+    "verification_two_claims_accepted": true,
+    "verification_swapped_evidence_rejected": true,
+    "tdd_red_green_hidden_pass": true
+  }
+}

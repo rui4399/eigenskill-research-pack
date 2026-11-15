@@ -1,0 +1,2139 @@
+{
+  "date": "2026-06-16T11:06:30+00:00",
+  "passed": true,
+  "gate_count": 77,
+  "passed_count": 77,
+  "failed_count": 0,
+  "categories": [
+    "allocation comparator",
+    "artifact integrity",
+    "c++ runtime",
+    "calibration robustness",
+    "capability retention",
+    "decode integration",
+    "evidence",
+    "kernel",
+    "matched PTQ baseline",
+    "official PTQ readiness",
+    "paper alignment",
+    "ptq comparator",
+    "qkv replacement",
+    "quality",
+    "repo hygiene",
+    "rotation comparator",
+    "runtime profile",
+    "runtime wiring",
+    "selected-row",
+    "task execution smoke",
+    "task execution subset",
+    "task retention",
+    "theory"
+  ],
+  "entries": [
+    {
+      "label": "public_hygiene",
+      "category": "repo hygiene",
+      "path": "outputs\\real_system_packer_2026-06-05\\public_repo_hygiene_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tracked files 2469; forbidden files 0; placeholders 0",
+      "summary": {
+        "tracked_file_count": 2469,
+        "forbidden_file_count": 0,
+        "root_clutter_count": 0,
+        "placeholder_count": 0,
+        "entrypoint_finding_count": 0
+      }
+    },
+    {
+      "label": "calibration_instability",
+      "category": "calibration robustness",
+      "path": "outputs\\calibration_instability_benchmark_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; unstable 3; min rho -0.0440; mean Spearman 0.0713; mean Jaccard 0.4349; top20 Jaccard 0.1022",
+      "summary": {
+        "case_count": 3,
+        "unstable_case_count": 3,
+        "mean_score_spearman": 0.07129043833856386,
+        "min_score_spearman": -0.04401365635747402,
+        "max_score_spearman": 0.1844652271749704,
+        "mean_positive_jaccard": 0.4349352960985231,
+        "mean_top20_jaccard": 0.10219994430520746,
+        "instability_spearman_threshold": 0.3,
+        "instability_jaccard_threshold": 0.55
+      }
+    },
+    {
+      "label": "sensitivity_perturbation_matrix",
+      "category": "calibration robustness",
+      "path": "outputs\\sensitivity_perturbation_matrix_qwen25_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; sample-size rho 0.6356; model-scale rho 0.1273; separation 0.5082",
+      "summary": {
+        "case_count": 3,
+        "axis_count": 2,
+        "axes": [
+          "model_scale",
+          "sample_size"
+        ],
+        "sample_size_case_count": 2,
+        "model_scale_case_count": 1,
+        "sample_size_mean_spearman": 0.6355663365735722,
+        "sample_size_min_top20_jaccard": 0.48148148148148145,
+        "model_scale_mean_spearman": 0.12733357887035468,
+        "model_scale_mean_top20_jaccard": 0.2903225806451613,
+        "perturbation_separation_margin": 0.5082327577032175,
+        "min_sample_size_spearman": 0.5,
+        "max_model_scale_spearman": 0.3,
+        "min_separation_margin": 0.2
+      }
+    },
+    {
+      "label": "calibration_seed_stability",
+      "category": "calibration robustness",
+      "path": "outputs\\calibration_seed_stability_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; prompt selections 6; finite pairs 15; min rho 0.2284; mean rho CI [0.3557, 0.5174]; min top20 0.3793; mean top20 CI [0.4200, 0.5292]; mean Spearman 0.4324; mean Jaccard 0.5734; mean Jaccard CI [0.5375, 0.6120]; top20 Jaccard 0.4672",
+      "summary": {
+        "case_count": 6,
+        "pair_count": 15,
+        "finite_pair_count": 15,
+        "unique_prompt_selection_count": 6,
+        "mean_score_spearman": 0.4324065883419552,
+        "mean_score_spearman_ci": {
+          "samples": 5000,
+          "low": 0.35570861942261683,
+          "high": 0.5173547956383008
+        },
+        "min_score_spearman": 0.22835302201061253,
+        "max_score_spearman": 0.7441896842115889,
+        "mean_top20_jaccard": 0.4671577889968694,
+        "mean_top20_jaccard_ci": {
+          "samples": 5000,
+          "low": 0.4199636038716498,
+          "high": 0.5292013223047706
+        },
+        "min_top20_jaccard": 0.3793103448275862,
+        "mean_positive_jaccard": 0.573419457112976,
+        "mean_positive_jaccard_ci": {
+          "samples": 5000,
+          "low": 0.5374845147869265,
+          "high": 0.6119734140053951
+        },
+        "min_positive_jaccard": 0.463768115942029
+      }
+    },
+    {
+      "label": "csi_vs_n_curve",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_vs_n_curve_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; rho gain 0.2920; top20 gain 0.2651; positive gain 0.1797; rho monotonic True",
+      "summary": {
+        "point_count": 3,
+        "min_n": 2,
+        "max_n": 8,
+        "mean_score_spearman_gain": 0.29200346957219175,
+        "mean_top20_jaccard_gain": 0.2651499583891168,
+        "mean_positive_jaccard_gain": 0.17972187531693273,
+        "mean_score_spearman_monotonic": true,
+        "mean_top20_jaccard_monotonic": true,
+        "mean_positive_jaccard_monotonic": true
+      }
+    },
+    {
+      "label": "csi_trend_significance",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_trend_significance_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; min gain CI low 0.1352; min dominance 0.9422; gain CI positive True; dominance high True",
+      "summary": {
+        "point_count": 3,
+        "min_n": 2,
+        "max_n": 8,
+        "bootstrap_samples": 5000,
+        "min_full_range_gain_low": 0.1351511425123547,
+        "min_full_range_dominance_probability": 0.9422222222222222,
+        "all_full_range_gain_ci_positive": true,
+        "all_full_range_dominance_high": true
+      }
+    },
+    {
+      "label": "csi_null_permutation",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_null_permutation_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; min observed gain 0.1797; max Holm p 0.000149993; all gains positive True; Holm significant True",
+      "summary": {
+        "min_n": 2,
+        "max_n": 8,
+        "point_count": 3,
+        "permutation_samples": 20000,
+        "min_observed_gain": 0.17972187531693273,
+        "max_holm_adjusted_p_value": 0.00014999250037498125,
+        "all_observed_gains_positive": true,
+        "all_holm_significant": true
+      }
+    },
+    {
+      "label": "csi_vs_n_curve_qwen25_1p5b",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_vs_n_curve_qwen25_1p5b_2026_06_11.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; rho gain 0.3508; top20 gain 0.1797; positive gain 0.1747; rho monotonic True",
+      "summary": {
+        "point_count": 3,
+        "min_n": 2,
+        "max_n": 8,
+        "mean_score_spearman_gain": 0.35080162031093054,
+        "mean_top20_jaccard_gain": 0.17967373645141976,
+        "mean_positive_jaccard_gain": 0.17471950440421596,
+        "mean_score_spearman_monotonic": true,
+        "mean_top20_jaccard_monotonic": true,
+        "mean_positive_jaccard_monotonic": true
+      }
+    },
+    {
+      "label": "csi_trend_significance_qwen25_1p5b",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_trend_significance_qwen25_1p5b_2026_06_11.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; min gain CI low 0.1197; min dominance 0.9156; gain CI positive True; dominance high True",
+      "summary": {
+        "point_count": 3,
+        "min_n": 2,
+        "max_n": 8,
+        "bootstrap_samples": 5000,
+        "min_full_range_gain_low": 0.11967357140223518,
+        "min_full_range_dominance_probability": 0.9155555555555556,
+        "all_full_range_gain_ci_positive": true,
+        "all_full_range_dominance_high": true
+      }
+    },
+    {
+      "label": "csi_null_permutation_qwen25_1p5b",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_null_permutation_qwen25_1p5b_2026_06_11.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; min observed gain 0.1747; max Holm p 0.000149993; all gains positive True; Holm significant True",
+      "summary": {
+        "min_n": 2,
+        "max_n": 8,
+        "point_count": 3,
+        "permutation_samples": 20000,
+        "min_observed_gain": 0.17471950440421596,
+        "max_holm_adjusted_p_value": 0.00014999250037498125,
+        "all_observed_gains_positive": true,
+        "all_holm_significant": true
+      }
+    },
+    {
+      "label": "csi_cross_scale_qwen25",
+      "category": "calibration robustness",
+      "path": "outputs\\csi_cross_scale_qwen25_0p5b_vs_1p5b_2026_06_11.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "common n 3; right lower all metrics True; right larger gains 1/3",
+      "summary": {
+        "common_n_count": 3,
+        "common_n": [
+          2,
+          4,
+          8
+        ],
+        "right_lower_all_same_n_metrics": true,
+        "right_gain_larger_by_metric": {
+          "mean_score_spearman": true,
+          "mean_top20_jaccard": false,
+          "mean_positive_jaccard": false
+        }
+      }
+    },
+    {
+      "label": "csi_cross_scale_paper_artifacts_qwen25",
+      "category": "artifact integrity",
+      "path": "outputs\\csi_cross_scale_paper_artifacts_qwen25_0p5b_vs_1p5b_2026_06_12.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "n/a",
+      "summary": {}
+    },
+    {
+      "label": "rank_inversion_theory",
+      "category": "theory",
+      "path": "outputs\\rank_inversion_theory_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "points 3; n 2->8; mean inversion init 0.2418; mean inversion final 0.1442; margin inversion init 0.0969; margin inversion final 0.0427; mean bound final 0.6097; margin bound final 0.2713; mean inversion decreasing True; margin inversion decreasing True",
+      "summary": {
+        "point_count": 3,
+        "min_n": 2,
+        "max_n": 8,
+        "margin_quantile": 0.75,
+        "mean_empirical_inversion_rate_initial": 0.241776462575448,
+        "mean_empirical_inversion_rate_final": 0.14416079185359254,
+        "mean_chebyshev_bound_initial": 0.8472996060178666,
+        "mean_chebyshev_bound_final": 0.6096554479324002,
+        "margin_empirical_inversion_rate_initial": 0.09694280078895463,
+        "margin_empirical_inversion_rate_final": 0.04269913604860913,
+        "margin_chebyshev_bound_initial": 0.5974430575815372,
+        "margin_chebyshev_bound_final": 0.27132006521861096,
+        "max_final_margin_inversion_rate": 0.1,
+        "mean_empirical_inversion_rate_decreasing": true,
+        "mean_chebyshev_bound_decreasing": true,
+        "margin_empirical_inversion_rate_decreasing": true,
+        "margin_chebyshev_bound_decreasing": true
+      }
+    },
+    {
+      "label": "calibration_robustness_stress",
+      "category": "calibration robustness",
+      "path": "outputs\\calibration_robustness_stress_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 11; wins/uniform 11; wins/best-random 11; wins/random-mean 11; mean margin/uniform 4.2942; mean margin/uniform CI [3.0664, 5.6886]; worst margin/uniform 1.3608; mean margin/best-random 1.1622; mean margin/best-random CI [0.6143, 1.7982]; worst margin/best-random 0.1120; mean margin/random-mean 2.7444; mean margin/random-mean CI [1.7921, 3.5862]; worst margin/random-mean 0.5656; mean FP16 regret 4.1683; max FP16 regret 11.6693; sign p/uniform 0.00048828; sign p/best-random 0.00048828; sign p/random-mean 0.00048828",
+      "summary": {
+        "case_count": 11,
+        "target_wins_vs_uniform": 11,
+        "target_wins_vs_best_random": 11,
+        "target_wins_vs_random_mean": 11,
+        "uniform_win_rate": 1.0,
+        "best_random_win_rate": 1.0,
+        "random_mean_win_rate": 1.0,
+        "mean_margin_vs_uniform": 4.2942405184309145,
+        "worst_margin_vs_uniform": 1.3607792820457902,
+        "mean_margin_vs_uniform_ci": {
+          "count": 11,
+          "mean": 4.2942405184309145,
+          "low": 3.0664239780183062,
+          "high": 5.688595435708094,
+          "iterations": 2000,
+          "alpha": 0.05,
+          "seed": 20260607
+        },
+        "mean_margin_vs_best_random": 1.162221264122223,
+        "worst_margin_vs_best_random": 0.1119865585595079,
+        "mean_margin_vs_best_random_ci": {
+          "count": 11,
+          "mean": 1.162221264122223,
+          "low": 0.614276964095333,
+          "high": 1.798172557881353,
+          "iterations": 2000,
+          "alpha": 0.05,
+          "seed": 20260608
+        },
+        "mean_margin_vs_random_mean": 2.7444277805455406,
+        "worst_margin_vs_random_mean": 0.5655642331505035,
+        "mean_margin_vs_random_mean_ci": {
+          "count": 11,
+          "mean": 2.7444277805455406,
+          "low": 1.7920670355504051,
+          "high": 3.5861660123155272,
+          "iterations": 2000,
+          "alpha": 0.05,
+          "seed": 20260609
+        },
+        "mean_fp16_regret": 4.168331849006004,
+        "max_fp16_regret": 11.669348444723191,
+        "sign_test_p_vs_uniform": 0.00048828125,
+        "sign_test_p_vs_best_random": 0.00048828125,
+        "sign_test_p_vs_random_mean": 0.00048828125
+      }
+    },
+    {
+      "label": "consensus_transfer_boundary",
+      "category": "allocation comparator",
+      "path": "outputs\\consensus_transfer_boundary_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; slices 4; wins/left-single 4; wins/right-single 2; wins/best-single 2; wins/worst-single 4; min margin/worst-single 0.8726; mean regret/best-single 0.0043; max regret/best-single 0.3046",
+      "summary": {
+        "case_count": 2,
+        "slice_count": 4,
+        "consensus_wins_vs_left_single": 4,
+        "consensus_wins_vs_right_single": 2,
+        "consensus_wins_vs_best_single": 2,
+        "consensus_wins_vs_worst_single": 4,
+        "worst_single_win_rate": 1.0,
+        "mean_margin_vs_worst_single": 2.185522799406198,
+        "min_margin_vs_worst_single": 0.8726341973482512,
+        "mean_regret_vs_best_single": 0.004297227918065971,
+        "max_regret_vs_best_single": 0.3045814255688839,
+        "max_allowed_regret_vs_best_single": 0.5
+      }
+    },
+    {
+      "label": "interaction_swap_boundary",
+      "category": "allocation comparator",
+      "path": "outputs\\interaction_swap_boundary_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; trials 16; improved cases 1; improved trials 5; interaction counterexamples 5; max best improvement 0.0502; transfer positives 1; transfer max regret 0.0087; VRAM 0.8487",
+      "summary": {
+        "case_count": 3,
+        "total_trials": 16,
+        "improved_case_count": 1,
+        "improved_trial_count": 5,
+        "interaction_counterexample_count": 5,
+        "mean_best_improvement_ppl": 0.01672160454678225,
+        "max_best_improvement_ppl": 0.05016481364034675,
+        "min_best_improvement_ppl": 0.0,
+        "transfer_row_count": 2,
+        "transfer_positive_rows": 1,
+        "transfer_max_regret_ppl": 0.008701,
+        "max_allowed_transfer_regret_ppl": 0.02,
+        "max_guard_vram_ratio": 0.8487302171512697,
+        "max_allowed_guard_vram_ratio": 0.85
+      }
+    },
+    {
+      "label": "paper_evidence_alignment",
+      "category": "paper alignment",
+      "path": "outputs\\paper_evidence_alignment_gate_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "required refs 59; missing refs 0; paper paths 68; missing paths 0; unsafe claims 0; stale tokens 0; ledger gates 77",
+      "summary": {
+        "paper": "paper_drafts\\eigenskill_q_research_draft_en_2026_06_07.md",
+        "required_reference_count": 59,
+        "missing_required_reference_count": 0,
+        "referenced_repo_path_count": 68,
+        "missing_referenced_path_count": 0,
+        "stale_token_count": 0,
+        "unsafe_claim_count": 0,
+        "ledger_gate_count": 77,
+        "ledger_gate_count_mentioned": true
+      }
+    },
+    {
+      "label": "esmp_package",
+      "category": "artifact integrity",
+      "path": "outputs\\real_system_packer_2026-06-05\\esmp_package_verify_qwen3_0p6b_limit8_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "checked modules 8/8; missing files 0; failed modules 0; checked compression 6.2797x",
+      "summary": {
+        "checked_module_count": 8,
+        "requested_module_count": 8,
+        "missing_file_count": 0,
+        "failed_module_count": 0,
+        "compression_ratio_vs_fp32_checked": 6.279659106281282
+      }
+    },
+    {
+      "label": "triton_shape_family",
+      "category": "kernel",
+      "path": "outputs\\real_system_packer_2026-06-05\\triton_qwen_shape_family_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "configs 96/96; FP16 wins 10; best FP16 2.7647x; VRAM 0.4514",
+      "summary": {
+        "total_configs": 96,
+        "valid_configs": 96,
+        "failed_configs": 0,
+        "fp16_wins": 10,
+        "rowwise_wins": 78,
+        "best_fp16_speedup": 2.7646927469778215,
+        "best_rowwise_speedup": 5.179413564992068,
+        "max_rel_l2": 0.14919528365135193,
+        "max_guard_vram_ratio": 0.4513556618819777,
+        "best_compression_vs_fp16": 3.7440585009140768,
+        "best_fp16_config": {
+          "batch": 8,
+          "block_k": 64,
+          "block_m": 32,
+          "block_n": 32,
+          "cols": 1024,
+          "compression_ratio_vs_fp16": 3.7034358047016274,
+          "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+          "fp16_weight_bytes": 6291456,
+          "grouped_mixed_ms": 0.03791610000121182,
+          "grouped_rel_l2": 0.13764163851737976,
+          "grouped_speedup_vs_rowwise": 2.6600529413814096,
+          "grouped_speedup_vs_torch_fp16": 2.7646927469778215,
+          "grouped_vs_rowwise_rel_l2": 0.00020439263607840985,
+          "guard_killed": false,
+          "guard_max_memory_used_mib": 3559,
+          "guard_max_memory_used_ratio": 0.4366335418966998,
+          "guard_path": "outputs/real_system_packer_2026-06-05/gpu_tuning_shape_3072x1024_2026_06_06/tune_3072x1024_b8_h16_bm32_bn32_bk64_guard.json",
+          "high_every": 16,
+          "high_rows": 192,
+          "low_rows": 2880,
+          "max_memory_allocated_mib": 51.9833984375,
+          "mixed_payload_bytes": 1698816,
+          "result_path": "outputs/real_system_packer_2026-06-05/gpu_tuning_shape_3072x1024_2026_06_06/tune_3072x1024_b8_h16_bm32_bn32_bk64.json",
+          "returncode": 0,
+          "rows": 3072,
+          "rowwise_mixed_ms": 0.10085883333393515,
+          "rowwise_rel_l2": 0.13764071464538574,
+          "rowwise_speedup_vs_torch_fp16": 1.0393374898553978,
+          "stderr_tail": "",
+          "stdout_tail": "711\n  },\n  \"end_disk_state\": {\n    \"path\": \"/mnt/c/Users/18042/Documents/Codex/2026-06-01/chatgpt-context-request-algorithm-system-co/github_publish/eigenskill-research-pack\",\n    \"total_bytes\": 537306066944,\n    \"used_bytes\": 515905138688,\n    \"free_bytes\": 21400928256,\n    \"total_gb\": 500.40526962280273,\n    \"used_gb\": 480.4741020202637,\n    \"free_gb\": 19.931167602539062\n  },\n  \"post_cleanup\": null,\n  \"samples\": [\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3306,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.40559440559440557,\n      \"t_seconds\": 1780734749.0298083\n    },\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3306,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.40559440559440557,\n      \"t_seconds\": 1780734750.1001544\n    },\n    {\n      \"utilization_gpu_pct\": 4,\n      \"memory_used_mib\": 3515,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.43123543123543123,\n      \"t_seconds\": 1780734751.1545253\n    },\n    {\n      \"utilization_gpu_pct\": 4,\n      \"memory_used_mib\": 3559,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.4366335418966998,\n      \"t_seconds\": 1780734752.2143116\n    }\n  ]\n}\n",
+          "torch_fp16_ms": 0.10482636666703608
+        },
+        "best_rowwise_config": {
+          "batch": 16,
+          "block_k": 128,
+          "block_m": 16,
+          "block_n": 16,
+          "cols": 1024,
+          "compression_ratio_vs_fp16": 3.7034358047016274,
+          "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+          "fp16_weight_bytes": 6291456,
+          "grouped_mixed_ms": 0.03327563333262636,
+          "grouped_rel_l2": 0.13788168132305145,
+          "grouped_speedup_vs_rowwise": 5.179413564992068,
+          "grouped_speedup_vs_torch_fp16": 2.006745676776699,
+          "grouped_vs_rowwise_rel_l2": 0.00020397712069097906,
+          "guard_killed": false,
+          "guard_max_memory_used_mib": 3559,
+          "guard_max_memory_used_ratio": 0.4366335418966998,
+          "guard_path": "outputs/real_system_packer_2026-06-05/gpu_tuning_shape_3072x1024_2026_06_06/tune_3072x1024_b16_h16_bm16_bn16_bk128_guard.json",
+          "high_every": 16,
+          "high_rows": 192,
+          "low_rows": 2880,
+          "max_memory_allocated_mib": 52.3115234375,
+          "mixed_payload_bytes": 1698816,
+          "result_path": "outputs/real_system_packer_2026-06-05/gpu_tuning_shape_3072x1024_2026_06_06/tune_3072x1024_b16_h16_bm16_bn16_bk128.json",
+          "returncode": 0,
+          "rows": 3072,
+          "rowwise_mixed_ms": 0.1723482666667072,
+          "rowwise_rel_l2": 0.13788115978240967,
+          "rowwise_speedup_vs_torch_fp16": 0.38744650366219063,
+          "stderr_tail": "",
+          "stdout_tail": "0156\n  },\n  \"end_disk_state\": {\n    \"path\": \"/mnt/c/Users/18042/Documents/Codex/2026-06-01/chatgpt-context-request-algorithm-system-co/github_publish/eigenskill-research-pack\",\n    \"total_bytes\": 537306066944,\n    \"used_bytes\": 515905269760,\n    \"free_bytes\": 21400797184,\n    \"total_gb\": 500.40526962280273,\n    \"used_gb\": 480.4742240905762,\n    \"free_gb\": 19.931045532226562\n  },\n  \"post_cleanup\": null,\n  \"samples\": [\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3305,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.40547172126119496,\n      \"t_seconds\": 1780734771.6564004\n    },\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3305,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.40547172126119496,\n      \"t_seconds\": 1780734772.7297957\n    },\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3515,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.43123543123543123,\n      \"t_seconds\": 1780734773.7866096\n    },\n    {\n      \"utilization_gpu_pct\": 5,\n      \"memory_used_mib\": 3559,\n      \"memory_total_mib\": 8151,\n      \"memory_used_ratio\": 0.4366335418966998,\n      \"t_seconds\": 1780734774.837607\n    }\n  ]\n}\n",
+          "torch_fp16_ms": 0.06677573333225457
+        }
+      }
+    },
+    {
+      "label": "w4a8_activation_reconstruction",
+      "category": "evidence",
+      "path": "outputs\\w4a8_activation_reconstruction_2026_06_08\\w4a8_activation_reconstruction_gate.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "compression 7.6411x",
+      "summary": {
+        "modules_ok": 8,
+        "median_w4a8_rel_l2": 0.12380989046396257,
+        "p90_w4a8_rel_l2": 0.1902435019382546,
+        "max_w4a8_rel_l2": 0.20151245539868037,
+        "median_activation_added_rel_l2": 0.023160284623199676,
+        "max_activation_added_rel_l2": 0.048560745953176,
+        "median_activation_input_rel_l2": 0.023349442144754002,
+        "median_compression_vs_fp32": 7.641122809418713,
+        "peak_cuda_memory_ratio": 0.14558990848024292
+      }
+    },
+    {
+      "label": "w4a8_activation_reconstruction_extended",
+      "category": "evidence",
+      "path": "outputs\\w4a8_activation_reconstruction_extended_2026_06_08\\w4a8_activation_reconstruction_extended_gate.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "compression 7.6413x",
+      "summary": {
+        "modules_ok": 24,
+        "median_w4a8_rel_l2": 0.14485130122824938,
+        "p90_w4a8_rel_l2": 0.21292320049517482,
+        "max_w4a8_rel_l2": 0.25212267600039795,
+        "median_activation_added_rel_l2": 0.031801454815618926,
+        "max_activation_added_rel_l2": 0.08453313828540025,
+        "median_activation_input_rel_l2": 0.035114865580898366,
+        "median_compression_vs_fp32": 7.641345537223809,
+        "peak_cuda_memory_ratio": 0.14666345401774417
+      }
+    },
+    {
+      "label": "selector_runtime",
+      "category": "runtime wiring",
+      "path": "outputs\\real_system_packer_2026-06-05\\selector_runtime_smoke_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "selector calls 4; VRAM 0.5721",
+      "summary": {
+        "mode": "triton_grouped",
+        "kernel_config_count": 8,
+        "replaced_module_count": 1,
+        "selector_event_count": 2,
+        "selector_call_count": 4,
+        "selected_compression_vs_fp32": 7.641345537223809,
+        "ttft_seconds": 2.426987022000006,
+        "tokens_per_second": 1.423312288141764,
+        "generated_tokens": 4,
+        "guard_max_memory_used_ratio": 0.5720770457612563,
+        "guard_max_memory_used_mib": 4663,
+        "guard_memory_total_mib": 8151
+      }
+    },
+    {
+      "label": "selected_row",
+      "category": "selected-row",
+      "path": "outputs\\real_system_packer_2026-06-05\\selected_row_benchmark_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "ok rows 108; VRAM 0.4369",
+      "summary": {
+        "model": "Qwen/Qwen3-0.6B",
+        "module_count": 3,
+        "batches": [
+          1,
+          12,
+          64
+        ],
+        "selected_rows": [
+          16,
+          64,
+          256
+        ],
+        "ok_rows": 108,
+        "failed_rows": 0,
+        "guard_max_memory_used_ratio": 0.4368789105631211,
+        "guard_max_memory_used_mib": 3561,
+        "guard_memory_total_mib": 8151
+      }
+    },
+    {
+      "label": "cpp_runtime",
+      "category": "c++ runtime",
+      "path": "outputs\\real_system_packer_2026-06-05\\cpp_runtime_sweep_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "ok rows 42; wins/full 42; median selected 16.8259x; compression 7.6413x",
+      "summary": {
+        "total_rows": 42,
+        "ok_rows": 42,
+        "failed_rows": 0,
+        "wins_vs_full": 42,
+        "median_selected_speedup_vs_full": 16.825873838812655,
+        "min_selected_speedup_vs_full": 12.760684518086894,
+        "max_selected_speedup_vs_full": 56.488774123917764,
+        "median_selected_ms": 0.20562000000000002,
+        "median_compression_vs_fp32": 7.641346
+      }
+    },
+    {
+      "label": "fused_sidecar",
+      "category": "decode integration",
+      "path": "outputs\\real_system_packer_2026-06-05\\fused_sidecar_generation_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "sidecar calls 48; tok/s ratio 0.8080x; VRAM 0.4396",
+      "summary": {
+        "model": "Qwen/Qwen3-0.6B",
+        "mode": "hf_generation_with_fused_selected_row_esmp_sidecar",
+        "layers": [
+          0,
+          1,
+          7
+        ],
+        "sidecar_count": 3,
+        "sidecar_call_count": 48,
+        "generated_tokens": 16,
+        "ttft_seconds": 0.0438122319999934,
+        "elapsed_seconds": 0.6720487040000194,
+        "tokens_per_second": 23.807798310997917,
+        "baseline_tokens_per_second": 29.46391003134675,
+        "tokens_per_second_ratio_vs_baseline": 0.8080325484862234,
+        "generated_text_matches_baseline": true,
+        "sidecar_sync_mode": "end",
+        "selected_rows_per_module": 64,
+        "sidecar_cuda_event_ms": {
+          "sum": 10.218592071905732,
+          "mean": 0.21288733483136943,
+          "median": 0.20616000145673752,
+          "p90": 0.29851840138435376,
+          "max": 0.44073599576950073
+        },
+        "observed_input_shapes": [
+          "1x12x1024",
+          "1x1x1024"
+        ],
+        "peak_gpu_memory_mib": 1173.630859375,
+        "guard_max_memory_used_ratio": 0.43957796589375536,
+        "guard_max_memory_used_mib": 3583,
+        "guard_memory_total_mib": 8151
+      }
+    },
+    {
+      "label": "fused_qkv_speed",
+      "category": "qkv replacement",
+      "path": "outputs\\real_system_packer_2026-06-05\\fused_qkv_generation_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "replacements 1; tok/s ratio 1.1300x; TTFT ratio 0.6839x; compression 6.1682x; VRAM 0.4401",
+      "summary": {
+        "model": "Qwen/Qwen3-0.6B",
+        "mode": "hf_generation_with_fused_esmp_qkv_replacement",
+        "layers": [
+          0
+        ],
+        "replacement_count": 1,
+        "generated_tokens": 64,
+        "ttft_seconds": 0.032971273000015344,
+        "elapsed_seconds": 2.1161178490000054,
+        "tokens_per_second": 30.244062271977857,
+        "baseline_tokens_per_second": 26.76415688123197,
+        "tokens_per_second_ratio_vs_baseline": 1.1300211101806135,
+        "baseline_ttft_seconds": 0.04821224199999108,
+        "ttft_ratio_vs_baseline": 0.6838776134912259,
+        "generated_text_exact_match": false,
+        "common_prefix_chars": 210,
+        "replacement_compression_vs_fp32": 6.1682392526882985,
+        "replacement_cuda_event_ms": {
+          "sum": 13.037952059879899,
+          "mean": 0.20371800093562342,
+          "median": 0.19289600104093552,
+          "p90": 0.24855679720640184,
+          "max": 0.5085440278053284
+        },
+        "total_wrapper_calls": 192,
+        "total_fused_compute_calls": 64,
+        "total_cache_hits": 128,
+        "total_cache_misses": 64,
+        "peak_gpu_memory_mib": 1173.61376953125,
+        "guard_max_memory_used_ratio": 0.44006870322659797,
+        "guard_max_memory_used_mib": 3587,
+        "guard_memory_total_mib": 8151
+      }
+    },
+    {
+      "label": "fused_qkv_quality",
+      "category": "quality",
+      "path": "outputs\\real_system_packer_2026-06-05\\fused_qkv_prompt_suite_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "exact 6/6; mean speed 0.8957x; compression 3.9082x; VRAM 0.4359",
+      "summary": {
+        "model": "Qwen/Qwen3-0.6B",
+        "layers": [
+          1,
+          7
+        ],
+        "package_summary": "/mnt/c/Users/18042/Documents/Codex/2026-06-01/chatgpt-context-request-algorithm-system-co/github_publish/eigenskill-research-pack/outputs/real_system_packer_2026-06-05/qwen3_0p6b_layers017_qkv8_guard/pack_summary.json",
+        "prompts": 6,
+        "exact_matches": 6,
+        "exact_match_rate": 1.0,
+        "mean_char_edit_similarity": 1.0,
+        "median_char_edit_similarity": 1.0,
+        "mean_common_prefix_ratio": 1.0,
+        "mean_speedup_fused_vs_baseline": 0.8957425153686066,
+        "median_ttft_ratio_vs_baseline": 1.0932605898216348,
+        "replacement_compression_vs_fp32": 3.9082221393961984,
+        "replacement_median_cuda_ms": 0.14100799709558487,
+        "replacement_wrapper_calls": 1152,
+        "replacement_fused_compute_calls": 384,
+        "replacement_cache_hits": 768,
+        "replacement_cache_misses": 384,
+        "peak_gpu_memory_mib": 1168.48681640625,
+        "guard_max_memory_used_ratio": 0.4358974358974359,
+        "guard_max_memory_used_mib": 3553,
+        "guard_memory_total_mib": 8151,
+        "scored": {
+          "prompts": 6,
+          "baseline_passes": 5,
+          "fused_passes": 5,
+          "fused_pass_rate": 0.8333333333333334,
+          "regressions": 0,
+          "improvements": 0,
+          "rule_count": 2
+        }
+      }
+    },
+    {
+      "label": "chat_task_stress",
+      "category": "task retention",
+      "path": "outputs\\real_system_packer_2026-06-05\\chat_task_stress_v3_84_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "regressions 1; fused 45/84; VRAM 0.5469",
+      "summary": {
+        "candidate": "konly_layers17",
+        "tasks": 84,
+        "task_types": 8,
+        "baseline_passes": 46,
+        "fused_passes": 45,
+        "baseline_accuracy": 0.5476190476190477,
+        "fused_accuracy": 0.5357142857142857,
+        "pass_delta": -1,
+        "regressions": 1,
+        "fixes": 0,
+        "speedup": 0.9745826852660163,
+        "path": "C:\\Users\\18042\\Documents\\Codex\\2026-06-01\\chatgpt-context-request-algorithm-system-co\\github_publish\\eigenskill-research-pack\\outputs\\real_system_packer_2026-06-05\\chat_task_stress_v3_84_qwen3_0p6b_no_think_layers17_konly_32tok.json",
+        "guard_max_memory_used_ratio": 0.5469267574530733,
+        "guard_max_memory_used_mib": 4458,
+        "guard_memory_total_mib": 8151
+      }
+    },
+    {
+      "label": "public_task_benchmark",
+      "category": "capability retention",
+      "path": "outputs\\public_task_benchmark_ollama_qwen25_abliterate_7b_gsm8k200_mmlu100_gate_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; tasks 300; passes 84; accuracy 0.2800; mean tok/s 19.9987; mean TTFT 0.478812s; VRAM 0.7135",
+      "summary": {
+        "case_count": 2,
+        "total_tasks": 300,
+        "total_passes": 84,
+        "mean_accuracy": 0.28,
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "max_guard_vram_ratio": 0.7135320819531346,
+        "mean_tokens_per_second": 19.998722587494065,
+        "mean_ttft_seconds": 0.4788119097470189
+      }
+    },
+    {
+      "label": "public_task_gsm8k_full_7b",
+      "category": "repo hygiene",
+      "path": "outputs\\public_task_benchmark_gsm8kfull_ollama_qwen25_abliterate_7b_gate_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 1; tasks 1319; passes 183; accuracy 0.1387; mean tok/s 16.8942; mean TTFT 0.463880s; VRAM 0.6934",
+      "summary": {
+        "case_count": 1,
+        "total_tasks": 1319,
+        "total_passes": 183,
+        "mean_accuracy": 0.13874147081122062,
+        "task_formats": [
+          "gsm8k"
+        ],
+        "max_guard_vram_ratio": 0.6934118513065881,
+        "mean_tokens_per_second": 16.894191289388033,
+        "mean_ttft_seconds": 0.46387957399456825
+      }
+    },
+    {
+      "label": "public_task_model_ladder",
+      "category": "capability retention",
+      "path": "outputs\\public_task_model_ladder_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "models 2; best passes 39; best accuracy 0.3900; tasks 200; passes 43; accuracy 0.2150; mean tok/s 52.0349; mean TTFT 0.607638s; VRAM 0.8865",
+      "summary": {
+        "model_count": 2,
+        "distinct_model_count": 2,
+        "total_tasks": 200,
+        "total_passes": 43,
+        "mean_accuracy": 0.215,
+        "best_label": "qwen25_7b",
+        "best_model": "huihui_ai/qwen2.5-abliterate:7b-instruct",
+        "best_total_passes": 39,
+        "best_accuracy": 0.39,
+        "worst_label": "qwen35_4b",
+        "worst_model": "huihui-qwen35-4b-pmra:latest",
+        "worst_accuracy": 0.04,
+        "best_minus_worst_passes": 35,
+        "best_minus_worst_accuracy": 0.35000000000000003,
+        "max_guard_vram_ratio": 0.8865169917801496,
+        "mean_tokens_per_second": 52.03493721585636,
+        "mean_ttft_seconds": 0.6076382794973324
+      }
+    },
+    {
+      "label": "official_ptq_task_retention",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_retention_smoke_matrix_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 24; passes 2; accuracy 0.0833; max drop 0.2500; mean tok/s 11.4608; mean TTFT 0.508495s; VRAM 0.6108",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 24,
+        "total_passes": 2,
+        "mean_accuracy": 0.08333333333333333,
+        "max_accuracy_drop_vs_fp16": 0.25,
+        "baseline_zero_accuracy_formats": [
+          "gsm8k"
+        ],
+        "max_guard_vram_ratio": 0.6108452950558214,
+        "mean_tokens_per_second": 11.46080518982865,
+        "mean_ttft_seconds": 0.5084949021250004
+      }
+    },
+    {
+      "label": "official_ptq_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_runtime_profile_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 24; cases 6; mean tok/s 11.4608; mean TTFT 0.508495s; VRAM MiB 4979; VRAM 0.6108",
+      "summary": {
+        "source_case_count": 6,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 6,
+        "total_tasks": 24,
+        "mean_tokens_per_second": 11.46080518982865,
+        "mean_ttft_seconds": 0.5084949021250004,
+        "max_guard_vram_ratio": 0.6108452950558214,
+        "max_guard_vram_mib": 4979.0
+      }
+    },
+    {
+      "label": "official_ptq_task_subset50",
+      "category": "task execution subset",
+      "path": "outputs\\official_ptq_task_subset50_matrix_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 300; passes 37; accuracy 0.1233; max drop 0.0400; mean tok/s 15.8107; mean TTFT 0.250121s; VRAM 0.6148",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 300,
+        "total_passes": 37,
+        "mean_accuracy": 0.12333333333333334,
+        "max_accuracy_drop_vs_fp16": 0.04000000000000001,
+        "baseline_zero_accuracy_formats": [
+          "gsm8k"
+        ],
+        "max_guard_vram_ratio": 0.6147711937185621,
+        "mean_tokens_per_second": 15.810696417391831,
+        "mean_ttft_seconds": 0.2501208791366668
+      }
+    },
+    {
+      "label": "official_ptq_subset50_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_subset50_runtime_profile_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 300; cases 6; mean tok/s 15.8107; mean TTFT 0.250121s; VRAM MiB 5011; VRAM 0.6148",
+      "summary": {
+        "source_case_count": 6,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 6,
+        "total_tasks": 300,
+        "mean_tokens_per_second": 15.810696417391831,
+        "mean_ttft_seconds": 0.2501208791366668,
+        "max_guard_vram_ratio": 0.6147711937185621,
+        "max_guard_vram_mib": 5011.0
+      }
+    },
+    {
+      "label": "official_ptq_task_subset100",
+      "category": "task execution subset",
+      "path": "outputs\\official_ptq_task_subset100_matrix_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 600; passes 75; accuracy 0.1250; max drop 0.0300; mean tok/s 14.8764; mean TTFT 0.251615s; VRAM 0.5210",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 600,
+        "total_passes": 75,
+        "mean_accuracy": 0.125,
+        "max_accuracy_drop_vs_fp16": 0.03,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.5210403631456263,
+        "mean_tokens_per_second": 14.876382470412656,
+        "mean_ttft_seconds": 0.25161516576166576
+      }
+    },
+    {
+      "label": "official_ptq_subset100_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_subset100_runtime_profile_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 600; cases 6; mean tok/s 14.8764; mean TTFT 0.251615s; VRAM MiB 4247; VRAM 0.5210",
+      "summary": {
+        "source_case_count": 6,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 6,
+        "total_tasks": 600,
+        "mean_tokens_per_second": 14.876382470412656,
+        "mean_ttft_seconds": 0.25161516576166576,
+        "max_guard_vram_ratio": 0.5210403631456263,
+        "max_guard_vram_mib": 4247.0
+      }
+    },
+    {
+      "label": "official_ptq_ifeval_v2",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_ifeval_v2_matrix_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 24; passes 2; accuracy 0.0833; max drop -0.1250; mean tok/s 16.5678; mean TTFT 0.425468s; VRAM 0.5113",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "ifeval"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 24,
+        "total_passes": 2,
+        "mean_accuracy": 0.08333333333333333,
+        "max_accuracy_drop_vs_fp16": -0.125,
+        "baseline_zero_accuracy_formats": [
+          "ifeval"
+        ],
+        "max_guard_vram_ratio": 0.511348300821985,
+        "mean_tokens_per_second": 16.567755168160247,
+        "mean_ttft_seconds": 0.4254682839583343
+      }
+    },
+    {
+      "label": "official_ptq_ifeval_v2_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_runtime_ifeval_v2_profile_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 24; cases 3; mean tok/s 16.5678; mean TTFT 0.425468s; VRAM MiB 4168; VRAM 0.5113",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 24,
+        "mean_tokens_per_second": 16.567755168160247,
+        "mean_ttft_seconds": 0.4254682839583343,
+        "max_guard_vram_ratio": 0.511348300821985,
+        "max_guard_vram_mib": 4168.0
+      }
+    },
+    {
+      "label": "official_ptq_matched_baseline_pack",
+      "category": "matched PTQ baseline",
+      "path": "outputs\\official_ptq_matched_baseline_pack_qwen25_0p5b_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "max PPL ratio 1.2570; max drop 0.0400; max VRAM ratio 0.9010; max tok/s ratio 0.3315; VRAM 0.6148",
+      "summary": {
+        "variant_count": 2,
+        "variants": [
+          "autoawq",
+          "gptqmodel"
+        ],
+        "ppl_slice_count": 4,
+        "required_ppl_labels": [
+          "wikitext2",
+          "c4"
+        ],
+        "total_ppl_tokens": 5714,
+        "task_total_executions": 300,
+        "runtime_total_executions": 300,
+        "max_ppl_ratio_vs_fp16": 1.2569594359100562,
+        "max_accuracy_drop_vs_fp16": 0.04000000000000001,
+        "max_vram_ratio_vs_fp16": 0.9010177609259629,
+        "max_tokens_per_second_ratio_vs_fp16": 0.3315323860144548,
+        "max_guard_vram_ratio": 0.6147711937185621,
+        "max_ppl_ratio_threshold": 1.35,
+        "max_accuracy_drop_threshold": 0.25,
+        "max_guard_vram_threshold": 0.9
+      }
+    },
+    {
+      "label": "official_awq_public_calib_16_eval",
+      "category": "official PTQ readiness",
+      "path": "outputs\\official_awq_public_calib_qwen25_0p5b_bundle_16_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "eval slices 2; eval tokens 2857; max eval PPL ratio 1.2114; AWQ blocks 8",
+      "summary": {
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "package": "autoawq",
+        "package_version": "0.2.9",
+        "quant_config": {
+          "zero_point": true,
+          "q_group_size": 128,
+          "w_bit": 4,
+          "version": "GEMM"
+        },
+        "calibration_source": [
+          "data_eval/public_calib_prompts_2026_06_07/wikitext2_test_ppl_prompts.txt",
+          "data_eval/public_calib_prompts_2026_06_07/c4_validation_ppl_prompts.txt"
+        ],
+        "calibration_sample_count": 12,
+        "expected_awq_blocks": 8,
+        "artifact_file_count": 6,
+        "artifact_total_bytes": 469809733,
+        "smoke_guard_max_memory_used_ratio": 0.6959882223040118,
+        "eval_slice_count": 2,
+        "total_eval_tokens": 2857,
+        "evals": [
+          {
+            "label": "wikitext2",
+            "prompt_source": "data_eval/public_ppl_prompts_16_2026_06_07/wikitext2_test_ppl_prompts.txt",
+            "prompt_count": 16,
+            "tokens": 1413,
+            "fp16_ppl": 24.590744522031002,
+            "awq_ppl": 29.788816911650716,
+            "ppl_ratio_awq_vs_fp16": 1.211383286299556,
+            "guard_max_memory_used_ratio": 0.5492577597840755
+          },
+          {
+            "label": "c4",
+            "prompt_source": "data_eval/public_ppl_prompts_16_2026_06_07/c4_validation_ppl_prompts.txt",
+            "prompt_count": 16,
+            "tokens": 1444,
+            "fp16_ppl": 29.9175965878998,
+            "awq_ppl": 35.37464896500742,
+            "ppl_ratio_awq_vs_fp16": 1.1824027662474306,
+            "guard_max_memory_used_ratio": 0.5677830940988836
+          }
+        ]
+      }
+    },
+    {
+      "label": "official_awq_public_calib_1p5b_16_eval",
+      "category": "official PTQ readiness",
+      "path": "outputs\\official_awq_public_calib_qwen25_1p5b_bundle_16_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "eval slices 2; eval tokens 2857; max eval PPL ratio 1.1344; AWQ blocks 2",
+      "summary": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "package": "autoawq",
+        "package_version": "0.2.9",
+        "quant_config": {
+          "zero_point": true,
+          "q_group_size": 128,
+          "w_bit": 4,
+          "version": "GEMM"
+        },
+        "calibration_source": [
+          "data_eval/public_calib_prompts_2026_06_07/wikitext2_test_ppl_prompts.txt",
+          "data_eval/public_calib_prompts_2026_06_07/c4_validation_ppl_prompts.txt"
+        ],
+        "calibration_sample_count": 4,
+        "expected_awq_blocks": 2,
+        "artifact_file_count": 6,
+        "artifact_total_bytes": 1159233350,
+        "smoke_guard_max_memory_used_ratio": 0.8234572445098761,
+        "eval_slice_count": 2,
+        "total_eval_tokens": 2857,
+        "evals": [
+          {
+            "label": "wikitext2",
+            "prompt_source": "data_eval/public_ppl_prompts_16_2026_06_07/wikitext2_test_ppl_prompts.txt",
+            "prompt_count": 16,
+            "tokens": 1413,
+            "fp16_ppl": 16.98414619119244,
+            "awq_ppl": 19.26692996106199,
+            "ppl_ratio_awq_vs_fp16": 1.1344067428631381,
+            "guard_max_memory_used_ratio": 0.6542755490123912
+          },
+          {
+            "label": "c4",
+            "prompt_source": "data_eval/public_ppl_prompts_16_2026_06_07/c4_validation_ppl_prompts.txt",
+            "prompt_count": 16,
+            "tokens": 1444,
+            "fp16_ppl": 21.40553244650899,
+            "awq_ppl": 23.179045632381275,
+            "ppl_ratio_awq_vs_fp16": 1.0828530283142537,
+            "guard_max_memory_used_ratio": 0.46411483253588515
+          }
+        ]
+      }
+    },
+    {
+      "label": "official_gptqmodel_public_calib_1p5b_16_eval",
+      "category": "ptq comparator",
+      "path": "outputs\\official_gptqmodel_public_calib_qwen25_1p5b_16_gate_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "eval slices 2; eval tokens 2857; VRAM 0.8543",
+      "summary": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "package": "gptqmodel",
+        "package_version": "7.0.0",
+        "quant_config": {
+          "bits": 4,
+          "group_size": 128
+        },
+        "calibration_source": [
+          "data_eval/public_calib_prompts_2026_06_07/wikitext2_test_ppl_prompts.txt",
+          "data_eval/public_calib_prompts_2026_06_07/c4_validation_ppl_prompts.txt"
+        ],
+        "calibration_count": 4,
+        "artifact_file_count": 8,
+        "artifact_total_bytes": 1161301069,
+        "artifact_reused": false,
+        "eval_slice_count": 2,
+        "total_eval_tokens": 2857,
+        "prompt_count": 4,
+        "tokens": 2857,
+        "fp16_ppl": 16.98414619119244,
+        "gptq_ppl": 19.298090017652587,
+        "ppl_ratio_gptq_vs_fp16": 1.136241398325934,
+        "delta_nll_gptq_minus_fp16": 0.12772579625069636,
+        "guard_max_memory_used_ratio": 0.854251012145749,
+        "guard_max_memory_used_mib": 6963,
+        "evals": [
+          {
+            "label": "wikitext2",
+            "prompt_count": 16,
+            "tokens": 1413,
+            "artifact_reused": true,
+            "fp16_ppl": 16.98414619119244,
+            "gptq_ppl": 19.298090017652587,
+            "ppl_ratio_gptq_vs_fp16": 1.136241398325934,
+            "delta_nll_gptq_minus_fp16": 0.12772579625069636,
+            "guard_max_memory_used_ratio": 0.7698441908968224,
+            "guard_max_memory_used_mib": 6275
+          },
+          {
+            "label": "c4",
+            "prompt_count": 16,
+            "tokens": 1444,
+            "artifact_reused": true,
+            "fp16_ppl": 21.40553244650899,
+            "gptq_ppl": 23.381529589546144,
+            "ppl_ratio_gptq_vs_fp16": 1.09231244996942,
+            "delta_nll_gptq_minus_fp16": 0.08829696274199961,
+            "guard_max_memory_used_ratio": 0.826647037173353,
+            "guard_max_memory_used_mib": 6738
+          }
+        ]
+      }
+    },
+    {
+      "label": "official_gptqmodel_task_execution_qwen25_1p5b_subset100",
+      "category": "ptq comparator",
+      "path": "outputs\\official_gptqmodel_task_execution_qwen25_1p5b_subset100_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; tasks 200; passes 33; accuracy 0.1650; max drop 0.0000; mean tok/s 10.6469; mean TTFT 0.236180s; VRAM 0.6672",
+      "summary": {
+        "case_count": 2,
+        "variant_count": 1,
+        "format_count": 2,
+        "variants": [
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "gptqmodel",
+        "total_tasks": 200,
+        "total_passes": 33,
+        "mean_accuracy": 0.165,
+        "max_accuracy_drop_vs_fp16": 0.0,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.6671574039995093,
+        "mean_tokens_per_second": 10.646885111512496,
+        "mean_ttft_seconds": 0.23618021066500047
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_subset100_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_subset100_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 600; passes 123; accuracy 0.2050; max drop 0.0800; mean tok/s 13.5818; mean TTFT 0.191775s; VRAM 0.8013",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 600,
+        "total_passes": 123,
+        "mean_accuracy": 0.20500000000000002,
+        "max_accuracy_drop_vs_fp16": 0.08000000000000002,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8012513801987486,
+        "mean_tokens_per_second": 13.581799338857353,
+        "mean_ttft_seconds": 0.19177467526999986
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_subset100_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_subset100_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 600; cases 6; mean tok/s 13.5818; mean TTFT 0.191775s; VRAM MiB 6531; VRAM 0.8013",
+      "summary": {
+        "source_case_count": 6,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 6,
+        "total_tasks": 600,
+        "mean_tokens_per_second": 13.581799338857353,
+        "mean_ttft_seconds": 0.19177467526999986,
+        "max_guard_vram_ratio": 0.8012513801987486,
+        "max_guard_vram_mib": 6531.0
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 900; passes 153; accuracy 0.2042; max drop 0.0800; mean tok/s 9.5151; mean TTFT 0.291967s; VRAM 0.8295",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 900,
+        "total_passes": 153,
+        "mean_accuracy": 0.20416666666666666,
+        "max_accuracy_drop_vs_fp16": 0.08000000000000002,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "mean_tokens_per_second": 9.515139029588312,
+        "mean_ttft_seconds": 0.29196741876333354
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 900; cases 6; mean tok/s 9.5151; mean TTFT 0.291967s; VRAM MiB 6761; VRAM 0.8295",
+      "summary": {
+        "source_case_count": 6,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 6,
+        "total_tasks": 900,
+        "mean_tokens_per_second": 9.515139029588312,
+        "mean_ttft_seconds": 0.29196741876333354,
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "max_guard_vram_mib": 6761.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8k200_mmlu100_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; tasks 900; passes 153",
+      "summary": {
+        "case_count": 6,
+        "variant_count": 3,
+        "format_count": 2,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k",
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 900,
+        "total_passes": 153,
+        "comparison_count": 4,
+        "min_paired_bootstrap_delta_low": -0.19,
+        "bootstrap_samples": 10000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 1500; passes 129; accuracy 0.0860; max drop 0.0060; mean tok/s 9.8719; mean TTFT 0.314835s; VRAM 0.8295",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 1500,
+        "total_passes": 129,
+        "mean_accuracy": 0.086,
+        "max_accuracy_drop_vs_fp16": 0.0059999999999999915,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "mean_tokens_per_second": 9.871861978425738,
+        "mean_ttft_seconds": 0.31483456164666634
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 1500; cases 3; mean tok/s 9.8719; mean TTFT 0.314835s; VRAM MiB 6761; VRAM 0.8295",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 1500,
+        "mean_tokens_per_second": 9.871861978425738,
+        "mean_ttft_seconds": 0.31483456164666634,
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "max_guard_vram_mib": 6761.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8k500_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 1500; passes 129",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 1500,
+        "total_passes": 129,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.034,
+        "bootstrap_samples": 10000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 3957; passes 307; accuracy 0.0776; max drop 0.0083; mean tok/s 9.7071; mean TTFT 0.320392s; VRAM 0.8295",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 3957,
+        "total_passes": 307,
+        "mean_accuracy": 0.07758402830427091,
+        "max_accuracy_drop_vs_fp16": 0.008339651250947683,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "mean_tokens_per_second": 9.707059571086624,
+        "mean_ttft_seconds": 0.32039176301718514
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 3957; cases 3; mean tok/s 9.7071; mean TTFT 0.320392s; VRAM MiB 6761; VRAM 0.8295",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 3957,
+        "mean_tokens_per_second": 9.707059571086624,
+        "mean_ttft_seconds": 0.32039176301718514,
+        "max_guard_vram_ratio": 0.8294687768371979,
+        "max_guard_vram_mib": 6761.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_gsm8kfull_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 3957; passes 307",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "gsm8k"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 3957,
+        "total_passes": 307,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.024260803639120546,
+        "bootstrap_samples": 10000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 300; passes 160; accuracy 0.5333; max drop 0.0600; mean tok/s 8.5774; mean TTFT 0.252645s; VRAM 0.8114",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 300,
+        "total_passes": 160,
+        "mean_accuracy": 0.5333333333333333,
+        "max_accuracy_drop_vs_fp16": 0.06000000000000005,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8114341798552325,
+        "mean_tokens_per_second": 8.577397945553011,
+        "mean_ttft_seconds": 0.25264450263333293
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 300; cases 3; mean tok/s 8.5774; mean TTFT 0.252645s; VRAM MiB 6614; VRAM 0.8114",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 300,
+        "mean_tokens_per_second": 8.577397945553011,
+        "mean_ttft_seconds": 0.25264450263333293,
+        "max_guard_vram_ratio": 0.8114341798552325,
+        "max_guard_vram_mib": 6614.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad5x20_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 300; passes 160",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 300,
+        "total_passes": 160,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.15,
+        "bootstrap_samples": 2000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 600; passes 291; accuracy 0.4850; max drop 0.0350; mean tok/s 8.8134; mean TTFT 0.245115s; VRAM 0.8189",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 600,
+        "total_passes": 291,
+        "mean_accuracy": 0.485,
+        "max_accuracy_drop_vs_fp16": 0.03500000000000003,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8189179241810821,
+        "mean_tokens_per_second": 8.813364887529065,
+        "mean_ttft_seconds": 0.24511499133000217
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 600; cases 3; mean tok/s 8.8134; mean TTFT 0.245115s; VRAM MiB 6675; VRAM 0.8189",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 600,
+        "mean_tokens_per_second": 8.813364887529065,
+        "mean_ttft_seconds": 0.24511499133000217,
+        "max_guard_vram_ratio": 0.8189179241810821,
+        "max_guard_vram_mib": 6675.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad10x20_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 600; passes 291",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 600,
+        "total_passes": 291,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.095,
+        "bootstrap_samples": 4000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 1200; passes 616; accuracy 0.5133; max drop 0.0400; mean tok/s 8.8340; mean TTFT 0.256271s; VRAM 0.8201",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 1200,
+        "total_passes": 616,
+        "mean_accuracy": 0.5133333333333333,
+        "max_accuracy_drop_vs_fp16": 0.040000000000000036,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.8201447675131885,
+        "mean_tokens_per_second": 8.834022010504631,
+        "mean_ttft_seconds": 0.2562713709500004
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 1200; cases 3; mean tok/s 8.8340; mean TTFT 0.256271s; VRAM MiB 6685; VRAM 0.8201",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 1200,
+        "mean_tokens_per_second": 8.834022010504631,
+        "mean_ttft_seconds": 0.2562713709500004,
+        "max_guard_vram_ratio": 0.8201447675131885,
+        "max_guard_vram_mib": 6685.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_broad20x20_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 1200; passes 616",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 1200,
+        "total_passes": 616,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.0825,
+        "bootstrap_samples": 4000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 36000; passes 20051; accuracy 0.5570; max drop 0.0483; mean tok/s 8.3343; mean TTFT 0.248223s; VRAM 0.8794",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 36000,
+        "total_passes": 20051,
+        "mean_accuracy": 0.5569722222222222,
+        "max_accuracy_drop_vs_fp16": 0.048250000000000015,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.879401300453932,
+        "mean_tokens_per_second": 8.334340538031611,
+        "mean_ttft_seconds": 0.2482231236520553
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 36000; cases 3; mean tok/s 8.3343; mean TTFT 0.248223s; VRAM MiB 7168; VRAM 0.8794",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 36000,
+        "mean_tokens_per_second": 8.334340538031611,
+        "mean_ttft_seconds": 0.2482231236520553,
+        "max_guard_vram_ratio": 0.879401300453932,
+        "max_guard_vram_mib": 7168.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_full_prefix12000_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 36000; passes 20051",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 36000,
+        "total_passes": 20051,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.05575,
+        "bootstrap_samples": 4000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel_matrix_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 42126; passes 23694; accuracy 0.5625; max drop 0.0502; mean tok/s 8.3292; mean TTFT 0.244417s; VRAM 0.8794",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 42126,
+        "total_passes": 23694,
+        "mean_accuracy": 0.5624554906708447,
+        "max_accuracy_drop_vs_fp16": 0.050206523287281035,
+        "baseline_zero_accuracy_formats": [],
+        "max_guard_vram_ratio": 0.879401300453932,
+        "mean_tokens_per_second": 8.32918277176366,
+        "mean_ttft_seconds": 0.24441652171364475
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel_runtime_profile_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 42126; cases 3; mean tok/s 8.3292; mean TTFT 0.244417s; VRAM MiB 7168; VRAM 0.8794",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 42126,
+        "mean_tokens_per_second": 8.32918277176366,
+        "mean_ttft_seconds": 0.24441652171364475,
+        "max_guard_vram_ratio": 0.879401300453932,
+        "max_guard_vram_mib": 7168.0
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel_statistics",
+      "category": "ptq comparator",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_mmlu_full_prefix14042_fp16_awq_gptqmodel_statistics_2026_06_08.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 42126; passes 23694",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "mmlu"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 42126,
+        "total_passes": 23694,
+        "comparison_count": 2,
+        "min_paired_bootstrap_delta_low": -0.05697194131890044,
+        "bootstrap_samples": 4000
+      }
+    },
+    {
+      "label": "official_ptq_task_qwen25_1p5b_ifeval_deterministic_v2_fp16_awq_gptqmodel",
+      "category": "task execution smoke",
+      "path": "outputs\\official_ptq_task_qwen25_1p5b_ifeval_deterministic_v2_fp16_awq_gptqmodel_matrix_2026_06_16.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; tasks 24; passes 1; accuracy 0.0417; max drop 0.0000; mean tok/s 19.2650; mean TTFT 0.446351s; VRAM 0.8762",
+      "summary": {
+        "case_count": 3,
+        "variant_count": 3,
+        "format_count": 1,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "task_formats": [
+          "ifeval"
+        ],
+        "baseline_variant": "fp16",
+        "total_tasks": 24,
+        "total_passes": 1,
+        "mean_accuracy": 0.041666666666666664,
+        "max_accuracy_drop_vs_fp16": 0.0,
+        "baseline_zero_accuracy_formats": [
+          "ifeval"
+        ],
+        "max_guard_vram_ratio": 0.8762115077904552,
+        "mean_tokens_per_second": 19.264990286819113,
+        "mean_ttft_seconds": 0.4463507973741798
+      }
+    },
+    {
+      "label": "official_ptq_qwen25_1p5b_ifeval_deterministic_v2_fp16_awq_gptqmodel_runtime_profile",
+      "category": "runtime profile",
+      "path": "outputs\\official_ptq_qwen25_1p5b_ifeval_deterministic_v2_fp16_awq_gptqmodel_runtime_profile_2026_06_16.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "tasks 24; cases 3; mean tok/s 19.2650; mean TTFT 0.446351s; VRAM MiB 7142; VRAM 0.8762",
+      "summary": {
+        "source_case_count": 3,
+        "variant_count": 3,
+        "variants": [
+          "autoawq",
+          "fp16",
+          "gptqmodel"
+        ],
+        "baseline_variant": "fp16",
+        "total_cases": 3,
+        "total_tasks": 24,
+        "mean_tokens_per_second": 19.264990286819113,
+        "mean_ttft_seconds": 0.4463507973741798,
+        "max_guard_vram_ratio": 0.8762115077904552,
+        "max_guard_vram_mib": 7142.0
+      }
+    },
+    {
+      "label": "allocation_family_proxy",
+      "category": "allocation comparator",
+      "path": "outputs\\q_palette_style_allocation_family_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 6; min budget util 0.9999; finite lambdas 6; nontrivial hists 6; records 1126; max avg bits 4.4999; target bits 4.5000",
+      "summary": {
+        "case_count": 6,
+        "total_records": 1126,
+        "max_avg_bits": 4.4999181196117,
+        "max_target_avg_bits": 4.5,
+        "min_budget_utilization": 0.9999266915915255,
+        "finite_lambda_count": 6,
+        "nontrivial_bit_hist_count": 6
+      }
+    },
+    {
+      "label": "robust_lcb_consensus",
+      "category": "allocation comparator",
+      "path": "outputs\\robust_lcb_consensus_family_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 3; high-bit modules 99; consistent selected 80; selected modules 80; max avg bits 4.4997",
+      "summary": {
+        "case_count": 3,
+        "max_avg_bits": 4.499670112161865,
+        "target_bits": 4.5,
+        "total_high_bit_modules": 99,
+        "consistent_selected_modules": 80,
+        "selected_modules": 80
+      }
+    },
+    {
+      "label": "robust_lcb_quality",
+      "category": "quality",
+      "path": "outputs\\qwen3_0p6b_robust_lcb_quality_gate_2026_06_07.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; wins/uniform 2; wins/mean 0; margin vs uniform 5.6188; margin vs mean -2.8834; VRAM 0.7032",
+      "summary": {
+        "case_count": 2,
+        "target_config": "wikitext_c4_robust_lcb",
+        "uniform_config": "uniform_int4",
+        "mean_config": "wikitext_c4_mean_consensus",
+        "target_wins_vs_uniform": 2,
+        "target_wins_vs_mean": 0,
+        "max_guard_vram_ratio": 0.7032265979634401,
+        "mean_target_margin_vs_uniform": 5.618847049703984,
+        "mean_target_margin_vs_mean": -2.88340221806034
+      }
+    },
+    {
+      "label": "rotation_family_proxy",
+      "category": "rotation comparator",
+      "path": "outputs\\quarot_spinquant_rotation_family_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; records 394; rotated 167; rotation cost 0.3484; projected reduction 0.0934",
+      "summary": {
+        "case_count": 2,
+        "total_records": 394,
+        "total_rotated": 167,
+        "max_rotated_cost_fraction": 0.348361557070596,
+        "mean_projected_reduction_ratio": 0.09336238446383241
+      }
+    },
+    {
+      "label": "awq_gptq_proxy",
+      "category": "ptq comparator",
+      "path": "outputs\\awq_gptq_proxy_gate_2026_06_06.json",
+      "passed": true,
+      "failures": [],
+      "metrics": "cases 2; records 394; packages 1; methods 4",
+      "summary": {
+        "case_count": 2,
+        "total_records": 394,
+        "available_package_count": 1,
+        "method_count": 4
+      }
+    }
+  ],
+  "failures": []
+}

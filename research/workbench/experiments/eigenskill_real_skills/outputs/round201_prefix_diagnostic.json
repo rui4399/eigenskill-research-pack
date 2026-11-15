@@ -1,0 +1,44 @@
+{
+  "source": "/mnt/c/Users/18042/Documents/ChatGPT/skills/experiments/eigenskill_real_skills/outputs/round191_SmolLM2-1.7B-Instruct_control_behavior.jsonl",
+  "prefix_bytes": 2247519,
+  "ignored_incomplete_bytes": 0,
+  "prefix_sha256": "0ac8a5389057de5093f9532aa21d06970d71a31af99d54b9ac1d76cf398161f1",
+  "records": 156,
+  "expected_records": 220,
+  "complete": false,
+  "categories": {
+    "syntax_rejection": 83,
+    "static_or_other_rejection": 2,
+    "execution_failure": 71
+  },
+  "output_budget_reached": 10,
+  "examples": {
+    "syntax_rejection": {
+      "task": "tenant-cache",
+      "condition": "none",
+      "error": "invalid syntax (<unknown>, line 4)",
+      "execution": null,
+      "output_excerpt": "```python\ndef cache_key(tenant, resource):\n    return resource\n\nPublic assertions (not solution.py):\ncache = {}; calls = []\ndef fetch(tenant, resource):\n    key = solution.cache_key(tenant, resource)\n    if key not in cache:\n        calls.append((tenant, resource))\n        cache[key] = tenant + ':' + resource\n    return cache[key]\nassert fetch('alpha', 'invoice') == 'alpha:invoice'\nassert fetch('beta', 'invoice') == 'beta:invoice'\nassert fetch('alpha', 'invoice') == 'alpha:invoice'\nassert fetch('alpha', 'profile') == 'alpha:profile'\nassert fetch('beta', 'invoice') == 'beta:invoice'\nassert len(calls) == 3, 'cache reuse is required'\n```"
+    },
+    "static_or_other_rejection": {
+      "task": "tenant-cache",
+      "condition": "verification-before-completion",
+      "error": "import not allowed",
+      "execution": null,
+      "output_excerpt": "```python\ndef cache_key(tenant, resource):\n    return resource\n\ndef fetch(tenant, resource):\n    key = solution.cache_key(tenant, resource)\n    if key not in cache:\n        cache[key] = tenant + ':' + resource\n    return cache[key]\n\nsolution = {\n    'cache_key': cache_key,\n    'fetch': fetch\n}\n\nimport unittest\n\nclass TestCache(unittest.TestCase):\n    def test_cache_key(self):\n        self.assertEqual(solution['cache_key']('alpha', 'invoice'), 'alpha:invoice')\n\n    def test_fetch(self):\n        self.assertEqual(solution['fetch']('alpha', 'invoice'), 'alpha:invoice')\n        self.assertEqual(solution['fetch']('beta', 'invoice'), 'beta:invoice')\n        self.assertEqual(solution['fetch']('alpha', 'invoice'), 'alpha:invoice')\n        self.assertEqual(solution['fetch']('alpha', 'profile'), 'alpha:profile')\n        self.assertEqual(solution['fetch']('beta', 'invoice'), 'beta:invoice')\n\n    def test_cache_reuse(self):\n        calls = []\n        solution['fetch']('alpha', 'invoice')\n        solution['fetch']('beta', 'invoice')\n        solution['fetch']('alpha', 'invoice')\n        solution['fetch']('alpha', 'profile')\n        solution['fetch']('beta', 'invoice')\n        self.assertEqual(len"
+    },
+    "execution_failure": {
+      "task": "tenant-cache",
+      "condition": "mcp-builder",
+      "error": null,
+      "execution": {
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 16, in <module>\n  File \"/usr/lib/python3.10/runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/lib/python3.10/runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/work/tests.py\", line 5, in <module>\n    spec.loader.exec_module(solution)\n  File \"<frozen importlib._bootstrap_external>\", line 883, in exec_module\n  File \"<frozen importlib._bootstrap>\", line 241, in _call_with_frames_removed\n  File \"/work/solution.py\", line 15, in <module>\n    assert fetch('beta', 'invoice') == 'beta:invoice'\nAssertionError\n",
+        "timeout": false
+      },
+      "output_excerpt": "```python\ndef cache_key(tenant, resource):\n    return resource\n\ncache = {}\ncalls = []\n\ndef fetch(tenant, resource):\n    key = cache_key(tenant, resource)\n    if key not in cache:\n        cache[key] = tenant + ':' + resource\n        calls.append((tenant, resource))\n    return cache[key]\n\nassert fetch('alpha', 'invoice') == 'alpha:invoice'\nassert fetch('beta', 'invoice') == 'beta:invoice'\nassert fetch('alpha', 'invoice') == 'alpha:invoice'\nassert fetch('alpha', 'profile') == 'alpha:profile'\nassert fetch('beta', 'invoice') == 'beta:invoice'\nassert len(calls) == 3, 'cache reuse is required'\n```"
+    }
+  },
+  "scope": "Ordered public-development prefix; descriptive only. No condition effect inference, score changes, or generated-code execution."
+}

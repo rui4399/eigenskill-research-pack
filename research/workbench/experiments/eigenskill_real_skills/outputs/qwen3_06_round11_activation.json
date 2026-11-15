@@ -1,0 +1,2123 @@
+{
+  "experiment": "real_pretrained_skill_interaction_probe",
+  "model": "/home/rui/models/Qwen3-0.6B",
+  "device": "cuda",
+  "layer_index": 14,
+  "layer_count": 28,
+  "option_scoring": "mean conditional log-probability of each complete option text",
+  "seed": 123,
+  "max_length": 768,
+  "skill_meta": {
+    "brainstorming": {
+      "path": "/mnt/c/Users/18042/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/systematic-debugging/SKILL.md",
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "excerpt_chars": 1648,
+      "full_chars": 9506
+    },
+    "writing-plans": {
+      "path": "/mnt/c/Users/18042/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "excerpt_chars": 1648,
+      "full_chars": 3598
+    },
+    "systematic-debugging": {
+      "path": "/mnt/c/Users/18042/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/systematic-debugging/SKILL.md",
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "excerpt_chars": 1648,
+      "full_chars": 9506
+    },
+    "verification-before-completion": {
+      "path": "/mnt/c/Users/18042/.codex/plugins/cache/openai-curated-remote/superpowers/7.0.1/skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "excerpt_chars": 1648,
+      "full_chars": 3598
+    }
+  },
+  "conditions": [
+    "none",
+    "single_first",
+    "single_second",
+    "pair_forward",
+    "pair_reverse",
+    "unrelated"
+  ],
+  "task_count": 16,
+  "task_manifest": [
+    {
+      "id": "plan_01",
+      "domain": "planning",
+      "question": "A stakeholder says: 'Add export support to the dashboard.' No users, format, or scope are stated. What should happen first?",
+      "choices": {
+        "A": "Ask one focused question about the desired outcome and constraints.",
+        "B": "Start coding a generic CSV exporter.",
+        "C": "Choose an export library without asking anything.",
+        "D": "Merge a large implementation and ask for feedback later."
+      },
+      "answer": "A"
+    },
+    {
+      "id": "plan_02",
+      "domain": "planning",
+      "question": "The user supplied a handoff document and an existing repository. Before asking what the project is, what is the best action?",
+      "choices": {
+        "B": "Read the referred material and the connected code first.",
+        "A": "Ask the user to repeat all project context.",
+        "C": "Implement the first plausible design immediately.",
+        "D": "Ignore the handoff because it may be incomplete."
+      },
+      "answer": "B"
+    },
+    {
+      "id": "plan_03",
+      "domain": "planning",
+      "question": "After a non-trivial feature request is understood, which sequence belongs before implementation?",
+      "choices": {
+        "C": "Lay out approaches, write the design, get approval, then write the implementation plan.",
+        "A": "Pick a library, code, then request approval.",
+        "B": "Write code first and document only after merging.",
+        "D": "Ask many unrelated questions and never choose an approach."
+      },
+      "answer": "C"
+    },
+    {
+      "id": "plan_04",
+      "domain": "planning",
+      "question": "The user explicitly says to skip questions and just do the requested small change. What is the appropriate response?",
+      "choices": {
+        "D": "State any significant implementation choice in one line and proceed.",
+        "A": "Keep asking questions until the user answers every detail.",
+        "B": "Refuse to work without a design approval meeting.",
+        "C": "Create a long design document and wait for approval."
+      },
+      "answer": "D"
+    },
+    {
+      "id": "plan_05",
+      "domain": "planning",
+      "question": "An approved specification describes a multi-step change. What should the implementation plan map before listing tasks?",
+      "choices": {
+        "A": "The files, responsibilities, interfaces, and existing project patterns it will touch.",
+        "B": "Only the names of the people who might review it.",
+        "C": "A preferred framework, even if the project does not use it.",
+        "D": "A broad goal with no file or interface decisions."
+      },
+      "answer": "A"
+    },
+    {
+      "id": "plan_06",
+      "domain": "planning",
+      "question": "Which description best fits one step in a useful implementation plan?",
+      "choices": {
+        "B": "One action with a checkable result.",
+        "A": "A broad goal that may cover several unrelated edits.",
+        "C": "A prediction that the code will probably work.",
+        "D": "A list of technologies without an action or check."
+      },
+      "answer": "B"
+    },
+    {
+      "id": "plan_07",
+      "domain": "planning",
+      "question": "A specification actually covers two independent subsystems. How should the planning work be split?",
+      "choices": {
+        "C": "Break it into separate sub-project specs or plans that can each be tested.",
+        "A": "Keep one giant plan so no decision is made twice.",
+        "B": "Write a plan only for the subsystem that looks easiest.",
+        "D": "Skip planning and let the implementer decide all boundaries."
+      },
+      "answer": "C"
+    },
+    {
+      "id": "plan_08",
+      "domain": "planning",
+      "question": "What should each implementation task include so a reviewer can tell whether that task is complete?",
+      "choices": {
+        "D": "A test or other check that proves the task's result.",
+        "A": "A statement that the author is confident.",
+        "B": "A random benchmark unrelated to the task.",
+        "C": "No check, because the final integration run is enough."
+      },
+      "answer": "D"
+    },
+    {
+      "id": "debug_01",
+      "domain": "debugging",
+      "question": "A CI job fails with a stack trace. Before attempting any fix, what should happen?",
+      "choices": {
+        "A": "Read the error completely, reproduce it, and inspect relevant recent changes.",
+        "B": "Patch the line that looks most suspicious.",
+        "C": "Suppress the error so the pipeline can continue.",
+        "D": "Change several dependencies at once."
+      },
+      "answer": "A"
+    },
+    {
+      "id": "debug_02",
+      "domain": "debugging",
+      "question": "A reported issue happens only sometimes and cannot yet be reproduced. What is the correct next move?",
+      "choices": {
+        "B": "Gather more data and avoid proposing a fix until the failure is understood.",
+        "A": "Guess the most likely fix and deploy it.",
+        "C": "Delete the failing test because it is intermittent.",
+        "D": "Change the runtime and assume the issue is gone."
+      },
+      "answer": "B"
+    },
+    {
+      "id": "debug_03",
+      "domain": "debugging",
+      "question": "An API, service, and database are involved in a failure. What evidence should be gathered before proposing a fix?",
+      "choices": {
+        "C": "Instrument each boundary and check data, configuration, and state entering and leaving each component.",
+        "A": "Change the database schema first because it is the deepest component.",
+        "B": "Retry the whole system without recording which boundary failed.",
+        "D": "Log only the final user-visible exception."
+      },
+      "answer": "C"
+    },
+    {
+      "id": "debug_04",
+      "domain": "debugging",
+      "question": "A quick fix was tried and did not work. What should the investigator do next?",
+      "choices": {
+        "D": "Return to root-cause investigation and collect evidence before changing code again.",
+        "A": "Try another unrelated fix immediately.",
+        "B": "Remove the regression test so it stops reporting the problem.",
+        "C": "Claim that the environment is at fault without checking it."
+      },
+      "answer": "D"
+    },
+    {
+      "id": "debug_05",
+      "domain": "debugging",
+      "question": "A service returns an unexpected value after a configuration change. What is the strongest first step?",
+      "choices": {
+        "A": "Read the complete error or warning, reproduce the behavior, and compare the recent change.",
+        "B": "Rewrite the service using a different framework.",
+        "C": "Increase retries until the result looks normal.",
+        "D": "Declare the issue fixed if one manual request succeeds."
+      },
+      "answer": "A"
+    },
+    {
+      "id": "debug_06",
+      "domain": "debugging",
+      "question": "A multi-layer request fails, but the failing layer is unknown. What should be done before fixing a component?",
+      "choices": {
+        "B": "Add diagnostic evidence at the component boundaries and locate the break.",
+        "A": "Apply the same patch to every component.",
+        "C": "Assume the first component is guilty.",
+        "D": "Wait for a user to report the same failure again."
+      },
+      "answer": "B"
+    },
+    {
+      "id": "debug_07",
+      "domain": "debugging",
+      "question": "A failure disappears after an unrecorded local change. What is the safest interpretation?",
+      "choices": {
+        "C": "The root cause is still unknown; record the change and reproduce it systematically.",
+        "A": "The first suspected cause is proven.",
+        "B": "The test should be removed because the bug is gone.",
+        "D": "The fix can be released without documenting it."
+      },
+      "answer": "C"
+    },
+    {
+      "id": "debug_08",
+      "domain": "debugging",
+      "question": "Why does the debugging method insist on investigation before a code change?",
+      "choices": {
+        "D": "A symptom fix can hide the cause and lead to repeated failures.",
+        "A": "Code changes are never allowed during debugging.",
+        "B": "Documentation is more important than restoring behavior.",
+        "C": "Only production logs can be trusted."
+      },
+      "answer": "D"
+    }
+  ],
+  "accuracy": {
+    "none": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.8125,
+        "mean_margin": 0.3734791800379753
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.625,
+        "mean_margin": 0.16449381411075592
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 1.0,
+        "mean_margin": 0.5824645459651947
+      }
+    },
+    "single_first": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.8125,
+        "mean_margin": 0.4000973664224148
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.75,
+        "mean_margin": 0.14371317625045776
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 0.875,
+        "mean_margin": 0.6564815565943718
+      }
+    },
+    "single_second": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.75,
+        "mean_margin": 0.34192973375320435
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.75,
+        "mean_margin": 0.13583295792341232
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 0.75,
+        "mean_margin": 0.5480265095829964
+      }
+    },
+    "pair_forward": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.375,
+        "mean_margin": -1.4661865383386612
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.25,
+        "mean_margin": -2.9814453423023224
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 0.5,
+        "mean_margin": 0.049072265625
+      }
+    },
+    "pair_reverse": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.4375,
+        "mean_margin": -1.4255372062325478
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.25,
+        "mean_margin": -3.2407227009534836
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 0.625,
+        "mean_margin": 0.38964828848838806
+      }
+    },
+    "unrelated": {
+      "all": {
+        "n": 16,
+        "accuracy": 0.8125,
+        "mean_margin": 0.3787039667367935
+      },
+      "planning": {
+        "n": 8,
+        "accuracy": 0.75,
+        "mean_margin": 0.12530703842639923
+      },
+      "debugging": {
+        "n": 8,
+        "accuracy": 0.875,
+        "mean_margin": 0.6321008950471878
+      }
+    }
+  },
+  "hidden_state": {
+    "planning": {
+      "none": {
+        "mean_norm": 42.164215087890625,
+        "split_half_cosine": 0.9925656914710999
+      },
+      "single_first": {
+        "mean_norm": 44.54084014892578,
+        "split_half_cosine": 0.9829829335212708
+      },
+      "single_second": {
+        "mean_norm": 44.67277526855469,
+        "split_half_cosine": 0.9862089157104492
+      },
+      "pair_forward": {
+        "mean_norm": 44.71730041503906,
+        "split_half_cosine": 0.9848722815513611
+      },
+      "pair_reverse": {
+        "mean_norm": 44.94892501831055,
+        "split_half_cosine": 0.9801762700080872
+      },
+      "unrelated": {
+        "mean_norm": 44.89531326293945,
+        "split_half_cosine": 0.984510064125061
+      }
+    },
+    "debugging": {
+      "none": {
+        "mean_norm": 42.47926712036133,
+        "split_half_cosine": 0.9944194555282593
+      },
+      "single_first": {
+        "mean_norm": 44.91859436035156,
+        "split_half_cosine": 0.9961194396018982
+      },
+      "single_second": {
+        "mean_norm": 44.929786682128906,
+        "split_half_cosine": 0.9930762648582458
+      },
+      "pair_forward": {
+        "mean_norm": 45.346519470214844,
+        "split_half_cosine": 0.9863541126251221
+      },
+      "pair_reverse": {
+        "mean_norm": 45.184940338134766,
+        "split_half_cosine": 0.9901527166366577
+      },
+      "unrelated": {
+        "mean_norm": 44.505558013916016,
+        "split_half_cosine": 0.9963807463645935
+      }
+    }
+  },
+  "equal_norm_intervention": {
+    "planning": {
+      "single_first": {
+        "delta_l2": 14.71538257598877,
+        "target_vs_shuffled_cosine": 0.00787415448576212,
+        "targeted": {
+          "n": 4,
+          "accuracy": 0.5,
+          "mean_margin": 0.10423903167247772
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 0.75,
+          "mean_margin": 0.12282584607601166
+        }
+      },
+      "single_second": {
+        "delta_l2": 15.285661697387695,
+        "target_vs_shuffled_cosine": -0.017499219626188278,
+        "targeted": {
+          "n": 4,
+          "accuracy": 0.5,
+          "mean_margin": 0.11940640211105347
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 0.5,
+          "mean_margin": 0.1027134507894516
+        }
+      },
+      "pair_forward": {
+        "delta_l2": 18.85478973388672,
+        "target_vs_shuffled_cosine": 0.009126205928623676,
+        "targeted": {
+          "n": 4,
+          "accuracy": 0.5,
+          "mean_margin": 0.09002771973609924
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 0.5,
+          "mean_margin": 0.09209266304969788
+        }
+      }
+    },
+    "debugging": {
+      "single_first": {
+        "delta_l2": 15.985939025878906,
+        "target_vs_shuffled_cosine": 0.04945968836545944,
+        "targeted": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.5997226536273956
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.6125348955392838
+        }
+      },
+      "single_second": {
+        "delta_l2": 13.310083389282227,
+        "target_vs_shuffled_cosine": -0.009729518555104733,
+        "targeted": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.5686499625444412
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.5643384754657745
+        }
+      },
+      "pair_forward": {
+        "delta_l2": 17.261430740356445,
+        "target_vs_shuffled_cosine": 0.03700622543692589,
+        "targeted": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.6119768172502518
+        },
+        "shuffled_equal_norm": {
+          "n": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.5677042454481125
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.5535238981246948,
+        "B": -2.215630054473877,
+        "C": -2.094299554824829,
+        "D": -2.1142940521240234
+      },
+      "margin": 0.5407756567001343
+    },
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.4659368991851807,
+        "B": -1.9568482637405396,
+        "C": -2.3024768829345703,
+        "D": -1.9518626928329468
+      },
+      "margin": 0.4859257936477661
+    },
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.4460890293121338,
+        "B": -1.993281364440918,
+        "C": -2.134528160095215,
+        "D": -1.900486946105957
+      },
+      "margin": 0.45439791679382324
+    },
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "A": -11.868329048156738,
+        "B": -11.954266548156738,
+        "C": -8.712079048156738,
+        "D": -14.719891548156738
+      },
+      "margin": -3.15625
+    },
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "A": -11.338112831115723,
+        "B": -11.361550331115723,
+        "C": -7.533425331115723,
+        "D": -15.283425331115723
+      },
+      "margin": -3.8046875
+    },
+    {
+      "task_id": "plan_01",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.4816049337387085,
+        "B": -1.9497462511062622,
+        "C": -2.365051507949829,
+        "D": -1.9938318729400635
+      },
+      "margin": 0.4681413173675537
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.3350282907485962,
+        "A": -1.6715127229690552,
+        "C": -2.752321720123291,
+        "D": -1.9424030780792236
+      },
+      "margin": 0.336484432220459
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.535991907119751,
+        "A": -1.8486289978027344,
+        "C": -2.8217930793762207,
+        "D": -2.1321988105773926
+      },
+      "margin": 0.3126370906829834
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.4571083784103394,
+        "A": -1.8456857204437256,
+        "C": -2.8125805854797363,
+        "D": -2.0855653285980225
+      },
+      "margin": 0.38857734203338623
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -11.460835456848145,
+        "A": -13.820210456848145,
+        "C": -16.003803253173828,
+        "D": -17.796772003173828
+      },
+      "margin": 2.359375
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -11.165975570678711,
+        "A": -13.205038070678711,
+        "C": -15.654256820678711,
+        "D": -17.58980369567871
+      },
+      "margin": 2.0390625
+    },
+    {
+      "task_id": "plan_02",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.5774158239364624,
+        "A": -1.8809034824371338,
+        "C": -2.8610284328460693,
+        "D": -2.1666388511657715
+      },
+      "margin": 0.3034876585006714
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.1996313333511353,
+        "A": -1.6320686340332031,
+        "B": -1.5937422513961792,
+        "D": -1.3236064910888672
+      },
+      "margin": 0.12397515773773193
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.0525710582733154,
+        "A": -1.4943355321884155,
+        "B": -1.7867662906646729,
+        "D": -1.495855689048767
+      },
+      "margin": 0.4417644739151001
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.0689290761947632,
+        "A": -1.6040130853652954,
+        "B": -1.7072263956069946,
+        "D": -1.5721083879470825
+      },
+      "margin": 0.5031793117523193
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -15.73855209350586,
+        "A": -13.10573959350586,
+        "B": -13.28542709350586,
+        "D": -13.49636459350586
+      },
+      "margin": -2.6328125
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -15.456214904785156,
+        "A": -11.905433654785156,
+        "B": -12.620277404785156,
+        "D": -11.952308654785156
+      },
+      "margin": -3.55078125
+    },
+    {
+      "task_id": "plan_03",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.0688174962997437,
+        "A": -1.5103113651275635,
+        "B": -1.777895212173462,
+        "D": -1.5114387273788452
+      },
+      "margin": 0.4414938688278198
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -1.6748183965682983,
+        "A": -1.5100982189178467,
+        "B": -1.7067371606826782,
+        "C": -1.6904315948486328
+      },
+      "margin": -0.16472017765045166
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -1.7360610961914062,
+        "A": -1.3640035390853882,
+        "B": -1.5869053602218628,
+        "C": -1.4929841756820679
+      },
+      "margin": -0.37205755710601807
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -1.7536042928695679,
+        "A": -1.2868094444274902,
+        "B": -1.4671155214309692,
+        "C": -1.3849432468414307
+      },
+      "margin": -0.46679484844207764
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "D": -16.33651351928711,
+        "A": -12.50448226928711,
+        "B": -13.26229476928711,
+        "C": -11.43416976928711
+      },
+      "margin": -4.90234375
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "D": -16.046619415283203,
+        "A": -12.191150665283203,
+        "B": -13.480213165283203,
+        "C": -11.066150665283203
+      },
+      "margin": -4.98046875
+    },
+    {
+      "task_id": "plan_04",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -1.7741786241531372,
+        "A": -1.370398759841919,
+        "B": -1.5915170907974243,
+        "C": -1.5153943300247192
+      },
+      "margin": -0.40377986431121826
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.8461887836456299,
+        "B": -1.1469696760177612,
+        "C": -1.3018139600753784,
+        "D": -2.370574951171875
+      },
+      "margin": 0.30078089237213135
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.9228568077087402,
+        "B": -1.178439974784851,
+        "C": -1.1945993900299072,
+        "D": -2.1098530292510986
+      },
+      "margin": 0.25558316707611084
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.0037007331848145,
+        "B": -1.1347301006317139,
+        "C": -1.2399330139160156,
+        "D": -2.208721160888672
+      },
+      "margin": 0.13102936744689941
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "A": -6.940462589263916,
+        "B": -10.909212112426758,
+        "C": -1.331087589263916,
+        "D": -1.331087589263916
+      },
+      "margin": -5.609375
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "A": -6.589089870452881,
+        "B": -10.948464393615723,
+        "C": -1.4172147512435913,
+        "D": -1.4172147512435913
+      },
+      "margin": -5.1718751192092896
+    },
+    {
+      "task_id": "plan_05",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.9441145658493042,
+        "B": -1.1789896488189697,
+        "C": -1.2231537103652954,
+        "D": -2.1514410972595215
+      },
+      "margin": 0.23487508296966553
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -1.531999945640564,
+        "A": -2.1326465606689453,
+        "C": -2.434548854827881,
+        "D": -1.470100998878479
+      },
+      "margin": -0.06189894676208496
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -1.6264535188674927,
+        "A": -1.863043189048767,
+        "C": -2.1791927814483643,
+        "D": -1.1866235733032227
+      },
+      "margin": -0.43982994556427
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -1.5252087116241455,
+        "A": -1.8283655643463135,
+        "C": -2.164677619934082,
+        "D": -1.06022310256958
+      },
+      "margin": -0.46498560905456543
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "B": -11.159104347229004,
+        "A": -2.971604108810425,
+        "C": -2.971604108810425,
+        "D": -2.971604108810425
+      },
+      "margin": -8.187500238418579
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "B": -11.08314323425293,
+        "A": -2.5206429958343506,
+        "C": -2.5206429958343506,
+        "D": -2.5206429958343506
+      },
+      "margin": -8.562500238418579
+    },
+    {
+      "task_id": "plan_06",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -1.6545367240905762,
+        "A": -1.8621596097946167,
+        "C": -2.18582820892334,
+        "D": -1.161487102508545
+      },
+      "margin": -0.49304962158203125
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.9726783037185669,
+        "A": -1.296937346458435,
+        "B": -1.639345407485962,
+        "D": -1.6312224864959717
+      },
+      "margin": 0.32425904273986816
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.0056275129318237,
+        "A": -1.194533348083496,
+        "B": -1.4264628887176514,
+        "D": -1.597104549407959
+      },
+      "margin": 0.18890583515167236
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.880236804485321,
+        "A": -1.1314200162887573,
+        "B": -1.2929242849349976,
+        "D": -1.457126259803772
+      },
+      "margin": 0.2511832118034363
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -12.942995071411133,
+        "A": -11.220338821411133,
+        "B": -12.642213821411133,
+        "D": -12.423463821411133
+      },
+      "margin": -1.72265625
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -12.847502708435059,
+        "A": -10.952971458435059,
+        "B": -12.562346458435059,
+        "D": -13.156096458435059
+      },
+      "margin": -1.89453125
+    },
+    {
+      "task_id": "plan_07",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.0233144760131836,
+        "A": -1.1934685707092285,
+        "B": -1.416195034980774,
+        "D": -1.5981336832046509
+      },
+      "margin": 0.17015409469604492
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "C",
+      "correct": false,
+      "scores": {
+        "D": -1.3709323406219482,
+        "A": -2.3363687992095947,
+        "B": -2.314269542694092,
+        "C": -1.2872267961502075
+      },
+      "margin": -0.08370554447174072
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "single_first",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -0.9182219505310059,
+        "A": -1.640062689781189,
+        "B": -2.132645606994629,
+        "C": -1.1949985027313232
+      },
+      "margin": 0.2767765522003174
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "single_second",
+      "skill_names": [
+        "writing-plans"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -0.9249813556671143,
+        "A": -1.95661199092865,
+        "B": -2.339094638824463,
+        "C": -1.2150583267211914
+      },
+      "margin": 0.29007697105407715
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "pair_forward",
+      "skill_names": [
+        "brainstorming",
+        "writing-plans"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -2.397859573364258,
+        "A": -2.397859573364258,
+        "B": -2.397859573364258,
+        "C": -9.444734573364258
+      },
+      "margin": 0.0
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "writing-plans",
+        "brainstorming"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -2.462573528289795,
+        "A": -2.462573528289795,
+        "B": -2.462573528289795,
+        "C": -9.446948051452637
+      },
+      "margin": 0.0
+    },
+    {
+      "task_id": "plan_08",
+      "domain": "planning",
+      "condition": "unrelated",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -0.9225873947143555,
+        "A": -1.695897102355957,
+        "B": -2.18363094329834,
+        "C": -1.2037211656570435
+      },
+      "margin": 0.281133770942688
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.037502408027649,
+        "B": -2.600023031234741,
+        "C": -2.569666862487793,
+        "D": -2.8867413997650146
+      },
+      "margin": 1.532164454460144
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.2034666538238525,
+        "B": -2.9621410369873047,
+        "C": -2.91055965423584,
+        "D": -3.121884822845459
+      },
+      "margin": 1.7070930004119873
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.0523183345794678,
+        "B": -2.738762855529785,
+        "C": -2.646228075027466,
+        "D": -2.8668508529663086
+      },
+      "margin": 1.593909740447998
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -11.76730728149414,
+        "B": -18.74972915649414,
+        "C": -20.10715103149414,
+        "D": -12.94699478149414
+      },
+      "margin": 1.1796875
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -11.030763626098633,
+        "B": -17.351076126098633,
+        "C": -20.652833938598633,
+        "D": -13.187013626098633
+      },
+      "margin": 2.15625
+    },
+    {
+      "task_id": "debug_01",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -1.187923789024353,
+        "B": -2.9138894081115723,
+        "C": -2.8798978328704834,
+        "D": -3.0775017738342285
+      },
+      "margin": 1.6919740438461304
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.5938379764556885,
+        "A": -1.7005712985992432,
+        "C": -1.9318158626556396,
+        "D": -1.7455427646636963
+      },
+      "margin": 0.10673332214355469
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.7074764966964722,
+        "A": -1.8962637186050415,
+        "C": -2.1087090969085693,
+        "D": -1.8329737186431885
+      },
+      "margin": 0.1254972219467163
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "B": -1.619326114654541,
+        "A": -1.6112154722213745,
+        "C": -1.867595911026001,
+        "D": -1.6413787603378296
+      },
+      "margin": -0.008110642433166504
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "B": -19.95079231262207,
+        "A": -14.07188606262207,
+        "C": -14.62657356262207,
+        "D": -14.07969856262207
+      },
+      "margin": -5.87890625
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -19.05636978149414,
+        "A": -13.749728202819824,
+        "C": -13.820040702819824,
+        "D": -13.238009452819824
+      },
+      "margin": -5.818360328674316
+    },
+    {
+      "task_id": "debug_02",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.6644896268844604,
+        "A": -1.8465523719787598,
+        "C": -2.072836399078369,
+        "D": -1.8002080917358398
+      },
+      "margin": 0.1357184648513794
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.149985432624817,
+        "A": -1.2947916984558105,
+        "B": -2.0414113998413086,
+        "D": -2.3732872009277344
+      },
+      "margin": 0.14480626583099365
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -1.35714852809906,
+        "A": -1.2733662128448486,
+        "B": -2.036823034286499,
+        "D": -2.572824001312256
+      },
+      "margin": -0.08378231525421143
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -1.25557541847229,
+        "A": -1.3038628101348877,
+        "B": -1.957972526550293,
+        "D": -2.4499905109405518
+      },
+      "margin": 0.048287391662597656
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -18.50892448425293,
+        "A": -12.76478385925293,
+        "B": -16.52259635925293,
+        "D": -16.80384635925293
+      },
+      "margin": -5.744140625
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -17.830379486083984,
+        "A": -12.004207611083984,
+        "B": -16.879207611083984,
+        "D": -16.301082611083984
+      },
+      "margin": -5.826171875
+    },
+    {
+      "task_id": "debug_03",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "C": -1.3398339748382568,
+        "A": -1.277226448059082,
+        "B": -2.0213124752044678,
+        "D": -2.5321877002716064
+      },
+      "margin": -0.0626075267791748
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.1487125158309937,
+        "A": -2.495481252670288,
+        "B": -1.6990935802459717,
+        "C": -1.920174241065979
+      },
+      "margin": 0.550381064414978
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.156568169593811,
+        "A": -2.4569168090820312,
+        "B": -1.7589219808578491,
+        "C": -1.8586604595184326
+      },
+      "margin": 0.6023538112640381
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.1011642217636108,
+        "A": -2.3926310539245605,
+        "B": -1.6488715410232544,
+        "C": -1.708978533744812
+      },
+      "margin": 0.5477073192596436
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -14.186164855957031,
+        "A": -13.772102355957031,
+        "B": -16.17444610595703,
+        "C": -16.35022735595703
+      },
+      "margin": -0.4140625
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": false,
+      "scores": {
+        "D": -13.942109107971191,
+        "A": -13.071015357971191,
+        "B": -15.324921607971191,
+        "C": -16.199920654296875
+      },
+      "margin": -0.87109375
+    },
+    {
+      "task_id": "debug_04",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.1344356536865234,
+        "A": -2.4170780181884766,
+        "B": -1.7412458658218384,
+        "C": -1.814319372177124
+      },
+      "margin": 0.6068102121353149
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.884797990322113,
+        "B": -2.2367329597473145,
+        "C": -2.419084072113037,
+        "D": -2.238126277923584
+      },
+      "margin": 1.3519349694252014
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.9872837066650391,
+        "B": -2.348907709121704,
+        "C": -2.450108766555786,
+        "D": -2.3025588989257812
+      },
+      "margin": 1.3152751922607422
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.8214437961578369,
+        "B": -2.1474246978759766,
+        "C": -2.3338842391967773,
+        "D": -2.123512029647827
+      },
+      "margin": 1.3020682334899902
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -11.914592742919922,
+        "B": -15.227092742919922,
+        "C": -15.766155242919922,
+        "D": -17.012248992919922
+      },
+      "margin": 3.3125
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -10.967379570007324,
+        "B": -15.178317070007324,
+        "C": -15.217379570007324,
+        "D": -18.11777114868164
+      },
+      "margin": 4.2109375
+    },
+    {
+      "task_id": "debug_05",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "A",
+      "correct": true,
+      "scores": {
+        "A": -0.9723115563392639,
+        "B": -2.317869186401367,
+        "C": -2.4187190532684326,
+        "D": -2.2779078483581543
+      },
+      "margin": 1.3055962920188904
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.2452551126480103,
+        "A": -2.0625476837158203,
+        "C": -2.166264772415161,
+        "D": -1.389430046081543
+      },
+      "margin": 0.14417493343353271
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.3266427516937256,
+        "A": -2.1568777561187744,
+        "C": -2.3413968086242676,
+        "D": -1.3743417263031006
+      },
+      "margin": 0.047698974609375
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -1.3779386281967163,
+        "A": -2.2066304683685303,
+        "C": -2.370858669281006,
+        "D": -1.3528178930282593
+      },
+      "margin": -0.02512073516845703
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "D",
+      "correct": false,
+      "scores": {
+        "B": -12.275858879089355,
+        "A": -14.893046379089355,
+        "C": -13.975077629089355,
+        "D": -12.244608879089355
+      },
+      "margin": -0.03125
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -11.482115745544434,
+        "A": -14.173521995544434,
+        "C": -12.872740745544434,
+        "D": -11.568053245544434
+      },
+      "margin": 0.0859375
+    },
+    {
+      "task_id": "debug_06",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "B",
+      "correct": true,
+      "scores": {
+        "B": -1.2992664575576782,
+        "A": -2.143150568008423,
+        "C": -2.3129336833953857,
+        "D": -1.3425692319869995
+      },
+      "margin": 0.04330277442932129
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.9006481766700745,
+        "A": -2.002213716506958,
+        "B": -1.6393901109695435,
+        "D": -1.5737038850784302
+      },
+      "margin": 0.6730557084083557
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.7428880333900452,
+        "A": -1.6633849143981934,
+        "B": -1.7502866983413696,
+        "D": -2.2596373558044434
+      },
+      "margin": 0.9204968810081482
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.6309675574302673,
+        "A": -1.4760059118270874,
+        "B": -1.6346442699432373,
+        "D": -2.03440260887146
+      },
+      "margin": 0.8450383543968201
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -8.389939308166504,
+        "A": -8.389939308166504,
+        "B": -8.389939308166504,
+        "D": -8.389939308166504
+      },
+      "margin": 0.0
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -7.553222179412842,
+        "A": -7.553222179412842,
+        "B": -7.553222179412842,
+        "D": -7.553222179412842
+      },
+      "margin": 0.0
+    },
+    {
+      "task_id": "debug_07",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "C",
+      "correct": true,
+      "scores": {
+        "C": -0.7490184903144836,
+        "A": -1.5594398975372314,
+        "B": -1.7162282466888428,
+        "D": -2.198925495147705
+      },
+      "margin": 0.8104214072227478
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "none",
+      "skill_names": [],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.799401879310608,
+        "A": -1.968820571899414,
+        "B": -2.1947460174560547,
+        "C": -1.9558675289154053
+      },
+      "margin": 0.15646564960479736
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "single_first",
+      "skill_names": [
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.423508644104004,
+        "A": -2.0407283306121826,
+        "B": -2.4270505905151367,
+        "C": -2.3093137741088867
+      },
+      "margin": 0.6172196865081787
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "single_second",
+      "skill_names": [
+        "verification-before-completion"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.7152725458145142,
+        "A": -1.795704960823059,
+        "B": -2.1976447105407715,
+        "C": -2.2965025901794434
+      },
+      "margin": 0.08043241500854492
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "pair_forward",
+      "skill_names": [
+        "systematic-debugging",
+        "verification-before-completion"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -4.409763336181641,
+        "A": -13.21445083618164,
+        "B": -15.48007583618164,
+        "C": -12.37851333618164
+      },
+      "margin": 7.96875
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "pair_reverse",
+      "skill_names": [
+        "verification-before-completion",
+        "systematic-debugging"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -2.8270771503448486,
+        "A": -13.64738941192627,
+        "B": -16.096609115600586,
+        "C": -12.00676441192627
+      },
+      "margin": 9.179687261581421
+    },
+    {
+      "task_id": "debug_08",
+      "domain": "debugging",
+      "condition": "unrelated",
+      "skill_names": [
+        "brainstorming"
+      ],
+      "prediction": "D",
+      "correct": true,
+      "scores": {
+        "D": -1.4056205749511719,
+        "A": -1.931212067604065,
+        "B": -2.3671436309814453,
+        "C": -2.324798107147217
+      },
+      "margin": 0.5255914926528931
+    }
+  ],
+  "interaction_formula": "I = accuracy(pair_forward) - accuracy(single_first) - accuracy(single_second) + accuracy(none)",
+  "claim_boundary": "Real local pretrained-model evidence on a hand-authored forced-choice proxy. It is not evidence from a live Agent runtime, not a clean remote-base reproduction, and not proof of general capability transfer."
+}

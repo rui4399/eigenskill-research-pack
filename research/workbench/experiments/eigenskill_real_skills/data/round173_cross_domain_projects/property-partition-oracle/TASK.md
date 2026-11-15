@@ -1,0 +1,1 @@
+Implement valid_partition(original, yes, no, threshold). A correct partition preserves the complete multiset of original integers; every yes element is >= threshold, every no element is < threshold. Order within groups is irrelevant.
